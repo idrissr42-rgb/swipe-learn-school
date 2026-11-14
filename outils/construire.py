@@ -249,7 +249,7 @@ rep('<li><a href="#guide">Financements</a></li>', '<li><a href="#guide">Financem
 rep('<li><a href="#">Accessibilité &amp; handicap</a></li>', '<li><a href="#faq">Accessibilité &amp; handicap</a></li>')
 rep_re(r'<div class="legal">.*?</div>',
        '<div class="legal">SWIPE LEARN SCHOOL, SAS · SIRET 131 294 969 00012 · 40 rue de la Badouillère, 42000 Saint-Étienne · Directeur de la publication : Idriss ROUGAI · '
-       'Déclaration d’activité d’organisme de formation en cours d’enregistrement · Démarche de certification Qualiopi en cours · Site hébergé par Netlify.</div>')
+       'Déclaration d’activité enregistrée sous le numéro 84420524042 auprès du préfet de la région Auvergne-Rhône-Alpes (cet enregistrement ne vaut pas agrément de l’État) · Démarche de certification Qualiopi en cours · Site hébergé par Netlify.</div>')
 
 # ------------------------------------------------------------------ script : écoles, métiers, comparateur, test d'orientation
 ECOLES_JS = "const ECOLES={\n" + ",\n".join(
