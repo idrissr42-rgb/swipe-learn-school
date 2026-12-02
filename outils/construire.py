@@ -112,8 +112,8 @@ rep_re(r'(<div class="ecole e-cook rv">\s*<div class="ecole-head">\s*<span class
       <span class="tag-etat">École ouverte</span>
       <ul>
         <li><b>CAP Cuisine intensif</b><span>6 mois · nouveau</span></li>
-        <li><b>CAP Cuisine, candidat libre</b><span>1 290 €</span></li>
-        <li><b>CAP Pâtissier, candidat libre</b><span>1 290 €</span></li>
+        <li><b>CAP Cuisine, candidat individuel</b><span>1 290 €</span></li>
+        <li><b>CAP Pâtissier, candidat individuel</b><span>1 290 €</span></li>
         <li><b>Hygiène alimentaire &amp; HACCP</b><span>290 €</span></li>
         <li><b>+ 46 autres formations</b><span>à découvrir dans l’école</span></li>
       </ul>
@@ -148,7 +148,7 @@ rep_re(r'<div class="etape rv"><div class="pt">1</div>.*?</div>\s*<div class="et
        '''<div class="etape rv"><div class="pt">1</div><h4>Demande</h4><p>Une demande en ligne, puis un entretien pour choisir la bonne formation. Réponse du centre sous 15 jours, aucun diplôme exigé pour suivre la plupart des formations.</p></div>
       <div class="etape rv"><div class="pt">2</div><h4>Financement</h4><p>Aujourd’hui : financement personnel ou par votre employeur. Le CPF, les OPCO et France Travail viendront après la certification Qualiopi de l’école, en cours de préparation.</p></div>
       <div class="etape rv"><div class="pt">3</div><h4>Formation</h4><p>Les cours en ligne sur la plateforme de votre école, avec un formateur joignable ; la pratique en entreprise près de chez vous, que nous cherchons avec vous.</p></div>
-      <div class="etape rv"><div class="pt">4</div><h4>Examen</h4><p>Pour un diplôme, vous vous présentez à l’examen officiel en candidat libre : nous vous y préparons avec des examens blancs. Les formations courtes délivrent une attestation.</p></div>''')
+      <div class="etape rv"><div class="pt">4</div><h4>Examen</h4><p>Pour un diplôme, vous vous présentez à l’examen officiel en candidat individuel : nous vous y préparons avec des examens blancs. Les formations courtes délivrent une attestation.</p></div>''')
 
 # ------------------------------------------------------------------ témoignages → l'offre qui distingue Cook : le CAP Cuisine intensif
 rep_re(r'<section id="temoignages">.*?</section>', f'''<section id="intensif">
@@ -157,7 +157,7 @@ rep_re(r'<section id="temoignages">.*?</section>', f'''<section id="intensif">
     <p class="sec-sub rv">Six mois pour se préparer au CAP Cuisine sans quitter sa région : toute la théorie en ligne, la pratique dans un restaurant près de chez vous, et un objectif clair, l’examen.</p>
     <div class="intensif-grid">
       <div class="carte rv"><b>En ligne, à un rythme soutenu</b>Les deux pôles du CAP Cuisine, les fiches techniques, les quiz et les examens blancs, avec un formateur du métier joignable par la messagerie.</div>
-      <div class="carte rv"><b>En restaurant, près de chez vous</b>Depuis la session 2026, le candidat libre doit justifier d’au moins 4 semaines en restaurant pour le pôle 1 et 10 semaines pour le pôle 2. Nous cherchons avec vous un restaurateur partenaire près de chez vous.</div>
+      <div class="carte rv"><b>En restaurant, près de chez vous</b>Depuis la session 2026, le candidat individuel doit justifier d’au moins 4 semaines en restaurant pour le pôle 1 et 10 semaines pour le pôle 2. Nous cherchons avec vous un restaurateur partenaire près de chez vous.</div>
       <div class="carte rv"><b>Jusqu’à l’examen</b>L’inscription à l’examen se fait une fois par an, à l’automne, auprès de votre académie : vous la faites vous-même, nous vous guidons. Le diplôme est délivré par l’Éducation nationale.</div>
     </div>
     <div class="intensif-cta rv"><a class="btn btn-m" href="{COOK}/#inscription">Demander un rendez-vous</a><a class="btn btn-ghost" href="{COOK}/formations/cap-cuisine.html">Voir le programme du CAP Cuisine</a><small>Tarif et calendrier de la prochaine session : lors de l’entretien.</small></div>
@@ -209,7 +209,7 @@ rep('<li><div><b>Sécurisez le financement</b><p>CPF, alternance, France Travail
 rep('<li><div><b>Formez-vous à votre rythme</b><p>E-learning mobile, classes virtuelles et stages : compatible avec une vie active.</p></div></li>',
     '<li><div><b>Formez-vous à votre rythme</b><p>Les leçons en ligne quand vous le pouvez, la pratique en entreprise près de chez vous : compatible avec une vie active.</p></div></li>')
 rep('<li><div><b>Décrochez l\'emploi</b><p>Certification, préparation aux entretiens et mise en relation avec notre réseau d\'employeurs.</p></div></li>',
-    '<li><div><b>Visez l’examen</b><p>Pour un diplôme, l’examen officiel en candidat libre, préparé avec nos examens blancs ; pour une formation courte, une attestation.</p></div></li>')
+    '<li><div><b>Visez l’examen</b><p>Pour un diplôme, l’examen officiel en candidat individuel, préparé avec nos examens blancs ; pour une formation courte, une attestation.</p></div></li>')
 rep('<h2 class="sec-titre rv">Financer &amp; réussir sa reconversion<span class="tiret"></span></h2>', '<h2 class="sec-titre rv">Financer et réussir sa reconversion<span class="tiret"></span></h2>')
 rep('<p class="sec-sub rv">Tout ce qu\'il faut savoir pour financer sa formation et réussir son changement de voie, expliqué simplement.</p>',
     '<p class="sec-sub rv">Ce qui est possible aujourd’hui, ce qui viendra après Qualiopi, et les étapes d’un changement de métier.</p>')

@@ -5,7 +5,7 @@
  "nb_examens": 52,
  "nb_diplomes": 4,
  "vitrine": [
-  "BTS Management commercial opérationnel — préparation candidat libre",
+  "BTS Management commercial opérationnel — préparation en ligne",
   "Vendre en magasin : accueil, conseil et conclusion",
   "Prospection commerciale B2B",
   "Créer et piloter une boutique en ligne"
@@ -166,21 +166,21 @@
    "url": "https://sell.swipelearn.school/formations/photo-video.html"
   },
   {
-   "nom": "CAP Équipier polyvalent du commerce — préparation candidat libre",
+   "nom": "CAP Équipier polyvalent du commerce — préparation en ligne",
    "niv": "CAP",
    "duree": "environ 150 h",
    "prix": "Sur demande",
    "url": "https://sell.swipelearn.school/formations/cap-epc.html"
   },
   {
-   "nom": "Bac pro Métiers du commerce et de la vente, préparation candidat libre",
+   "nom": "Bac pro Métiers du commerce et de la vente, préparation en ligne",
    "niv": "Bac pro",
    "duree": "environ 250 h",
    "prix": "Sur demande",
    "url": "https://sell.swipelearn.school/formations/bac-mcv.html"
   },
   {
-   "nom": "BTS Management commercial opérationnel — préparation candidat libre",
+   "nom": "BTS Management commercial opérationnel — préparation en ligne",
    "niv": "BTS MCO",
    "duree": "environ 300 h",
    "prix": "Sur demande",
@@ -228,7 +228,7 @@
   {
    "s": "responsable-magasin",
    "nom": "Responsable de magasin ou de rayon",
-   "formation": "BTS Management commercial opérationnel — préparation candidat libre",
+   "formation": "BTS Management commercial opérationnel — préparation en ligne",
    "pitch": "Le responsable de rayon ou de magasin fait vivre un point de vente : il anime l’équipe, organise le planning, met en valeur l’offre, suit le chiffre d’affaires et la marge, gère les stocks et veille à la satisfaction des clients.",
    "missions": [
     "Animer et organiser l’équipe de vente",
