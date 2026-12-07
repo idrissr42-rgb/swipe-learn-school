@@ -1,0 +1,2373 @@
+{
+ "maj": "07/12/2026",
+ "ecoles": [
+  {
+   "cle": "cook",
+   "nom": "Cook",
+   "url": "https://cook.swipelearn.school/",
+   "sous": "Cuisine, pâtisserie, bar &amp; hôtellerie",
+   "nb_f": 82,
+   "nb_dip": 45,
+   "nb_l": 1280,
+   "nb_x": 145,
+   "vitrine": [
+    {
+     "id": "cap_cuisine",
+     "nom": "CAP Cuisine",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 390 €",
+     "url": "https://cook.swipelearn.school/formations/cap-cuisine.html"
+    },
+    {
+     "id": "cap_cshcr",
+     "nom": "CAP Commercialisation et services en HCR",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cap-cshcr.html"
+    },
+    {
+     "id": "accueil_service",
+     "nom": "Accueil et service en salle : les fondamentaux",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/accueil-service.html"
+    },
+    {
+     "id": "allergenes",
+     "nom": "Allergènes : informer et protéger le client",
+     "niv": "Courte",
+     "duree": "environ 7 h",
+     "prix": "390 €",
+     "url": "https://cook.swipelearn.school/formations/allergenes.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "accueil_service",
+     "nom": "Accueil et service en salle : les fondamentaux",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/accueil-service.html"
+    },
+    {
+     "id": "allergenes",
+     "nom": "Allergènes : informer et protéger le client",
+     "niv": "Courte",
+     "duree": "environ 7 h",
+     "prix": "390 €",
+     "url": "https://cook.swipelearn.school/formations/allergenes.html"
+    },
+    {
+     "id": "antigaspi",
+     "nom": "Cuisine anti-gaspi et restauration durable",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/antigaspi.html"
+    },
+    {
+     "id": "bar_cocktails",
+     "nom": "Bar et cocktails : techniques et responsabilité",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "1 590 €",
+     "url": "https://cook.swipelearn.school/formations/bar-cocktails.html"
+    },
+    {
+     "id": "barista",
+     "nom": "Barista & café de spécialité",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/barista.html"
+    },
+    {
+     "id": "basse_temperature",
+     "nom": "Cuisson basse température et sous vide en sécurité",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/basse-temperature.html"
+    },
+    {
+     "id": "bienetre",
+     "nom": "Cuisine bien-être, santé & diététique",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 590 €",
+     "url": "https://cook.swipelearn.school/formations/bienetre.html"
+    },
+    {
+     "id": "boulangerie",
+     "nom": "Boulangerie : les fondamentaux",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 290 €",
+     "url": "https://cook.swipelearn.school/formations/boulangerie.html"
+    },
+    {
+     "id": "cap_cuisine",
+     "nom": "CAP Cuisine",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 390 €",
+     "url": "https://cook.swipelearn.school/formations/cap-cuisine.html"
+    },
+    {
+     "id": "chocolaterie",
+     "nom": "Chocolaterie : tempérage, bonbons et moulages",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "1 590 €",
+     "url": "https://cook.swipelearn.school/formations/chocolaterie.html"
+    },
+    {
+     "id": "creperie",
+     "nom": "Crêpier : galettes de sarrasin et crêpes de froment",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "940 €",
+     "url": "https://cook.swipelearn.school/formations/creperie.html"
+    },
+    {
+     "id": "cuisine_collective",
+     "nom": "Cuisiner en restauration collective",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "490 €",
+     "url": "https://cook.swipelearn.school/formations/cuisine-collective.html"
+    },
+    {
+     "id": "cuisine_monde",
+     "nom": "Cuisine du monde",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 390 €",
+     "url": "https://cook.swipelearn.school/formations/cuisine-monde.html"
+    },
+    {
+     "id": "exploitation",
+     "nom": "Permis d’exploitation (débit de boissons)",
+     "niv": "Courte",
+     "duree": "environ 20 h",
+     "prix": "590 €",
+     "url": "https://cook.swipelearn.school/formations/exploitation.html"
+    },
+    {
+     "id": "gestion_couts",
+     "nom": "Maîtriser ses coûts et sa marge en restauration",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/gestion-couts.html"
+    },
+    {
+     "id": "haccp_hygiene",
+     "nom": "Hygiène alimentaire & méthode HACCP",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "590 €",
+     "url": "https://cook.swipelearn.school/formations/haccp-hygiene.html"
+    },
+    {
+     "id": "legumes",
+     "nom": "Légumes, fruits, taillages et cuissons (CAP Cuisine, pôle 2)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/legumes.html"
+    },
+    {
+     "id": "management",
+     "nom": "Manager une équipe en cuisine et en salle",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "1 290 €",
+     "url": "https://cook.swipelearn.school/formations/management.html"
+    },
+    {
+     "id": "numerique_resto",
+     "nom": "Numérique et intelligence artificielle pour restaurateurs",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "690 €",
+     "url": "https://cook.swipelearn.school/formations/numerique-resto.html"
+    },
+    {
+     "id": "organisation",
+     "nom": "Organisation de la production de cuisine (CAP Cuisine, pôle 1)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/organisation.html"
+    },
+    {
+     "id": "pates",
+     "nom": "Pâtes de base, céréales, crèmes et desserts de restaurant (CAP Cuisine, pôle 2)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/pates.html"
+    },
+    {
+     "id": "patisserie_boutique",
+     "nom": "Pâtisserie de boutique & entremets",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "2 090 €",
+     "url": "https://cook.swipelearn.school/formations/patisserie-boutique.html"
+    },
+    {
+     "id": "patisserie_maison",
+     "nom": "Pâtisserie maison",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 590 €",
+     "url": "https://cook.swipelearn.school/formations/patisserie-maison.html"
+    },
+    {
+     "id": "patisseries",
+     "nom": "Pâtisserie de restaurant — les bases du dessert",
+     "niv": "Courte",
+     "duree": "environ 150 h",
+     "prix": "2 170 €",
+     "url": "https://cook.swipelearn.school/formations/patisseries.html"
+    },
+    {
+     "id": "pieces_cocktail",
+     "nom": "Pièces cocktail, buffets et plateaux-repas",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "2 190 €",
+     "url": "https://cook.swipelearn.school/formations/pieces-cocktail.html"
+    },
+    {
+     "id": "pizzaiolo",
+     "nom": "Pizzaïolo : pâte, cuisson et gestion d’un poste pizza",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "2 090 €",
+     "url": "https://cook.swipelearn.school/formations/pizzaiolo.html"
+    },
+    {
+     "id": "plan_maitrise_sanitaire",
+     "nom": "Écrire et faire vivre son plan de maîtrise sanitaire",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "890 €",
+     "url": "https://cook.swipelearn.school/formations/plan-maitrise-sanitaire.html"
+    },
+    {
+     "id": "poissons",
+     "nom": "Poissons, coquillages et crustacés (CAP Cuisine, pôle 2)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/poissons.html"
+    },
+    {
+     "id": "potages",
+     "nom": "Fonds, liaisons, potages et sauces (CAP Cuisine, pôle 2)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/potages.html"
+    },
+    {
+     "id": "restaurant",
+     "nom": "Créer & gérer son restaurant",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 490 €",
+     "url": "https://cook.swipelearn.school/formations/restaurant.html"
+    },
+    {
+     "id": "snacking",
+     "nom": "Snacking, sandwichs et street-food",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "890 €",
+     "url": "https://cook.swipelearn.school/formations/snacking.html"
+    },
+    {
+     "id": "traiteur",
+     "nom": "Traiteur & food-truck : créer son activité",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 390 €",
+     "url": "https://cook.swipelearn.school/formations/traiteur.html"
+    },
+    {
+     "id": "traiteur_mention",
+     "nom": "Métier de traiteur : fabrication et prestations",
+     "niv": "Courte",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/traiteur-mention.html"
+    },
+    {
+     "id": "vegetale",
+     "nom": "Cuisine végétale & végétarienne",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "2 090 €",
+     "url": "https://cook.swipelearn.school/formations/vegetale.html"
+    },
+    {
+     "id": "vente_emporter",
+     "nom": "Vente à emporter, livraison et click & collect",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "790 €",
+     "url": "https://cook.swipelearn.school/formations/vente-emporter.html"
+    },
+    {
+     "id": "viandes",
+     "nom": "Viandes, volailles et abats (CAP Cuisine, pôle 2)",
+     "niv": "Courte",
+     "duree": "environ 110 h",
+     "prix": "990 €",
+     "url": "https://cook.swipelearn.school/formations/viandes.html"
+    },
+    {
+     "id": "viennoiserie",
+     "nom": "Viennoiserie : pâtes levées et levées feuilletées",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 990 €",
+     "url": "https://cook.swipelearn.school/formations/viennoiserie.html"
+    },
+    {
+     "id": "cap_cshcr",
+     "nom": "CAP Commercialisation et services en HCR",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cap-cshcr.html"
+    },
+    {
+     "id": "cs_accueil",
+     "nom": "CS Accueil-réception",
+     "niv": "CS",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-accueil.html"
+    },
+    {
+     "id": "cs_sommellerie",
+     "nom": "CS Sommellerie",
+     "niv": "CS",
+     "duree": "environ 150 h",
+     "prix": "1 990 €",
+     "url": "https://cook.swipelearn.school/formations/cs-sommellerie.html"
+    },
+    {
+     "id": "cap_patissier",
+     "nom": "CAP Pâtissier",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://cook.swipelearn.school/formations/cap-patissier.html"
+    },
+    {
+     "id": "cap_psr",
+     "nom": "CAP Production et service en restauration",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cap-psr.html"
+    },
+    {
+     "id": "cs_bar",
+     "nom": "CS Métiers du bar",
+     "niv": "CS",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-bar.html"
+    },
+    {
+     "id": "cap_boulanger",
+     "nom": "CAP Boulanger",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://cook.swipelearn.school/formations/cap-boulanger.html"
+    },
+    {
+     "id": "cs_receptions",
+     "nom": "CS Organisateur de réceptions",
+     "niv": "CS",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-receptions.html"
+    },
+    {
+     "id": "bp_cuisine",
+     "nom": "BP Arts de la cuisine",
+     "niv": "BP",
+     "duree": "environ 150 h",
+     "prix": "3 990 €",
+     "url": "https://cook.swipelearn.school/formations/bp-cuisine.html"
+    },
+    {
+     "id": "bp_service",
+     "nom": "BP Arts du service et commercialisation",
+     "niv": "BP",
+     "duree": "environ 150 h",
+     "prix": "3 990 €",
+     "url": "https://cook.swipelearn.school/formations/bp-service.html"
+    },
+    {
+     "id": "tp_receptionniste",
+     "nom": "TP Réceptionniste en hôtellerie et plein air",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 190 €",
+     "url": "https://cook.swipelearn.school/formations/tp-receptionniste.html"
+    },
+    {
+     "id": "tp_gouvernant",
+     "nom": "TP Gouvernant en hôtellerie",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 390 €",
+     "url": "https://cook.swipelearn.school/formations/tp-gouvernant.html"
+    },
+    {
+     "id": "tp_etage",
+     "nom": "TP Employé d’étage hôtellerie et plein air",
+     "niv": "Titre pro",
+     "duree": "environ 90 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/tp-etage.html"
+    },
+    {
+     "id": "cap_boucher",
+     "nom": "CAP Boucher",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cap-boucher.html"
+    },
+    {
+     "id": "cap_charcuterie_traiteur",
+     "nom": "CAP Charcuterie-traiteur",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 690 €",
+     "url": "https://cook.swipelearn.school/formations/cap-charcuterie-traiteur.html"
+    },
+    {
+     "id": "cap_poissonnier",
+     "nom": "CAP Poissonnier écailler",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 690 €",
+     "url": "https://cook.swipelearn.school/formations/cap-poissonnier.html"
+    },
+    {
+     "id": "bp_boulanger",
+     "nom": "BP Boulanger",
+     "niv": "BP",
+     "duree": "environ 150 h",
+     "prix": "3 990 €",
+     "url": "https://cook.swipelearn.school/formations/bp-boulanger.html"
+    },
+    {
+     "id": "cs_desserts_restaurant",
+     "nom": "CS Desserts de restaurant",
+     "niv": "CS",
+     "duree": "environ 150 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-desserts-restaurant.html"
+    },
+    {
+     "id": "tp_employe_restauration",
+     "nom": "Préparation au titre professionnel Employé polyvalent en restauration",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/tp-employe-restauration.html"
+    },
+    {
+     "id": "tp_commis_cuisine",
+     "nom": "Préparation au titre professionnel Commis de cuisine",
+     "niv": "Titre pro",
+     "duree": "environ 64 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/tp-commis-cuisine.html"
+    },
+    {
+     "id": "tp_serveur_restauration",
+     "nom": "Préparation au titre professionnel Serveur en restauration",
+     "niv": "Titre pro",
+     "duree": "environ 42 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/tp-serveur-restauration.html"
+    },
+    {
+     "id": "tp_cuisinier_collectivite",
+     "nom": "Préparation au titre professionnel Cuisinier en restauration collective",
+     "niv": "Titre pro",
+     "duree": "environ 35 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/tp-cuisinier-collectivite.html"
+    },
+    {
+     "id": "cert_cuisinier_chef_partie",
+     "nom": "Préparation à la certification Cuisinier / chef de partie en restauration",
+     "niv": "Branche",
+     "duree": "environ 30 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cert-cuisinier-chef-partie.html"
+    },
+    {
+     "id": "tp_responsable_services_tourisme",
+     "nom": "Préparation au titre professionnel Responsable de services en établissement touristique",
+     "niv": "Titre pro",
+     "duree": "environ 20 h",
+     "prix": "3 690 €",
+     "url": "https://cook.swipelearn.school/formations/tp-responsable-services-tourisme.html"
+    },
+    {
+     "id": "cert_serveur_restauration",
+     "nom": "Préparation à la certification Serveur en restauration (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 22 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cert-serveur-restauration.html"
+    },
+    {
+     "id": "cert_barman",
+     "nom": "Préparation à la certification Barman (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 14 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cert-barman.html"
+    },
+    {
+     "id": "cqp_receptionniste",
+     "nom": "Préparation au CQP Réceptionniste (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 47 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-receptionniste.html"
+    },
+    {
+     "id": "cert_commis_cuisine",
+     "nom": "Préparation à la certification Commis de cuisine (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 29 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cert-commis-cuisine.html"
+    },
+    {
+     "id": "cqp_employe_etage",
+     "nom": "Préparation au CQP Employé d’étage (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 27 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-employe-etage.html"
+    },
+    {
+     "id": "cqp_gouvernant",
+     "nom": "Préparation au CQP Gouvernant d’hôtel (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 41 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-gouvernant.html"
+    },
+    {
+     "id": "cqp_ouvrier_boulangerie",
+     "nom": "Préparation au CQP Ouvrier qualifié de fabrication en boulangerie, viennoiserie, pâtisserie",
+     "niv": "Branche",
+     "duree": "environ 33 h",
+     "prix": "2 490 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-ouvrier-boulangerie.html"
+    },
+    {
+     "id": "tp_responsable_restauration_collective",
+     "nom": "TP Responsable d’unité de restauration collective",
+     "niv": "Titre pro",
+     "duree": "environ 15 h",
+     "prix": "3 690 €",
+     "url": "https://cook.swipelearn.school/formations/tp-responsable-restauration-collective.html"
+    },
+    {
+     "id": "cqp_manager_exploitation",
+     "nom": "Préparation au CQP Manager d’exploitation des restaurations et des hébergements",
+     "niv": "Branche",
+     "duree": "environ 24 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-manager-exploitation.html"
+    },
+    {
+     "id": "cert_employe_service_production",
+     "nom": "Préparation à la certification Employé de service et de production en restauration",
+     "niv": "Branche",
+     "duree": "environ 35 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cert-employe-service-production.html"
+    },
+    {
+     "id": "cqp_maitre_hotel",
+     "nom": "Préparation au CQP Maître d’hôtel (branche HCR)",
+     "niv": "Branche",
+     "duree": "environ 21 h",
+     "prix": "2 990 €",
+     "url": "https://cook.swipelearn.school/formations/cqp-maitre-hotel.html"
+    },
+    {
+     "id": "cs_boulangerie_specialisee",
+     "nom": "CS Boulangerie spécialisée",
+     "niv": "CS",
+     "duree": "environ 64 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-boulangerie-specialisee.html"
+    },
+    {
+     "id": "cs_techniques_tour",
+     "nom": "CS Techniques du tour en boulangerie et en pâtisserie",
+     "niv": "CS",
+     "duree": "environ 48 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-techniques-tour.html"
+    },
+    {
+     "id": "cs_patisserie_boutique",
+     "nom": "CS Pâtisserie de boutique",
+     "niv": "CS",
+     "duree": "environ 42 h",
+     "prix": "2 590 €",
+     "url": "https://cook.swipelearn.school/formations/cs-patisserie-boutique.html"
+    },
+    {
+     "id": "cert_chef_cuisine_collective",
+     "nom": "Préparation à la certification Chef de cuisine en restauration collective",
+     "niv": "Branche",
+     "duree": "environ 21 h",
+     "prix": "3 290 €",
+     "url": "https://cook.swipelearn.school/formations/cert-chef-cuisine-collective.html"
+    },
+    {
+     "id": "cert_chef_gerant_collective",
+     "nom": "Préparation à la certification Chef gérant en restauration collective",
+     "niv": "Branche",
+     "duree": "environ 24 h",
+     "prix": "3 690 €",
+     "url": "https://cook.swipelearn.school/formations/cert-chef-gerant-collective.html"
+    },
+    {
+     "id": "cert_responsable_point_restauration",
+     "nom": "Préparation à la certification Responsable opérationnel de point de restauration",
+     "niv": "Branche",
+     "duree": "environ 21 h",
+     "prix": "3 290 €",
+     "url": "https://cook.swipelearn.school/formations/cert-responsable-point-restauration.html"
+    },
+    {
+     "id": "cap_domaine_general",
+     "nom": "Domaine général du CAP — toutes spécialités",
+     "niv": "Module",
+     "duree": "environ 22 h",
+     "prix": "Sur demande",
+     "url": "https://cook.swipelearn.school/formations/cap-domaine-general.html"
+    },
+    {
+     "id": "bts_mhr_a",
+     "nom": "BTS MHR option A : management d'unité de restauration",
+     "niv": "BTS",
+     "duree": "environ 200 h",
+     "prix": "3 580 €",
+     "url": "https://cook.swipelearn.school/formations/bts-mhr-a.html"
+    },
+    {
+     "id": "bts_mhr_c",
+     "nom": "BTS MHR option C : management d’unité d’hébergement",
+     "niv": "BTS",
+     "duree": "environ 200 h",
+     "prix": "3 580 €",
+     "url": "https://cook.swipelearn.school/formations/bts-mhr-c.html"
+    },
+    {
+     "id": "bts_mhr_b",
+     "nom": "BTS MHR option B : management d’unité de production culinaire",
+     "niv": "BTS",
+     "duree": "environ 200 h",
+     "prix": "3 580 €",
+     "url": "https://cook.swipelearn.school/formations/bts-mhr-b.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "cuisinier",
+     "nom": "Cuisinier",
+     "formation": "",
+     "pitch": "Devenir cuisinier : CAP Cuisine en candidat individuel, BP Arts de la cuisine et modules techniques, en ligne avec un formateur, pratique en restaurant.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/cuisinier.html"
+    },
+    {
+     "s": "patissier",
+     "nom": "Pâtissier",
+     "formation": "",
+     "pitch": "Devenir pâtissier : CAP Pâtissier en candidat individuel, pâtisserie de restaurant et de boutique, chocolaterie. En ligne, pratique près de chez vous.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/patissier.html"
+    },
+    {
+     "s": "boulanger",
+     "nom": "Boulanger",
+     "formation": "",
+     "pitch": "Devenir boulanger : CAP Boulanger, boulangerie et viennoiserie, en ligne avec un formateur et pratique chez un professionnel près de chez vous.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/boulanger.html"
+    },
+    {
+     "s": "traiteur",
+     "nom": "Traiteur",
+     "formation": "",
+     "pitch": "Devenir traiteur : métier de traiteur, pièces cocktail et buffets, organisation de réceptions, création d’activité. En ligne, pratique près de chez vous.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/traiteur.html"
+    },
+    {
+     "s": "restauration-rapide",
+     "nom": "Restauration rapide",
+     "formation": "",
+     "pitch": "Formations pizzaïolo, crêpier, snacking et vente à emporter, et CAP Production et service en restauration : en ligne, pratique près de chez vous.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/restauration-rapide.html"
+    },
+    {
+     "s": "bar-salle",
+     "nom": "Bar et salle",
+     "formation": "",
+     "pitch": "Formations barman, cocktails, barista, sommellerie et service en salle : CAP CSHCR, CS Métiers du bar, BP Arts du service. En ligne, pratique près de chez vous.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/bar-salle.html"
+    },
+    {
+     "s": "hotellerie",
+     "nom": "Hôtellerie",
+     "formation": "",
+     "pitch": "Préparations aux titres professionnels Réceptionniste, Gouvernant, Employé d’étage et au CS Accueil-réception, en ligne avec un formateur.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/hotellerie.html"
+    },
+    {
+     "s": "entreprendre",
+     "nom": "Entreprendre et gérer",
+     "formation": "",
+     "pitch": "Créer et gérer son restaurant : coûts et marges, management, numérique et IA, plan de maîtrise sanitaire, allergènes. Formations en ligne.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/entreprendre.html"
+    },
+    {
+     "s": "entreprises",
+     "nom": "Entreprises",
+     "formation": "",
+     "pitch": "Formations pour les restaurants, hôtels, bars et la restauration collective : hygiène, préparation au permis d’exploitation, équipes de cuisine et de salle.",
+     "missions": [],
+     "url": "https://cook.swipelearn.school/metiers/entreprises.html"
+    }
+   ]
+  },
+  {
+   "cle": "sell",
+   "nom": "Sell",
+   "url": "https://sell.swipelearn.school/",
+   "sous": "Vente, commerce &amp; e-commerce",
+   "nb_f": 32,
+   "nb_dip": 9,
+   "nb_l": 682,
+   "nb_x": 63,
+   "vitrine": [
+    {
+     "id": "cap_epc",
+     "nom": "CAP Équipier polyvalent du commerce",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 090 €",
+     "url": "https://sell.swipelearn.school/formations/cap-epc.html"
+    },
+    {
+     "id": "bts_mco",
+     "nom": "BTS Management commercial opérationnel",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://sell.swipelearn.school/formations/bts-mco.html"
+    },
+    {
+     "id": "vente",
+     "nom": "Vendre en magasin : accueil, conseil et conclusion",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://sell.swipelearn.school/formations/vente.html"
+    },
+    {
+     "id": "merchandising",
+     "nom": "Merchandising et mise en valeur de l’offre",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 190 €",
+     "url": "https://sell.swipelearn.school/formations/merchandising.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "vente",
+     "nom": "Vendre en magasin : accueil, conseil et conclusion",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://sell.swipelearn.school/formations/vente.html"
+    },
+    {
+     "id": "merchandising",
+     "nom": "Merchandising et mise en valeur de l’offre",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 190 €",
+     "url": "https://sell.swipelearn.school/formations/merchandising.html"
+    },
+    {
+     "id": "relation",
+     "nom": "Relation client : satisfaction, réclamations et fidélisation",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 190 €",
+     "url": "https://sell.swipelearn.school/formations/relation.html"
+    },
+    {
+     "id": "prospection_b2b",
+     "nom": "Prospection commerciale B2B",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 690 €",
+     "url": "https://sell.swipelearn.school/formations/prospection-b2b.html"
+    },
+    {
+     "id": "closing",
+     "nom": "Mener un entretien de vente et conclure",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 690 €",
+     "url": "https://sell.swipelearn.school/formations/closing.html"
+    },
+    {
+     "id": "negociation_com",
+     "nom": "Négociation commerciale",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 190 €",
+     "url": "https://sell.swipelearn.school/formations/negociation-com.html"
+    },
+    {
+     "id": "vente_telephone",
+     "nom": "Vendre à distance : téléphone et visio",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/vente-telephone.html"
+    },
+    {
+     "id": "gestion_commerciale",
+     "nom": "Calculs commerciaux, devis et facturation",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "990 €",
+     "url": "https://sell.swipelearn.school/formations/gestion-commerciale.html"
+    },
+    {
+     "id": "ecommerce",
+     "nom": "Créer et piloter une boutique en ligne",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "990 €",
+     "url": "https://sell.swipelearn.school/formations/ecommerce.html"
+    },
+    {
+     "id": "amazon",
+     "nom": "Vendre sur les marketplaces",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/amazon.html"
+    },
+    {
+     "id": "tiktok",
+     "nom": "Social commerce et live shopping",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/tiktok.html"
+    },
+    {
+     "id": "marketing_digital",
+     "nom": "Marketing digital et tunnel de vente",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/marketing-digital.html"
+    },
+    {
+     "id": "copywriting",
+     "nom": "Écrire pour vendre : pages produit, e-mails et réseaux",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/copywriting.html"
+    },
+    {
+     "id": "ia_vente",
+     "nom": "L’IA générative pour vendre",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 390 €",
+     "url": "https://sell.swipelearn.school/formations/ia-vente.html"
+    },
+    {
+     "id": "ia_ecommerce",
+     "nom": "L’IA pour e-commerçants",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/ia-ecommerce.html"
+    },
+    {
+     "id": "management_vente",
+     "nom": "Manager une équipe de vente",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 490 €",
+     "url": "https://sell.swipelearn.school/formations/management-vente.html"
+    },
+    {
+     "id": "tableaux_bord",
+     "nom": "Piloter ses ventes : indicateurs et tableaux de bord",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 190 €",
+     "url": "https://sell.swipelearn.school/formations/tableaux-bord.html"
+    },
+    {
+     "id": "international",
+     "nom": "Vendre à l’international : export et e-commerce transfrontalier",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://sell.swipelearn.school/formations/international.html"
+    },
+    {
+     "id": "creer_commerce",
+     "nom": "Créer son commerce ou son activité de vente",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 490 €",
+     "url": "https://sell.swipelearn.school/formations/creer-commerce.html"
+    },
+    {
+     "id": "offre_irresistible",
+     "nom": "Construire une offre irrésistible",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/offre-irresistible.html"
+    },
+    {
+     "id": "service_client_digital",
+     "nom": "Service client digital : chat, messageries et réseaux sociaux",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 290 €",
+     "url": "https://sell.swipelearn.school/formations/service-client-digital.html"
+    },
+    {
+     "id": "photo_video",
+     "nom": "Photo et vidéo produit au smartphone",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 890 €",
+     "url": "https://sell.swipelearn.school/formations/photo-video.html"
+    },
+    {
+     "id": "cap_epc",
+     "nom": "CAP Équipier polyvalent du commerce",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 090 €",
+     "url": "https://sell.swipelearn.school/formations/cap-epc.html"
+    },
+    {
+     "id": "cap_domaine_general",
+     "nom": "Domaine général du CAP — toutes spécialités",
+     "niv": "Module",
+     "duree": "environ 22 h",
+     "prix": "Sur demande",
+     "url": "https://sell.swipelearn.school/formations/cap-domaine-general.html"
+    },
+    {
+     "id": "bac_mcv",
+     "nom": "Bac pro Métiers du commerce et de la vente, préparation en ligne",
+     "niv": "Bac pro",
+     "duree": "environ 150 h",
+     "prix": "2 990 €",
+     "url": "https://sell.swipelearn.school/formations/bac-mcv.html"
+    },
+    {
+     "id": "bts_mco",
+     "nom": "BTS Management commercial opérationnel",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://sell.swipelearn.school/formations/bts-mco.html"
+    },
+    {
+     "id": "bts_ndrc",
+     "nom": "BTS Négociation et digitalisation de la relation client",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "4 190 €",
+     "url": "https://sell.swipelearn.school/formations/bts-ndrc.html"
+    },
+    {
+     "id": "tp_employe_commercial",
+     "nom": "Titre professionnel Employé commercial",
+     "niv": "Titre pro",
+     "duree": "environ 120 h",
+     "prix": "2 490 €",
+     "url": "https://sell.swipelearn.school/formations/tp-employe-commercial.html"
+    },
+    {
+     "id": "tp_conseiller_vente",
+     "nom": "Préparation au titre professionnel Conseiller de vente",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 490 €",
+     "url": "https://sell.swipelearn.school/formations/tp-conseiller-vente.html"
+    },
+    {
+     "id": "tp_crcd",
+     "nom": "Préparation au titre pro Conseiller relation client à distance",
+     "niv": "Titre pro",
+     "duree": "environ 120 h",
+     "prix": "3 490 €",
+     "url": "https://sell.swipelearn.school/formations/tp-crcd.html"
+    },
+    {
+     "id": "tp_ntc",
+     "nom": "Préparation au titre professionnel Négociateur technico-commercial",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://sell.swipelearn.school/formations/tp-ntc.html"
+    },
+    {
+     "id": "tp_amum",
+     "nom": "Préparation au titre professionnel Assistant manager d’unité marchande",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 490 €",
+     "url": "https://sell.swipelearn.school/formations/tp-amum.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "vendeur",
+     "nom": "Vendeur et conseiller de vente",
+     "formation": "Vendre en magasin : accueil, conseil et conclusion",
+     "pitch": "Devenir vendeur ou conseiller de vente : accueil, conseil, objections, merchandising et relation client. Formations courtes 100 % en ligne.",
+     "missions": [
+      "Accueillir chaque client et découvrir son besoin",
+      "Présenter les produits et argumenter en partant des bénéfices pour le client",
+      "Répondre aux objections et conclure la vente",
+      "Mettre en valeur les produits : rayon, vitrine, étiquetage des prix"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/vendeur.html"
+    },
+    {
+     "s": "commercial",
+     "nom": "Commercial et technico-commercial",
+     "formation": "Prospection commerciale B2B",
+     "pitch": "Devenir commercial : prospection B2B, entretien de vente, négociation, vente à distance et calculs commerciaux. Formations 100 % en ligne.",
+     "missions": [
+      "Cibler les entreprises à démarcher et tenir un fichier à jour",
+      "Prospecter par téléphone, e-mail, réseau professionnel et salons",
+      "Mener l’entretien de vente, en rendez-vous ou en visio",
+      "Négocier prix, délais et conditions de paiement"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/commercial.html"
+    },
+    {
+     "s": "responsable-magasin",
+     "nom": "Responsable de magasin ou de rayon",
+     "formation": "BTS Management commercial opérationnel",
+     "pitch": "Responsable de rayon ou de magasin : manager une équipe, piloter les ventes, gérer l’offre. BTS MCO en candidat individuel et formations courtes en ligne.",
+     "missions": [
+      "Animer et organiser l’équipe de vente",
+      "Fixer et suivre les objectifs",
+      "Piloter le chiffre d’affaires, la marge et les stocks",
+      "Mettre en valeur l’offre et les promotions"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/responsable-magasin.html"
+    },
+    {
+     "s": "e-commerce",
+     "nom": "E-commerçant et chargé d’e-commerce",
+     "formation": "Créer et piloter une boutique en ligne",
+     "pitch": "Vendre en ligne : boutique, places de marché, réseaux sociaux, marketing digital, rédaction et IA. Formations courtes 100 % en ligne.",
+     "missions": [
+      "Construire et tenir à jour le catalogue et les fiches produit",
+      "Fixer les prix et suivre les marges",
+      "Gérer commandes, expéditions, retours et service client",
+      "Attirer des visiteurs : référencement, publicité, réseaux sociaux, e-mailing"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/e-commerce.html"
+    },
+    {
+     "s": "commercant",
+     "nom": "Commerçant et créateur d’entreprise",
+     "formation": "Créer son commerce ou son activité de vente",
+     "pitch": "Commerçant ou créateur : prix et marges, devis et factures, vitrine, relation client, boutique en ligne et marketing. 100 % en ligne.",
+     "missions": [
+      "Fixer ses prix et connaître ses marges",
+      "Établir devis et factures conformes, y compris en facture électronique",
+      "Mettre en valeur son offre en boutique et en vitrine",
+      "Fidéliser ses clients et gérer les réclamations"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/commercant.html"
+    },
+    {
+     "s": "relation-client",
+     "nom": "Conseiller relation client à distance",
+     "formation": "Vendre à distance : téléphone et visio",
+     "pitch": "Conseiller clientèle : vendre au téléphone et en visio, traiter les réclamations, fidéliser, utiliser l’IA. Formations courtes 100 % en ligne.",
+     "missions": [
+      "Répondre aux appels et messages des clients",
+      "Vendre ou proposer un service à distance",
+      "Traiter une réclamation jusqu’à sa solution",
+      "Appeler des clients ou des prospects dans le respect des règles du démarchage"
+     ],
+     "url": "https://sell.swipelearn.school/metiers/relation-client.html"
+    }
+   ]
+  },
+  {
+   "cle": "care",
+   "nom": "Care",
+   "url": "https://care.swipelearn.school/",
+   "sous": "Aide à la personne &amp; petite enfance",
+   "nb_f": 39,
+   "nb_dip": 12,
+   "nb_l": 822,
+   "nb_x": 77,
+   "vitrine": [
+    {
+     "id": "cap_aepe",
+     "nom": "CAP Accompagnant éducatif petite enfance",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "1 690 €",
+     "url": "https://care.swipelearn.school/formations/cap-aepe.html"
+    },
+    {
+     "id": "cap_aagga",
+     "nom": "Préparation au CAP Agent accompagnant au grand âge (AAGA)",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://care.swipelearn.school/formations/cap-aagga.html"
+    },
+    {
+     "id": "developpement_enfant",
+     "nom": "Le développement de l’enfant de 0 à 6 ans",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "690 €",
+     "url": "https://care.swipelearn.school/formations/developpement-enfant.html"
+    },
+    {
+     "id": "securite_enfant",
+     "nom": "La sécurité du jeune enfant : accidents, sommeil, alerte",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "690 €",
+     "url": "https://care.swipelearn.school/formations/securite-enfant.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "cap_aepe",
+     "nom": "CAP Accompagnant éducatif petite enfance",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "1 690 €",
+     "url": "https://care.swipelearn.school/formations/cap-aepe.html"
+    },
+    {
+     "id": "cap_domaine_general",
+     "nom": "Domaine général du CAP — toutes spécialités",
+     "niv": "Module",
+     "duree": "environ 22 h",
+     "prix": "Sur demande",
+     "url": "https://care.swipelearn.school/formations/cap-domaine-general.html"
+    },
+    {
+     "id": "tp_advf",
+     "nom": "Préparation au titre professionnel Assistant de vie aux familles",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "2 490 €",
+     "url": "https://care.swipelearn.school/formations/tp-advf.html"
+    },
+    {
+     "id": "tp_asms",
+     "nom": "Titre professionnel Agent de service médico-social",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "2 490 €",
+     "url": "https://care.swipelearn.school/formations/tp-asms.html"
+    },
+    {
+     "id": "selection_ifas_ifap",
+     "nom": "Réussir la sélection d’entrée en IFAS et en IFAP",
+     "niv": "Concours",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/selection-ifas-ifap.html"
+    },
+    {
+     "id": "developpement_enfant",
+     "nom": "Le développement de l’enfant de 0 à 6 ans",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "690 €",
+     "url": "https://care.swipelearn.school/formations/developpement-enfant.html"
+    },
+    {
+     "id": "securite_enfant",
+     "nom": "La sécurité du jeune enfant : accidents, sommeil, alerte",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "690 €",
+     "url": "https://care.swipelearn.school/formations/securite-enfant.html"
+    },
+    {
+     "id": "alimentation_enfant",
+     "nom": "L’alimentation du jeune enfant : lait, diversification, sécurité",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "690 €",
+     "url": "https://care.swipelearn.school/formations/alimentation-enfant.html"
+    },
+    {
+     "id": "montessori_enfant",
+     "nom": "La pédagogie Montessori de 0 à 6 ans au quotidien",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "990 €",
+     "url": "https://care.swipelearn.school/formations/montessori-enfant.html"
+    },
+    {
+     "id": "handicap_enfant",
+     "nom": "Accueillir un enfant en situation de handicap ou avec un TND",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "790 €",
+     "url": "https://care.swipelearn.school/formations/handicap-enfant.html"
+    },
+    {
+     "id": "garde_domicile",
+     "nom": "Garde d’enfants à domicile : le métier au quotidien",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/garde-domicile.html"
+    },
+    {
+     "id": "protection_enfance",
+     "nom": "Repérer et agir face aux violences faites aux enfants",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "790 €",
+     "url": "https://care.swipelearn.school/formations/protection-enfance.html"
+    },
+    {
+     "id": "toilette",
+     "nom": "Aide à la toilette et à l’hygiène de la personne",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/toilette.html"
+    },
+    {
+     "id": "nutrition_agee",
+     "nom": "Repas de la personne âgée et prévention de la dénutrition",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/nutrition-agee.html"
+    },
+    {
+     "id": "entretien_domicile",
+     "nom": "Entretien du domicile et du linge chez la personne aidée",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/entretien-domicile.html"
+    },
+    {
+     "id": "aide_medicaments",
+     "nom": "Aide à la prise des médicaments à domicile",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/aide-medicaments.html"
+    },
+    {
+     "id": "prevention_chutes",
+     "nom": "Prévenir les chutes de la personne âgée",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "790 €",
+     "url": "https://care.swipelearn.school/formations/prevention-chutes.html"
+    },
+    {
+     "id": "gestes_postures",
+     "nom": "Gestes et postures : mobiliser et transférer sans se blesser",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/gestes-postures.html"
+    },
+    {
+     "id": "alzheimer",
+     "nom": "Accompagner une personne atteinte de la maladie d’Alzheimer",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/alzheimer.html"
+    },
+    {
+     "id": "montessori_agee",
+     "nom": "L’approche Montessori adaptée aux personnes âgées",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/montessori-agee.html"
+    },
+    {
+     "id": "fin_de_vie",
+     "nom": "Accompagner la fin de vie et les soins palliatifs",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 290 €",
+     "url": "https://care.swipelearn.school/formations/fin-de-vie.html"
+    },
+    {
+     "id": "bientraitance",
+     "nom": "Bientraitance et prévention de la maltraitance",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/bientraitance.html"
+    },
+    {
+     "id": "troubles_comportement",
+     "nom": "Agitation, agressivité, refus de soins : comprendre et réagir",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/troubles-comportement.html"
+    },
+    {
+     "id": "handicap_domicile",
+     "nom": "Accompagner un adulte en situation de handicap à domicile",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/handicap-domicile.html"
+    },
+    {
+     "id": "hygiene_infections",
+     "nom": "Hygiène et prévention des infections, en établissement et à domicile",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/hygiene-infections.html"
+    },
+    {
+     "id": "travailler_ehpad",
+     "nom": "Travailler en EHPAD : l’établissement, l’équipe et les droits",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/travailler-ehpad.html"
+    },
+    {
+     "id": "urgence_alerte",
+     "nom": "Repérer l’urgence et alerter les secours",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/urgence-alerte.html"
+    },
+    {
+     "id": "sante_mentale",
+     "nom": "Santé mentale : repérer une souffrance psychique et orienter",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "790 €",
+     "url": "https://care.swipelearn.school/formations/sante-mentale.html"
+    },
+    {
+     "id": "proches_aidants",
+     "nom": "Proches aidants : droits, répit et prévention de l’épuisement",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/proches-aidants.html"
+    },
+    {
+     "id": "communication_epuisement",
+     "nom": "Communication bienveillante et prévention de l’épuisement au travail",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/communication-epuisement.html"
+    },
+    {
+     "id": "creer_sap",
+     "nom": "Créer son activité de services à la personne",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 590 €",
+     "url": "https://care.swipelearn.school/formations/creer-sap.html"
+    },
+    {
+     "id": "cap_aagga",
+     "nom": "Préparation au CAP Agent accompagnant au grand âge (AAGA)",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "2 490 €",
+     "url": "https://care.swipelearn.school/formations/cap-aagga.html"
+    },
+    {
+     "id": "bac_assp",
+     "nom": "Bac pro ASSP",
+     "niv": "Bac pro",
+     "duree": "environ 150 h",
+     "prix": "2 990 €",
+     "url": "https://care.swipelearn.school/formations/bac-assp.html"
+    },
+    {
+     "id": "bts_esf",
+     "nom": "BTS Économie sociale familiale",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://care.swipelearn.school/formations/bts-esf.html"
+    },
+    {
+     "id": "bts_sp3s",
+     "nom": "BTS SP3S",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://care.swipelearn.school/formations/bts-sp3s.html"
+    },
+    {
+     "id": "tp_rpms",
+     "nom": "Préparation au titre pro Responsable de petite ou moyenne structure",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://care.swipelearn.school/formations/tp-rpms.html"
+    },
+    {
+     "id": "vae_deaes",
+     "nom": "Préparation à la VAE du DEAES (accompagnant éducatif et social)",
+     "niv": "VAE",
+     "duree": "environ 120 h",
+     "prix": "1 490 €",
+     "url": "https://care.swipelearn.school/formations/vae-deaes.html"
+    },
+    {
+     "id": "vae_deas",
+     "nom": "Préparation à la VAE du diplôme d’État d’aide-soignant (DEAS)",
+     "niv": "VAE",
+     "duree": "environ 120 h",
+     "prix": "1 490 €",
+     "url": "https://care.swipelearn.school/formations/vae-deas.html"
+    },
+    {
+     "id": "vae_deap",
+     "nom": "Préparation à la VAE du diplôme d’État d’auxiliaire de puériculture",
+     "niv": "VAE",
+     "duree": "environ 120 h",
+     "prix": "1 490 €",
+     "url": "https://care.swipelearn.school/formations/vae-deap.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "assistant-maternel",
+     "nom": "Assistant maternel et professionnel de la petite enfance",
+     "formation": "Le développement de l’enfant de 0 à 6 ans",
+     "pitch": "Assistante maternelle, professionnel de crèche : développement, sécurité, alimentation, Montessori, handicap et protection de l’enfant. 100 % en ligne.",
+     "missions": [
+      "Accueillir l’enfant et ses parents, échanger chaque jour sur sa journée",
+      "Assurer les soins du quotidien : repas, change, sommeil, hygiène",
+      "Proposer des jeux et des activités adaptés à son âge",
+      "Prévenir les accidents et savoir alerter"
+     ],
+     "url": "https://care.swipelearn.school/metiers/assistant-maternel.html"
+    },
+    {
+     "s": "garde-enfants",
+     "nom": "Garde d’enfants à domicile",
+     "formation": "Garde d’enfants à domicile : le métier au quotidien",
+     "pitch": "Garde d’enfants à domicile : le métier, le contrat, la sécurité, le développement et l’alimentation de l’enfant. Formations 100 % en ligne.",
+     "missions": [
+      "Aller chercher les enfants à l’école ou à la crèche",
+      "Préparer et donner les repas en sécurité",
+      "Accompagner les jeux, les devoirs et le coucher",
+      "Prévenir les accidents à la maison et dehors"
+     ],
+     "url": "https://care.swipelearn.school/metiers/garde-enfants.html"
+    },
+    {
+     "s": "auxiliaire-de-vie",
+     "nom": "Auxiliaire de vie et aide à domicile",
+     "formation": "Préparation au titre professionnel Assistant de vie aux familles",
+     "pitch": "Auxiliaire de vie, aide à domicile : toilette, repas, médicaments, chutes, transferts, Alzheimer et fin de vie. Formations 100 % en ligne.",
+     "missions": [
+      "Aider à la toilette, à l’habillage et aux déplacements",
+      "Préparer les repas et aider à les prendre",
+      "Entretenir le logement et le linge",
+      "Aider à la prise des médicaments dans le cadre prévu par la loi"
+     ],
+     "url": "https://care.swipelearn.school/metiers/auxiliaire-de-vie.html"
+    },
+    {
+     "s": "agent-ehpad",
+     "nom": "Agent de service et personnel d’EHPAD",
+     "formation": "Titre professionnel Agent de service médico-social",
+     "pitch": "Agent de service hospitalier, agent en EHPAD : hygiène et infections, repas, bientraitance, refus de soins, urgence. Formations 100 % en ligne.",
+     "missions": [
+      "Entretenir les locaux selon les protocoles d’hygiène",
+      "Participer au service des repas et à l’aide au repas",
+      "Accompagner les résidents avec respect et bienveillance",
+      "Appliquer les précautions standard"
+     ],
+     "url": "https://care.swipelearn.school/metiers/agent-ehpad.html"
+    },
+    {
+     "s": "aide-soignant",
+     "nom": "Devenir aide-soignant ou auxiliaire de puériculture",
+     "formation": "Réussir la sélection d’entrée en IFAS et en IFAP",
+     "pitch": "Préparez la sélection d’entrée en formation d’aide-soignant ou d’auxiliaire de puériculture : dossier, motivation, entretien. 100 % en ligne.",
+     "missions": [
+      "Constituer un dossier de candidature complet",
+      "Écrire une lettre de motivation qui montre votre connaissance du métier",
+      "Préparer l’entretien de sélection",
+      "Découvrir l’hygiène, la communication et le travail en équipe"
+     ],
+     "url": "https://care.swipelearn.school/metiers/aide-soignant.html"
+    },
+    {
+     "s": "proche-aidant",
+     "nom": "Proche aidant",
+     "formation": "Proches aidants : droits, répit et prévention de l’épuisement",
+     "pitch": "Vous aidez un proche âgé, malade ou en situation de handicap : vos droits, le répit, Alzheimer, chutes, fin de vie. Formations 100 % en ligne.",
+     "missions": [
+      "Connaître vos droits et les aides de la personne aidée",
+      "Organiser l’aide et trouver du répit",
+      "Comprendre la maladie de votre proche et communiquer avec lui",
+      "Prévenir les chutes et adapter le logement"
+     ],
+     "url": "https://care.swipelearn.school/metiers/proche-aidant.html"
+    }
+   ]
+  },
+  {
+   "cle": "code",
+   "nom": "IA",
+   "url": "https://ia.swipelearn.school/",
+   "sous": "Intelligence artificielle &amp; numérique",
+   "nb_f": 29,
+   "nb_dip": 9,
+   "nb_l": 403,
+   "nb_x": 58,
+   "vitrine": [
+    {
+     "id": "bts_sio_slam",
+     "nom": "BTS SIO option SLAM",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/bts-sio-slam.html"
+    },
+    {
+     "id": "bts_sio_sisr",
+     "nom": "BTS SIO option SISR",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/bts-sio-sisr.html"
+    },
+    {
+     "id": "ia_quotidien",
+     "nom": "L'IA générative au quotidien",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-quotidien.html"
+    },
+    {
+     "id": "prompts",
+     "nom": "Bien formuler ses demandes à l'IA",
+     "niv": "Courte",
+     "duree": "environ 7 h",
+     "prix": "290 €",
+     "url": "https://ia.swipelearn.school/formations/prompts.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "bts_sio_slam",
+     "nom": "BTS SIO option SLAM",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/bts-sio-slam.html"
+    },
+    {
+     "id": "bts_sio_sisr",
+     "nom": "BTS SIO option SISR",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/bts-sio-sisr.html"
+    },
+    {
+     "id": "tp_dwwm",
+     "nom": "Préparation au titre professionnel Développeur web et web mobile",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://ia.swipelearn.school/formations/tp-dwwm.html"
+    },
+    {
+     "id": "tp_cda",
+     "nom": "Préparation au titre pro Concepteur développeur d'applications",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/tp-cda.html"
+    },
+    {
+     "id": "tp_tip",
+     "nom": "Préparation au titre pro Technicien informatique de proximité",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "2 990 €",
+     "url": "https://ia.swipelearn.school/formations/tp-tip.html"
+    },
+    {
+     "id": "tp_tssr",
+     "nom": "Préparation au titre pro Technicien supérieur systèmes et réseaux",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://ia.swipelearn.school/formations/tp-tssr.html"
+    },
+    {
+     "id": "tp_devops",
+     "nom": "Préparation au titre professionnel Administrateur système DevOps",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://ia.swipelearn.school/formations/tp-devops.html"
+    },
+    {
+     "id": "rs_contenus_ia",
+     "nom": "Créer des contenus rédactionnels et visuels avec l'IA générative",
+     "niv": "RS",
+     "duree": "environ 35 h",
+     "prix": "1 190 €",
+     "url": "https://ia.swipelearn.school/formations/rs-contenus-ia.html"
+    },
+    {
+     "id": "rs_multimedia_ia",
+     "nom": "Produire et réviser du contenu multimédia avec l'IA générative",
+     "niv": "RS",
+     "duree": "environ 35 h",
+     "prix": "1 190 €",
+     "url": "https://ia.swipelearn.school/formations/rs-multimedia-ia.html"
+    },
+    {
+     "id": "ia_quotidien",
+     "nom": "L'IA générative au quotidien",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-quotidien.html"
+    },
+    {
+     "id": "prompts",
+     "nom": "Bien formuler ses demandes à l'IA",
+     "niv": "Courte",
+     "duree": "environ 7 h",
+     "prix": "290 €",
+     "url": "https://ia.swipelearn.school/formations/prompts.html"
+    },
+    {
+     "id": "rediger_ia",
+     "nom": "Rédiger avec l'IA",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://ia.swipelearn.school/formations/rediger-ia.html"
+    },
+    {
+     "id": "ia_restauration",
+     "nom": "L'IA en restauration",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-restauration.html"
+    },
+    {
+     "id": "ia_commerce",
+     "nom": "L'IA pour le commerce et la vente",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-commerce.html"
+    },
+    {
+     "id": "ia_secretariat",
+     "nom": "L'IA au secrétariat et en gestion",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://ia.swipelearn.school/formations/ia-secretariat.html"
+    },
+    {
+     "id": "ia_aide_personne",
+     "nom": "L'IA dans l'aide à la personne : usages prudents",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-aide-personne.html"
+    },
+    {
+     "id": "ia_rgpd",
+     "nom": "Données personnelles et IA (RGPD)",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-rgpd.html"
+    },
+    {
+     "id": "reglement_ia",
+     "nom": "Comprendre le règlement européen sur l'IA",
+     "niv": "Courte",
+     "duree": "environ 7 h",
+     "prix": "290 €",
+     "url": "https://ia.swipelearn.school/formations/reglement-ia.html"
+    },
+    {
+     "id": "ia_securite",
+     "nom": "Sécurité et IA",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-securite.html"
+    },
+    {
+     "id": "ia_visuels",
+     "nom": "Créer images et vidéos avec l'IA",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/ia-visuels.html"
+    },
+    {
+     "id": "ia_tableur",
+     "nom": "Analyser ses tableaux avec l'IA (sans coder)",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://ia.swipelearn.school/formations/ia-tableur.html"
+    },
+    {
+     "id": "automatiser_sans_code",
+     "nom": "Automatiser son travail sans coder",
+     "niv": "Courte",
+     "duree": "environ 28 h",
+     "prix": "990 €",
+     "url": "https://ia.swipelearn.school/formations/automatiser-sans-code.html"
+    },
+    {
+     "id": "ia_manager",
+     "nom": "Déployer l'IA dans son équipe ou sa TPE",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "590 €",
+     "url": "https://ia.swipelearn.school/formations/ia-manager.html"
+    },
+    {
+     "id": "site_ia",
+     "nom": "Créer son site web avec l'IA, sans coder",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://ia.swipelearn.school/formations/site-ia.html"
+    },
+    {
+     "id": "appli_ia",
+     "nom": "Créer une application avec l'IA, sans savoir coder",
+     "niv": "Courte",
+     "duree": "environ 35 h",
+     "prix": "1 190 €",
+     "url": "https://ia.swipelearn.school/formations/appli-ia.html"
+    },
+    {
+     "id": "assistant_ia",
+     "nom": "Créer son assistant IA sur mesure, sans coder",
+     "niv": "Courte",
+     "duree": "environ 21 h",
+     "prix": "790 €",
+     "url": "https://ia.swipelearn.school/formations/assistant-ia.html"
+    },
+    {
+     "id": "donnees_ia",
+     "nom": "Analyser ses données avec l'IA, du fichier au rapport",
+     "niv": "Courte",
+     "duree": "environ 28 h",
+     "prix": "990 €",
+     "url": "https://ia.swipelearn.school/formations/donnees-ia.html"
+    },
+    {
+     "id": "agents_ia",
+     "nom": "Agents IA : confier des tâches complètes",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/agents-ia.html"
+    },
+    {
+     "id": "recherche_ia",
+     "nom": "Rechercher, vérifier et faire sa veille avec l'IA",
+     "niv": "Courte",
+     "duree": "environ 14 h",
+     "prix": "490 €",
+     "url": "https://ia.swipelearn.school/formations/recherche-ia.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "salarie-ia",
+     "nom": "Utiliser l’IA au travail",
+     "formation": "L'IA générative au quotidien",
+     "pitch": "Comprendre l’IA générative, bien formuler ses demandes, rédiger, créer des visuels, analyser ses tableaux et automatiser. 100 % en ligne.",
+     "missions": [
+      "Formuler des demandes claires et réutilisables",
+      "Rédiger plus vite courriers, mails et comptes rendus",
+      "Créer des visuels dans les règles",
+      "Analyser des tableaux en contrôlant les chiffres"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/salarie-ia.html"
+    },
+    {
+     "s": "metiers-ia",
+     "nom": "L’IA dans votre métier",
+     "formation": "L'IA en restauration",
+     "pitch": "L’IA en restauration, dans le commerce, au secrétariat et dans l’aide à la personne : des usages concrets et prudents. 100 % en ligne.",
+     "missions": [
+      "Préparer cartes, fiches et plannings",
+      "Rédiger fiches produits et argumentaires",
+      "Traiter comptes rendus, mails et relances",
+      "S’organiser et écrire dans l’aide à la personne"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/metiers-ia.html"
+    },
+    {
+     "s": "dirigeant-tpe",
+     "nom": "Dirigeant et manager",
+     "formation": "Déployer l'IA dans son équipe ou sa TPE",
+     "pitch": "Choisir les usages de l’IA, écrire une charte, respecter le RGPD et le règlement européen, sécuriser et accompagner son équipe. 100 % en ligne.",
+     "missions": [
+      "Choisir les usages utiles et les outils",
+      "Écrire une charte d’usage et tenir un registre",
+      "Protéger les données personnelles et confidentielles",
+      "Comprendre ses obligations au titre du règlement sur l’IA"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/dirigeant-tpe.html"
+    },
+    {
+     "s": "developpeur",
+     "nom": "Développeur",
+     "formation": "BTS SIO option SLAM",
+     "pitch": "BTS SIO SLAM et titres Développeur web et Concepteur développeur d’applications, avec l’IA à chaque étape, et créer avec l’IA sans coder. 100 % en ligne.",
+     "missions": [
+      "Écrire et tester du code, avec et sans assistant d’IA",
+      "Créer des pages et des applications web",
+      "Concevoir et interroger une base de données",
+      "Relire et sécuriser le code produit par l’IA"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/developpeur.html"
+    },
+    {
+     "s": "technicien-reseaux",
+     "nom": "Technicien systèmes et réseaux",
+     "formation": "Préparation au titre pro Technicien informatique de proximité",
+     "pitch": "BTS SIO SISR et titres Technicien informatique de proximité, Technicien supérieur systèmes et réseaux et Administrateur DevOps. 100 % en ligne.",
+     "missions": [
+      "Installer et dépanner postes et périphériques",
+      "Administrer serveurs et réseaux",
+      "Sécuriser les systèmes et les accès",
+      "Automatiser et déployer"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/technicien-reseaux.html"
+    },
+    {
+     "s": "createur-contenus",
+     "nom": "Création de contenus",
+     "formation": "Créer des contenus rédactionnels et visuels avec l'IA générative",
+     "pitch": "Rédiger, créer images et vidéos avec l’IA, et préparer les certifications RS6776 et RS6891. 100 % en ligne.",
+     "missions": [
+      "Rédiger et adapter des textes",
+      "Créer images et vidéos",
+      "Respecter droit d’auteur et droit à l’image",
+      "Signaler les contenus générés quand c’est exigé"
+     ],
+     "url": "https://ia.swipelearn.school/metiers/createur-contenus.html"
+    }
+   ]
+  },
+  {
+   "cle": "manage",
+   "nom": "Manage",
+   "url": "https://manage.swipelearn.school/",
+   "sous": "Gestion, secrétariat &amp; paie",
+   "nb_f": 36,
+   "nb_dip": 13,
+   "nb_l": 746,
+   "nb_x": 72,
+   "vitrine": [
+    {
+     "id": "bts_cg",
+     "nom": "BTS Comptabilité et gestion",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/bts-cg.html"
+    },
+    {
+     "id": "bts_sam",
+     "nom": "BTS Support à l’action managériale",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://manage.swipelearn.school/formations/bts-sam.html"
+    },
+    {
+     "id": "accueil_standard",
+     "nom": "Accueil physique et téléphonique en entreprise",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 490 €",
+     "url": "https://manage.swipelearn.school/formations/accueil-standard.html"
+    },
+    {
+     "id": "ecrits_pro",
+     "nom": "Écrits professionnels et orthographe",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/ecrits-pro.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "bac_agora",
+     "nom": "Bac pro AGOrA",
+     "niv": "Bac pro",
+     "duree": "environ 150 h",
+     "prix": "2 990 €",
+     "url": "https://manage.swipelearn.school/formations/bac-agora.html"
+    },
+    {
+     "id": "bts_cg",
+     "nom": "BTS Comptabilité et gestion",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/bts-cg.html"
+    },
+    {
+     "id": "bts_sam",
+     "nom": "BTS Support à l’action managériale",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "3 890 €",
+     "url": "https://manage.swipelearn.school/formations/bts-sam.html"
+    },
+    {
+     "id": "bts_gpme",
+     "nom": "BTS Gestion de la PME",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "4 190 €",
+     "url": "https://manage.swipelearn.school/formations/bts-gpme.html"
+    },
+    {
+     "id": "tp_secretaire_assistant",
+     "nom": "Préparation au titre professionnel Secrétaire assistant",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-secretaire-assistant.html"
+    },
+    {
+     "id": "tp_secretaire_comptable",
+     "nom": "Préparation au titre professionnel Secrétaire comptable",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 690 €",
+     "url": "https://manage.swipelearn.school/formations/tp-secretaire-comptable.html"
+    },
+    {
+     "id": "tp_gestionnaire_paie",
+     "nom": "Préparation au titre professionnel Gestionnaire de paie",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "4 090 €",
+     "url": "https://manage.swipelearn.school/formations/tp-gestionnaire-paie.html"
+    },
+    {
+     "id": "accueil_standard",
+     "nom": "Accueil physique et téléphonique en entreprise",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 490 €",
+     "url": "https://manage.swipelearn.school/formations/accueil-standard.html"
+    },
+    {
+     "id": "ecrits_pro",
+     "nom": "Écrits professionnels et orthographe",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/ecrits-pro.html"
+    },
+    {
+     "id": "agenda_reunions",
+     "nom": "Agenda, réunions, événements et déplacements professionnels",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/agenda-reunions.html"
+    },
+    {
+     "id": "secretariat_medical",
+     "nom": "Secrétariat médical : accueil, dossier patient et Assurance maladie",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 690 €",
+     "url": "https://manage.swipelearn.school/formations/secretariat-medical.html"
+    },
+    {
+     "id": "classement_archivage",
+     "nom": "Classement, archivage et dématérialisation",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/classement-archivage.html"
+    },
+    {
+     "id": "compta_bases",
+     "nom": "Les bases de la comptabilité : écritures, TVA et clôture",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/compta-bases.html"
+    },
+    {
+     "id": "lire_bilan",
+     "nom": "Comptabilité et gestion pour non-comptables",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 490 €",
+     "url": "https://manage.swipelearn.school/formations/lire-bilan.html"
+    },
+    {
+     "id": "tva_declarations",
+     "nom": "TVA et déclarations fiscales courantes",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 590 €",
+     "url": "https://manage.swipelearn.school/formations/tva-declarations.html"
+    },
+    {
+     "id": "tresorerie_pilotage",
+     "nom": "Trésorerie et pilotage financier de l’entreprise",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 890 €",
+     "url": "https://manage.swipelearn.school/formations/tresorerie-pilotage.html"
+    },
+    {
+     "id": "paie_bases",
+     "nom": "Les bases de la paie : du bulletin à la DSN",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/paie-bases.html"
+    },
+    {
+     "id": "administration_personnel",
+     "nom": "Administration du personnel : de l’embauche à la sortie",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/administration-personnel.html"
+    },
+    {
+     "id": "recrutement",
+     "nom": "Recruter : du besoin à l’intégration, sans discrimination",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 890 €",
+     "url": "https://manage.swipelearn.school/formations/recrutement.html"
+    },
+    {
+     "id": "droit_travail",
+     "nom": "L’essentiel du droit du travail pour l’entreprise",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "890 €",
+     "url": "https://manage.swipelearn.school/formations/droit-travail.html"
+    },
+    {
+     "id": "entretiens_pro",
+     "nom": "Entretiens annuels et entretiens de parcours professionnel",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "790 €",
+     "url": "https://manage.swipelearn.school/formations/entretiens-pro.html"
+    },
+    {
+     "id": "excel",
+     "nom": "Excel du débutant à l’avancé : formules, analyse et tableaux de bord",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "790 €",
+     "url": "https://manage.swipelearn.school/formations/excel.html"
+    },
+    {
+     "id": "word_documents",
+     "nom": "Word et documents professionnels : styles, modèles, diffusion",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/word-documents.html"
+    },
+    {
+     "id": "ia_bureau",
+     "nom": "L’IA générative au bureau : écrire, analyser, vérifier",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 690 €",
+     "url": "https://manage.swipelearn.school/formations/ia-bureau.html"
+    },
+    {
+     "id": "outils_collaboratifs",
+     "nom": "Outils collaboratifs, visioconférence et télétravail",
+     "niv": "Courte",
+     "duree": "environ 42 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/outils-collaboratifs.html"
+    },
+    {
+     "id": "cybersecurite_bureau",
+     "nom": "Cybersécurité et RGPD au bureau",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "790 €",
+     "url": "https://manage.swipelearn.school/formations/cybersecurite-bureau.html"
+    },
+    {
+     "id": "management_equipe",
+     "nom": "Manager une équipe : méthodes et cadre légal",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 790 €",
+     "url": "https://manage.swipelearn.school/formations/management-equipe.html"
+    },
+    {
+     "id": "gestion_temps",
+     "nom": "Gestion du temps et organisation personnelle",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 990 €",
+     "url": "https://manage.swipelearn.school/formations/gestion-temps.html"
+    },
+    {
+     "id": "prise_parole",
+     "nom": "Prise de parole en public et en réunion",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 390 €",
+     "url": "https://manage.swipelearn.school/formations/prise-parole.html"
+    },
+    {
+     "id": "gestion_projet",
+     "nom": "Gestion de projet : cadrer, planifier, piloter et clôturer",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "1 690 €",
+     "url": "https://manage.swipelearn.school/formations/gestion-projet.html"
+    },
+    {
+     "id": "tp_arh",
+     "nom": "Préparation au titre professionnel Assistant ressources humaines",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-arh.html"
+    },
+    {
+     "id": "tp_comptable_assistant",
+     "nom": "Préparation au titre professionnel Comptable assistant",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-comptable-assistant.html"
+    },
+    {
+     "id": "tp_gcf",
+     "nom": "Préparation au titre professionnel Gestionnaire comptable et fiscal",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-gcf.html"
+    },
+    {
+     "id": "tp_assistant_direction",
+     "nom": "Préparation au titre professionnel Assistant de direction",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-assistant-direction.html"
+    },
+    {
+     "id": "tp_sama",
+     "nom": "Préparation au titre pro Secrétaire assistant médico-administratif",
+     "niv": "Titre pro",
+     "duree": "environ 140 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-sama.html"
+    },
+    {
+     "id": "tp_assistant_commercial",
+     "nom": "Préparation au titre professionnel Assistant commercial",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "3 490 €",
+     "url": "https://manage.swipelearn.school/formations/tp-assistant-commercial.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "secretaire-assistant",
+     "nom": "Secrétaire et assistant",
+     "formation": "Accueil physique et téléphonique en entreprise",
+     "pitch": "Secrétaire, assistant, agent d’accueil : accueil, écrits professionnels, agenda, classement, Word, outils collaboratifs. 100 % en ligne.",
+     "missions": [
+      "Accueillir les visiteurs et tenir le standard",
+      "Rédiger courriels, courriers et comptes rendus",
+      "Gérer les agendas, les réunions et les déplacements",
+      "Classer et archiver les documents"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/secretaire-assistant.html"
+    },
+    {
+     "s": "secretaire-medical",
+     "nom": "Secrétaire médical",
+     "formation": "Secrétariat médical : accueil, dossier patient et Assurance maladie",
+     "pitch": "Secrétaire médical en cabinet, centre de santé ou service hospitalier : accueil des patients, rendez-vous, dossier, facturation, secret médical.",
+     "missions": [
+      "Accueillir les patients au téléphone et au guichet",
+      "Organiser les rendez-vous et repérer une demande urgente à transmettre",
+      "Tenir le dossier administratif du patient",
+      "Facturer et suivre les remboursements"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/secretaire-medical.html"
+    },
+    {
+     "s": "comptable",
+     "nom": "Aide-comptable et comptable",
+     "formation": "Les bases de la comptabilité : écritures, TVA et clôture",
+     "pitch": "Aide-comptable, comptable, secrétaire comptable : écritures, TVA, trésorerie, lecture du bilan, Excel, BTS CG et titre pro. 100 % en ligne.",
+     "missions": [
+      "Saisir les achats, les ventes et la banque",
+      "Rapprocher les comptes et relancer les impayés",
+      "Préparer les déclarations de TVA",
+      "Suivre la trésorerie"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/comptable.html"
+    },
+    {
+     "s": "gestionnaire-paie-rh",
+     "nom": "Gestionnaire de paie et assistant RH",
+     "formation": "Les bases de la paie : du bulletin à la DSN",
+     "pitch": "Gestionnaire de paie, assistant RH : bulletin de paie, administration du personnel, recrutement, droit du travail, entretiens. 100 % en ligne.",
+     "missions": [
+      "Établir et contrôler les bulletins de paie",
+      "Préparer la déclaration sociale nominative",
+      "Gérer les embauches, les contrats et les départs",
+      "Suivre les absences et les congés"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/gestionnaire-paie-rh.html"
+    },
+    {
+     "s": "dirigeant-tpe",
+     "nom": "Dirigeant de TPE et assistant de gestion",
+     "formation": "Comptabilité et gestion pour non-comptables",
+     "pitch": "Dirigeant de TPE, conjoint collaborateur, assistant de gestion : lire ses comptes, trésorerie, TVA, embauche, droit du travail. 100 % en ligne.",
+     "missions": [
+      "Lire le bilan et le compte de résultat",
+      "Anticiper la trésorerie et relancer les clients",
+      "Respecter les obligations de TVA",
+      "Embaucher et gérer le personnel dans les règles"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/dirigeant-tpe.html"
+    },
+    {
+     "s": "manager",
+     "nom": "Manager et chef de projet",
+     "formation": "Manager une équipe : méthodes et cadre légal",
+     "pitch": "Manager, chef d’équipe, chef de projet : management, gestion du temps, gestion de projet, prise de parole, entretiens, IA au bureau.",
+     "missions": [
+      "Fixer des objectifs clairs et suivre les résultats",
+      "Déléguer et donner du feedback",
+      "Mener les entretiens annuels et professionnels",
+      "Conduire un projet dans les délais et le budget"
+     ],
+     "url": "https://manage.swipelearn.school/metiers/manager.html"
+    }
+   ]
+  }
+ ]
+}

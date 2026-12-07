@@ -7,7 +7,7 @@ from PIL import Image
 
 NOM, COURT = 'Swipe Learn School', 'Swipe Learn'
 FOND, THEME, OR = '#F2F1EE', '#2B2213', (200, 155, 46)
-VERSION_CACHE = 'sls-v1'
+VERSION_CACHE = 'sls-v2'
 
 
 def tete():

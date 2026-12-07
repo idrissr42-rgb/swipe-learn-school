@@ -21,5 +21,5 @@ formations éligibles au CPF, vrais avis d'élèves (avec leur accord), réseau 
 - Captures montrées par Android dans la fenêtre d’installation : `node outils/captures.js && python3 outils/construire.py`.
 - Après un changement du service worker, augmenter `VERSION_CACHE` dans `mobile_appli.py`.
 
-## Page d’attente (depuis le 30/10/2026)
-Le site en ligne est une page d’attente générée par `outils/attente.py` (accueil, 404, plan du site, et un service worker qui vide les anciens caches). Le vrai site reste dans `outils/construire.py` : pour le remettre, relancer `construire.py` et restaurer l’ancien `public/sw.js` depuis l’historique git.
+## Site rouvert (07/12/2026)
+La page d’attente du 30/10 est remplacée par le vrai site. Les cinq écoles ouvertes (Cook, Sell, Care, IA, Manage) sont lues dans leurs dépôts : `python3 outils/ecoles.py` (écrit `outils/source/ecoles.json`), puis `python3 outils/construire.py`. Build et Drive restent « ouverture prochaine ». `outils/attente.py` reste disponible pour remettre une page d’attente.
