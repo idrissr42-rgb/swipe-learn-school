@@ -366,6 +366,9 @@ rep('</head>', """<style>/* accueil : carrousel remonté */
 # ------------------------------------------------------------------ contrôles
 for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00', 'maquette', 'DocuSign', 'plateforme.html', 'Éligible CPF', '100 %', 'témoign', 'sans avance de frais', 'Lyon<br>']:
     assert interdit not in h, 'reste : ' + interdit
+# couche « verre » (outils/style_verre.py) : après tous les autres styles ; les pages Recrutement en héritent
+import style_verre as SV
+h = SV.appliquer(h)
 os.makedirs(os.path.join(RAC, 'public'), exist_ok=True)
 open(os.path.join(RAC, 'public/index.html'), 'w', encoding='utf-8').write(h)
 open(os.path.join(RAC, 'public/robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
