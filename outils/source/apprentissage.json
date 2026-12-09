@@ -237,7 +237,7 @@
     {
      "cle": "sell:cap_epc",
      "diplome": "CAP",
-     "titre": "CAP Equipier polyvalent du commerce",
+     "titre": "CAP Équipier polyvalent du commerce",
      "rncp": "RNCP40994"
     },
     {
@@ -309,7 +309,7 @@
     {
      "cle": "care:bts_esf",
      "diplome": "BTS",
-     "titre": "BTS Economie sociale familiale",
+     "titre": "BTS Économie sociale familiale",
      "rncp": "RNCP36938"
     },
     {
