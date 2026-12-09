@@ -1,13 +1,21 @@
-# Pages « Recrutement » du site du groupe : une page liste (/recrutement/) et une page par offre.
-# Données : outils/source/recrutement.json (textes des annonces validés dans le pilote, module expansion-region).
+# Pages « Recrutement » du site du groupe (demande de la direction du 09/12/2026) :
+#   /recrutement/                 les offres pour travailler avec l'école (filtre par ville)
+#   /recrutement/<offre>/         une page par offre, avec le formulaire de candidature
+#   /recrutement/apprentissage/   « je cherche un apprentissage » (formulaire)
+#   /recrutement/entreprises/     « je recrute un apprenti » (formulaire)
+# Les formulaires écrivent dans le pilote (API ci-dessous) : la direction lit les demandes dans l'écran « Candidatures ».
+# Données des offres : outils/source/recrutement.json (textes validés dans le pilote, module expansion-region).
 # Chaque page d'offre porte un bloc JobPosting (une seule offre par page, texte identique à ce qui est affiché,
 # moyen de postuler sur la page), selon la documentation de Google lue le 09/12/2026 :
 # https://developers.google.com/search/docs/appearance/structured-data/job-posting (mise à jour du 08/09/2026).
-# La page liste ne porte aucun bloc JobPosting : Google le réserve aux pages d'une seule offre.
+# Aucune offre d'apprentissage n'est affichée tant qu'une entreprise réelle n'en a pas confié une à l'école.
+# Durée de conservation des candidatures : 2 ans au plus après le dernier contact, avec l'accord de la personne
+# (CNIL, « Recrutement : un employeur peut-il conserver mon dossier ? », lu le 09/12/2026).
 import json, os, re, html
 from urllib.parse import quote
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+API = 'https://pilote.swipelearn.school/api/candidatures'
 E = lambda s: html.escape(str(s), quote=True)
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 VILLES = ['Lyon', 'Paris', 'Bordeaux', 'Toulouse', 'Lille']  # Lyon d'abord : le centre le plus proche du siège
@@ -15,6 +23,8 @@ RESUME = {
     'responsable': 'Ouvrir le centre, constituer le premier groupe d’apprentis et animer les séances sur place.',
     'developpement': 'Faire connaître l’école auprès des employeurs et suivre chaque dossier jusqu’à la signature.',
 }
+DOMAINES = [('cuisine', 'Cuisine et restauration'), ('vente', 'Vente et commerce'), ('soin', 'Aide à la personne'),
+            ('numerique', 'Numérique et intelligence artificielle'), ('gestion', 'Gestion et secrétariat'), ('indecis', 'Je ne sais pas encore')]
 
 
 def typo(s):
@@ -32,25 +42,42 @@ def date_fr(iso):
 STYLE = '''<style>/* SL_RECRUTEMENT */
 .rc-fil{font-size:.92rem;font-weight:700;margin-bottom:16px}
 .rc-fil a{color:var(--moutarde-f)}
-.rc-tete{padding:56px 0 20px}
-.rc-tete h1{font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:1.04;letter-spacing:-.025em;word-spacing:0;max-width:16ch}
-.rc-tete p{max-width:62ch;font-size:18px;line-height:1.55;margin-top:20px}
-.rc-tete p.rc-cond{font-size:1rem;font-weight:700;color:var(--taupe);margin-top:12px}
-.rc-villes{padding:12px 0 40px}
+.rc-tete{padding:48px 0 14px}
+.rc-tete h1{font-size:clamp(2.1rem,4.8vw,3.8rem);line-height:1.05;letter-spacing:-.025em;word-spacing:0;max-width:18ch}
+.rc-tete p{max-width:62ch;font-size:18px;line-height:1.55;margin-top:16px}
+.rc-entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.rc-entrees a{display:block;background:var(--blanc);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--encre)}
+.rc-entrees a b{display:block;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.12rem;line-height:1.2}
+.rc-entrees a span{display:block;font-size:.9rem;color:var(--taupe);margin-top:2px}
+.rc-entrees a[aria-current]{background:var(--fond-sombre);color:#F2EDE2}
+.rc-entrees a[aria-current] span{color:#D9CFB8}
+.rc-villes{padding:26px 0 40px}
+.rc-villes>.wrap>h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.015em;max-width:26ch}
+.rc-cond{max-width:62ch;font-weight:700;color:var(--taupe);margin-top:10px}
+.rc-puces{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.rc-puces button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--blanc);color:var(--encre);cursor:pointer}
+.rc-puces button[aria-pressed=true]{background:var(--moutarde);color:var(--encre)}
 .rc-ville{display:grid;grid-template-columns:minmax(210px,.75fr) 2fr;gap:10px 36px;padding:20px 0;align-items:start}
-.rc-ville h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1;letter-spacing:-.02em}
-.rc-ville h2 small{display:block;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:0;color:var(--taupe);margin-top:8px}
+.rc-ville[hidden]{display:none}
+.rc-ville h3{font-size:clamp(2rem,3.6vw,3rem);line-height:1;letter-spacing:-.02em}
+.rc-ville h3 small{display:block;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:0;color:var(--taupe);margin-top:8px}
 .rc-liste{display:grid;gap:10px}
 .rc-offre{display:block;background:var(--blanc);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--encre)}
 .rc-offre b{display:block;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.14rem;line-height:1.25}
 .rc-offre span{display:block;font-size:.94rem;color:var(--taupe);margin-top:2px}
+.rc-offre i{display:block;font-style:normal;font-weight:700;font-size:.92rem;color:var(--moutarde-f);margin-top:8px}
 .rc-offre:hover b{color:var(--moutarde-f)}
-.rc-offre:focus-visible,.rc-page a:focus-visible,.rc-fil a:focus-visible{outline:3px solid var(--moutarde);outline-offset:3px}
+.rc-offre:focus-visible,.rc-entrees a:focus-visible,.rc-page a:focus-visible,.rc-fil a:focus-visible,.rc-puces button:focus-visible,.rc-duo a:focus-visible{outline:3px solid var(--moutarde);outline-offset:3px}
 .rc-plus{padding:8px 0 72px}
-.rc-plus .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .rc-plus h2{font-size:1.5rem;line-height:1.15;margin-bottom:10px}
-.rc-plus ul{padding-left:1.15em}.rc-plus li{margin-bottom:6px}
-.rc-plus p{max-width:56ch;margin-bottom:10px}.rc-plus a:not(.btn){color:var(--moutarde-f);font-weight:700}
+.rc-plus ul{padding-left:1.15em;max-width:62ch}.rc-plus li{margin-bottom:6px}
+.rc-duo{padding:22px 0 72px}
+.rc-duo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.rc-duo h2{font-size:1.4rem;line-height:1.2;margin:0 0 8px}
+.rc-duo p{max-width:56ch;margin-bottom:12px}
+.rc-duo ol,.rc-duo ul{padding-left:1.25em;max-width:56ch;margin-bottom:18px}.rc-duo li{margin-bottom:8px}
+.rc-duo a:not(.btn){color:var(--moutarde-f);font-weight:700}
+.rc-duo .rc-postuler{margin-top:0}
 .rc-page{padding:34px 0 72px}
 .rc-page .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);grid-template-areas:"titre fiche" "corps fiche";gap:8px 44px;align-items:start}
 .rc-titre{grid-area:titre}.rc-corps{grid-area:corps}.rc-fiche{grid-area:fiche}
@@ -60,8 +87,8 @@ STYLE = '''<style>/* SL_RECRUTEMENT */
 .rc-corps h2{font-size:1.35rem;line-height:1.2;margin:28px 0 6px}
 .rc-corps ul{padding-left:1.15em;max-width:66ch}.rc-corps li{margin-bottom:6px}
 .rc-corps a:not(.btn){color:var(--moutarde-f);font-weight:700}
-.rc-postuler{background:var(--blanc);border-radius:var(--r);padding:24px;margin-top:32px}
-.rc-postuler h2{margin-top:0}.rc-postuler .btn{margin-top:16px}
+.rc-postuler{background:var(--blanc);border-radius:var(--r);padding:24px;margin-top:32px;scroll-margin-top:96px}
+.rc-postuler h2{margin-top:0}.rc-postuler>p{margin-top:6px}
 .rc-autres{margin-top:32px}.rc-autres ul{list-style:none;padding:0}.rc-autres li{margin-bottom:8px}
 .rc-fiche{background:var(--fond-sombre);color:#F2EDE2;border-radius:var(--r);padding:26px;position:sticky;top:100px}
 .rc-fiche dt{font-size:.86rem;font-weight:700;color:#D9CFB8;margin-top:14px}
@@ -69,22 +96,144 @@ STYLE = '''<style>/* SL_RECRUTEMENT */
 .rc-fiche dd{margin:2px 0 0;font-weight:700;line-height:1.4}
 .rc-fiche .btn{width:100%;justify-content:center;margin-top:22px;min-height:48px}
 .rc-fiche small{display:block;margin-top:12px;color:#D9CFB8;font-size:.86rem}
+/* formulaires */
+.rc-form{display:grid;gap:16px;margin-top:18px}
+.rc-form[hidden],.rc-merci[hidden],.rc-erreur[hidden]{display:none}
+.rc-champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc-champs label,.rc-champs fieldset{display:grid;gap:6px;font-weight:700;font-size:.95rem;min-width:0;align-content:start}
+.rc-champs fieldset{border:0;padding:0;margin:0}.rc-champs legend{padding:0;margin-bottom:6px}
+.rc-champs .rc-large{grid-column:1/-1}
+.rc-aide{font-weight:400;color:var(--taupe);font-size:.86rem}
+.rc-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.rc-form select,.rc-form textarea{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--beige-f);border-radius:12px;background:var(--creme);color:var(--encre)}
+.rc-form textarea{min-height:112px;resize:vertical}
+.rc-form input[type=file]{font:inherit;font-size:.95rem;font-weight:400;max-width:100%}
+.rc-form input:focus-visible,.rc-form select:focus-visible,.rc-form textarea:focus-visible{outline:3px solid var(--moutarde);outline-offset:1px}
+.rc-radios{display:flex;gap:22px;flex-wrap:wrap;font-weight:400}
+.rc-radios label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.rc-form input[type=radio],.rc-form input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--moutarde-f)}
+.rc-coche{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}
+.rc-coche input{margin-top:2px}
+.rc-piege{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rc-erreur{background:#FBE9E7;color:#8C1D18;border-radius:12px;padding:12px 14px;font-weight:700}
+.rc-form .btn{justify-self:start;min-height:50px}
+.rc-form .btn[disabled]{opacity:.6;cursor:default}
+.rc-donnees{font-size:.88rem;color:var(--taupe)}
+.rc-donnees summary{cursor:pointer;font-weight:700;min-height:32px}
+.rc-donnees p{margin-top:8px;max-width:66ch}
+.rc-merci{background:var(--fond-sombre);color:#F2EDE2;border-radius:18px;padding:22px;margin-top:18px}
+.rc-merci b{display:block;font-family:'Baloo 2',cursive;font-size:1.3rem;line-height:1.2;margin-bottom:6px}
+.rc-merci:focus{outline:3px solid var(--moutarde);outline-offset:3px}
 @media(max-width:860px){
  .rc-page .wrap{grid-template-columns:1fr;grid-template-areas:"titre" "fiche" "corps";gap:18px}
  .rc-fiche{position:static}
- .rc-plus .wrap{grid-template-columns:1fr;gap:28px}
+ .rc-duo .wrap{grid-template-columns:1fr;gap:10px}
+ .rc-entrees{grid-template-columns:1fr}
 }
 @media(max-width:700px){
- .rc-tete{padding:30px 0 10px}.rc-tete p{font-size:1rem}
+ .rc-tete{padding:26px 0 6px}.rc-tete p{font-size:1rem}
+ .rc-entrees{margin-top:18px}.rc-entrees a{padding:12px 16px}
  .rc-ville{grid-template-columns:1fr;padding:16px 0}
- .rc-page{padding:22px 0 48px}
- .rc-postuler .btn{width:100%;justify-content:center;min-height:48px}
+ .rc-page{padding:22px 0 48px}.rc-duo{padding:14px 0 48px}
+ .rc-postuler{padding:18px}
+ .rc-champs{grid-template-columns:1fr}
+ .rc-form .btn{width:100%;justify-content:center}
 }
 </style>'''
 
 SCRIPT_NAV = '''<script>(function(){var n=document.getElementById('nav'),b=document.getElementById('burger'),m=document.querySelector('nav ul');
 addEventListener('scroll',function(){n.classList.toggle('scrolled',scrollY>10)},{passive:true});
-if(b&&m)b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});})();</script>'''
+if(b&&m)b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});
+/* filtre par ville de la page des offres */
+var puces=[].slice.call(document.querySelectorAll('.rc-puces button'));
+puces.forEach(function(p){p.addEventListener('click',function(){var v=p.getAttribute('data-ville');
+ puces.forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false')});
+ [].forEach.call(document.querySelectorAll('.rc-ville'),function(g){g.hidden=!!v&&g.getAttribute('data-ville')!==v})})});
+})();</script>'''
+
+# Envoi des formulaires au pilote. Le champ « site » est un piège à robots ; « duree » = temps passé sur la page.
+SCRIPT_FORM = '''<script>(function(){var API='__API__',CONTACT='__CONTACT__',t0=Date.now();
+[].forEach.call(document.querySelectorAll('form.rc-form'),function(f){
+ var err=f.querySelector('.rc-erreur'),btn=f.querySelector('button[type=submit]'),lib=btn.textContent,merci=f.parentNode.querySelector('.rc-merci');
+ function dire(m){err.textContent=m;err.hidden=!m;if(m)err.scrollIntoView({block:'nearest'})}
+ function fin(){btn.disabled=false;btn.textContent=lib}
+ f.addEventListener('submit',function(e){e.preventDefault();dire('');
+  var d={action:'deposer',genre:f.getAttribute('data-genre'),duree:Date.now()-t0},manque='';
+  if(f.getAttribute('data-offre')){d.offre=f.getAttribute('data-offre');d.offreTitre=f.getAttribute('data-offre-titre')}
+  [].forEach.call(f.elements,function(c){if(!c.name||c.type==='file')return;
+   if(c.type==='checkbox'){d[c.name]=c.checked;return}
+   if(c.type==='radio'){if(c.checked)d[c.name]=c.value;return}
+   var v=String(c.value||'').trim();d[c.name]=c.type==='number'?Number(v||1):v;
+   if(c.required&&!v&&!manque)manque=c.getAttribute('data-nom')||c.name});
+  if(manque)return dire('Il manque : '+manque+'.');
+  if(!d.tel&&!d.email)return dire('Indiquez un téléphone ou un e-mail pour que l’école vous rappelle.');
+  function envoyer(){btn.disabled=true;btn.textContent='Envoi en cours…';
+   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+    .then(function(x){if(x.s===200&&x.j&&x.j.ok){f.hidden=true;merci.querySelector('[data-ref]').textContent=x.j.reference||'';merci.hidden=false;merci.focus();merci.scrollIntoView({block:'center'})}
+      else{fin();dire((x.j&&x.j.erreur)||'Envoi refusé. Réessayez dans un instant.')}})
+    .catch(function(){fin();dire('Envoi impossible pour le moment. Vérifiez votre connexion, ou écrivez à '+CONTACT+'.')})}
+  var c=f.elements.cv,fic=c&&c.files&&c.files[0];
+  if(!fic)return envoyer();
+  if(fic.size>3000000)return dire('CV trop lourd : 3 Mo au plus.');
+  if(fic.type!=='application/pdf'&&!/\\.pdf$/i.test(fic.name))return dire('Le CV doit être un fichier PDF.');
+  var lec=new FileReader();lec.onerror=function(){dire('Le CV n’a pas pu être lu. Réessayez, ou envoyez sans le CV.')};
+  lec.onload=function(){d.cv={nom:fic.name,base64:String(lec.result).split(',')[1]||''};envoyer()};lec.readAsDataURL(fic)})});
+})();</script>'''
+
+
+def champ(nom, libelle, type_='text', requis=False, auto='', aide='', large=False, extra=''):
+    classe = ' class="rc-large"' if large else ''
+    etoile = ' *' if requis else ''
+    aide = f' <span class="rc-aide">{aide}</span>' if aide else ''
+    auto = f' autocomplete="{auto}"' if auto else ''
+    return (f'<label{classe}><span>{libelle}{etoile}{aide}</span>'
+            f'<input name="{nom}" type="{type_}"{" required" if requis else ""}{auto} data-nom="{E(libelle[0].lower() + libelle[1:])}" {extra}></label>')
+
+
+def formulaire(genre, contact, offre=None):
+    """Formulaire de candidature : mêmes champs que ceux lus par /api/candidatures du pilote."""
+    domaines = ('<label>Domaine *<select name="domaine" required data-nom="le domaine"><option value="">Choisir</option>'
+                + ''.join(f'<option value="{k}">{E(v)}</option>' for k, v in DOMAINES if not (genre == 'entreprise' and k == 'indecis')) + '</select></label>')
+    contact_champs = (champ('tel', 'Téléphone', 'tel', auto='tel', extra='inputmode="tel" maxlength="30"')
+                      + champ('email', 'E-mail', 'email', auto='email', extra='maxlength="120"'))
+    piege = '<label class="rc-piege" aria-hidden="true">Site <input name="site" type="text" tabindex="-1" autocomplete="off"></label>'
+    garder = '<label class="rc-coche rc-large"><input type="checkbox" name="garder"><span>J’accepte que l’école garde mon dossier deux ans au plus pour me recontacter si un autre poste s’ouvre.</span></label>'
+    cv = '<label class="rc-large"><span>Votre CV <span class="rc-aide">en PDF, 3 Mo au plus{}</span></span><input name="cv" type="file" accept="application/pdf,.pdf"></label>'
+    if genre == 'collaborateur':
+        champs = (champ('prenom', 'Prénom', requis=True, auto='given-name', extra='maxlength="60"') + champ('nom', 'Nom', requis=True, auto='family-name', extra='maxlength="60"')
+                  + contact_champs + champ('ville', 'Votre ville', requis=True, auto='address-level2', large=True, extra='maxlength="80"')
+                  + '<label class="rc-large">Quelques lignes sur votre métier<textarea name="message" maxlength="2000"></textarea></label>' + cv.format('') + garder)
+        bouton, merci = 'Envoyer ma candidature', 'Candidature envoyée.'
+        attrs = f' data-offre="{E(offre["slug"])}" data-offre-titre="{E(offre["titre"])}"'
+    elif genre == 'apprenti':
+        champs = (champ('prenom', 'Prénom', requis=True, auto='given-name', extra='maxlength="60"') + champ('nom', 'Nom', requis=True, auto='family-name', extra='maxlength="60"')
+                  + contact_champs + champ('ville', 'Votre ville', requis=True, auto='address-level2', extra='maxlength="80"') + domaines
+                  + '<fieldset class="rc-large"><legend>Avez-vous déjà une entreprise prête à vous prendre en apprentissage ?</legend><span class="rc-radios"><label><input type="radio" name="aEntreprise" value="oui"> Oui</label><label><input type="radio" name="aEntreprise" value="non"> Pas encore</label></span></fieldset>'
+                  + '<label class="rc-large">Votre projet en quelques lignes<textarea name="message" maxlength="2000"></textarea></label>' + cv.format(', si vous en avez un') + garder)
+        bouton, merci, attrs = 'Envoyer ma demande', 'Demande envoyée.', ''
+    else:
+        champs = (champ('entreprise', 'Nom de l’entreprise', requis=True, auto='organization', extra='maxlength="120"') + champ('siret', 'SIRET', aide='facultatif', extra='inputmode="numeric" maxlength="20"')
+                  + champ('nom', 'Votre nom', requis=True, auto='name', extra='maxlength="60"') + champ('ville', 'Ville du poste', requis=True, auto='address-level2', extra='maxlength="80"')
+                  + contact_champs + champ('poste', 'Poste proposé', requis=True, extra='maxlength="160"') + domaines
+                  + champ('nombre', 'Nombre d’apprentis', 'number', extra='min="1" max="20" value="1" inputmode="numeric"')
+                  + '<label class="rc-large">Précisions<textarea name="message" maxlength="2000"></textarea></label>')
+        bouton, merci, attrs = 'Envoyer ma demande', 'Demande envoyée.', ''
+    if genre == 'entreprise':
+        donnees = (f'Vos réponses sont envoyées à SWIPE LEARN SCHOOL (40 rue de la Badouillère, 42000 Saint-Étienne) pour vous rappeler et suivre votre demande. Seule la direction de l’école les lit. '
+                   f'Vous pouvez demander à les consulter, les corriger ou les faire supprimer en écrivant à {contact}, et saisir la CNIL (cnil.fr) si vous estimez que vos droits ne sont pas respectés.')
+    else:
+        donnees = (f'Vos réponses sont envoyées à SWIPE LEARN SCHOOL (40 rue de la Badouillère, 42000 Saint-Étienne) pour étudier votre candidature. Seule la direction de l’école les lit. '
+                   f'Sans votre accord, elles sont supprimées quand le recrutement est terminé ; si vous cochez la case, elles sont gardées deux ans au plus après notre dernier contact. '
+                   f'Vous pouvez demander à les consulter, les corriger ou les faire supprimer en écrivant à {contact}, et saisir la CNIL (cnil.fr) si vous estimez que vos droits ne sont pas respectés.')
+    return f'''<form class="rc-form" data-genre="{genre}"{attrs} novalidate>
+      <div class="rc-champs">{champs}{piege}</div>
+      <p class="rc-aide">Les cases marquées d’un astérisque sont obligatoires. Téléphone ou e-mail&nbsp;: au moins l’un des deux.</p>
+      <p class="rc-erreur" role="alert" hidden></p>
+      <button class="btn btn-m" type="submit">{bouton}</button>
+      <details class="rc-donnees"><summary>Vos données</summary><p>{typo(donnees)}</p></details>
+      <noscript><p class="rc-aide">Ce formulaire a besoin de JavaScript. Vous pouvez aussi écrire à <a href="mailto:{contact}">{contact}</a>.</p></noscript>
+    </form>
+    <div class="rc-merci" role="status" tabindex="-1" hidden><b>{merci}</b>Votre numéro de dossier&nbsp;: <span data-ref></span>. L’école vous recontacte par téléphone ou par e-mail.</div>'''
 
 
 def construire(h, public, site, contact, script_appli):
@@ -101,6 +250,7 @@ def construire(h, public, site, contact, script_appli):
     nav = re.sub(r'href="#([a-z]+)"', r'href="/#\1"', nav)
     pied = re.sub(r'href="#([a-z]+)"', r'href="/#\1"', pied)
     assert 'href="/recrutement/"' in pied, 'lien Recrutement absent du pied de page'
+    script_form = SCRIPT_FORM.replace('__API__', API).replace('__CONTACT__', contact)
 
     def page(chemin, titre, desc, corps, ld):
         assert len(titre) <= 60, (titre, len(titre))
@@ -115,9 +265,10 @@ def construire(h, public, site, contact, script_appli):
         t, n = re.subn(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{E(desc)}">', t); assert n == 1
         t, n = re.subn(r'<script type="application/ld\+json">.*?</script>',
                        lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>', t, flags=re.S); assert n == 1
-        doc = t + STYLE + '\n</head>\n<body>\n\n' + nav + '\n\n<main>\n' + corps + '\n</main>\n\n' + pied + '\n\n' + SCRIPT_NAV + '\n' + script_appli + '\n</body>\n</html>\n'
-        for interdit in ['Swipe and', 'SWIPE AND', 'candidat libre', 'pris en charge']:
-            assert interdit not in doc, 'reste : ' + interdit
+        doc = (t + STYLE + '\n</head>\n<body>\n\n' + nav + '\n\n<main>\n' + corps + '\n</main>\n\n' + pied + '\n\n' + SCRIPT_NAV + '\n'
+               + (script_form + '\n' if 'rc-form' in corps else '') + script_appli + '\n</body>\n</html>\n')
+        for interdit in ['Swipe and', 'SWIPE AND', 'candidat libre', 'pris en charge', 'gratuit']:
+            assert interdit not in doc[doc.index('<main>'):doc.index('</main>')], 'reste : ' + interdit
         d = os.path.join(public, chemin.strip('/'))
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc)
@@ -126,28 +277,87 @@ def construire(h, public, site, contact, script_appli):
     fil = lambda *x: {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': site + c} for i, (n, c) in enumerate(x)]}
     urls = []
 
-    # ------------------------------------------------------------------ page liste
+    def entrees(ici):
+        """Les trois portes, en haut des trois pages : de vrais liens, la page en cours marquée."""
+        lignes = [('/recrutement/', 'Travailler avec l’école', f'{len(O)} postes ouverts dans {len(VILLES)} villes'),
+                  ('/recrutement/apprentissage/', 'Trouver un apprentissage', 'L’école cherche une entreprise avec vous'),
+                  ('/recrutement/entreprises/', 'Recruter un apprenti', 'Déposez votre besoin, l’école vous rappelle')]
+        # un div, pas un nav : la règle « nav » du site (barre du haut, fixe et sombre) s'appliquerait
+        return '<div class="rc-entrees" role="navigation" aria-label="Vous êtes">' + ''.join(
+            '<a href="{}"{}><b>{}</b><span>{}</span></a>'.format(c, ' aria-current="page"' if c == ici else '', a, b) for c, a, b in lignes) + '</div>'
+
+    # ------------------------------------------------------------------ les offres pour travailler avec l'école
     un = O[0]
     villes_html = ''
     for v in VILLES:
-        lignes = ''.join(f'<a class="rc-offre" href="/recrutement/{o["slug"]}/"><b>{typo(o["titre"])}</b><span>{typo(RESUME[o["poste"]])}</span></a>' for o in par_ville[v])
-        villes_html += f'<div class="rc-ville"><h2>{E(v)}<small>{E(par_ville[v][0]["region"])}</small></h2><div class="rc-liste">{lignes}</div></div>\n'
+        lignes = ''.join(f'<a class="rc-offre" href="/recrutement/{o["slug"]}/"><b>{typo(o["titre"])}</b><span>{typo(RESUME[o["poste"]])}</span><i>Voir l’offre et postuler</i></a>' for o in par_ville[v])
+        villes_html += f'<div class="rc-ville" data-ville="{E(v)}"><h3>{E(v)}<small>{E(par_ville[v][0]["region"])}</small></h3><div class="rc-liste">{lignes}</div></div>\n'
+    puces = '<div class="rc-puces" role="group" aria-label="Filtrer par ville"><button type="button" data-ville="" aria-pressed="true">Toutes les villes</button>' + ''.join(
+        f'<button type="button" data-ville="{E(v)}" aria-pressed="false">{E(v)}</button>' for v in VILLES) + '</div>'
     apports = next(b for b in un['blocs'] if b['t'] == 'Ce que l’école apporte')
-    sujet = quote('Candidature : poste et ville')
+    sans_prime = re.sub(r", plus une prime.*$", ".", un["remuneration"])
     corps = f'''<header class="rc-tete"><div class="wrap">
-  <h1>Nous ouvrons à Lyon, Paris, Bordeaux, Toulouse et Lille.</h1>
-  <p>Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle&nbsp;; un peu plus du quart des heures se fait sur place, près de chez eux. Dans chaque ville, nous recrutons deux personnes&nbsp;: celle qui ouvre le centre et celle qui le fait connaître auprès des employeurs.</p>
-  <p class="rc-cond">Pour chaque poste&nbsp;: {typo(un["contrat"])} {typo(re.sub(r", plus une prime.*$", ".", un["remuneration"]))} Prise de poste {typo(un["prise"])}.</p>
+  <h1>Offres d’emploi et d’apprentissage</h1>
+  <p>Postulez en ligne, sans créer de compte&nbsp;: l’école vous rappelle.</p>
+  {entrees('/recrutement/')}
 </div></header>
 <section class="rc-villes" aria-label="Les offres par ville"><div class="wrap">
+  <h2>Nous ouvrons à Lyon, Paris, Bordeaux, Toulouse et Lille.</h2>
+  <p class="rc-cond">Dans chaque ville, deux postes&nbsp;: la personne qui ouvre le centre et celle qui le fait connaître auprès des employeurs. {typo(un["contrat"])} {typo(sans_prime)} Prise de poste {typo(un["prise"])}.</p>
+  {puces}
 {villes_html}</div></section>
 <section class="rc-plus"><div class="wrap">
-  <div><h2>Ce que l’école apporte</h2><ul>{''.join(f'<li>{typo(x)}</li>' for x in apports['l'])}</ul></div>
-  <div><h2>Pour postuler</h2><p>Envoyez votre CV et quelques lignes sur votre métier et votre ville à <a href="mailto:{contact}?subject={sujet}">{contact}</a>, en indiquant le poste et la ville. {typo(un["frais"])}</p><p>Vous habitez une autre ville&nbsp;? Dites-le dans votre message.</p></div>
+  <h2>Ce que l’école apporte</h2><ul>{''.join(f'<li>{typo(x)}</li>' for x in apports['l'])}</ul>
 </div></section>'''
-    urls.append(page('/recrutement/', 'Recrutement en région | Swipe Learn School',
-                     'Swipe Learn School ouvre des centres à Lyon, Paris, Bordeaux, Toulouse et Lille et recrute dans chaque ville. Dix postes, CDI ou indépendant.',
+    urls.append(page('/recrutement/', 'Recrutement : offres et candidatures | Swipe Learn School',
+                     'Swipe Learn School recrute à Lyon, Paris, Bordeaux, Toulouse et Lille. Dix postes, candidature en ligne. Apprentis et entreprises : déposez votre demande.',
                      corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'))]}))
+
+    # ------------------------------------------------------------------ je cherche un apprentissage
+    corps = f'''<header class="rc-tete"><div class="wrap">
+  <h1>Trouver un apprentissage</h1>
+  <p>Vous voulez apprendre un métier en travaillant&nbsp;? Laissez vos coordonnées&nbsp;: l’école vous rappelle, fait le point sur votre projet et cherche une entreprise avec vous.</p>
+  {entrees('/recrutement/apprentissage/')}
+</div></header>
+<section class="rc-duo"><div class="wrap">
+  <div>
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li>Vous remplissez le formulaire, avec ou sans CV.</li>
+      <li>L’école vous rappelle pour faire le point sur votre projet et sur le métier visé.</li>
+      <li>Nous cherchons ensemble une entreprise près de chez vous. Si vous en avez déjà une, nous préparons le contrat et la convention de formation avec elle.</li>
+    </ol>
+    <p>Les cours se suivent en ligne et en classe virtuelle&nbsp;; un peu plus du quart des heures se fait sur place, près de chez vous.</p>
+    <p>Vous avez moins de 18 ans&nbsp;? Remplissez le formulaire avec l’un de vos parents.</p>
+    <p>Les offres d’apprentissage que les entreprises nous confient seront publiées sur cette page.</p>
+  </div>
+  <div class="rc-postuler" id="postuler"><h2>Déposer ma demande</h2>{formulaire('apprenti', contact)}</div>
+</div></section>'''
+    urls.append(page('/recrutement/apprentissage/', 'Trouver un apprentissage | Swipe Learn School',
+                     'Vous cherchez un contrat d’apprentissage ? Laissez vos coordonnées : Swipe Learn School vous rappelle et cherche une entreprise avec vous.',
+                     corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Trouver un apprentissage', '/recrutement/apprentissage/'))]}))
+
+    # ------------------------------------------------------------------ je recrute un apprenti
+    corps = f'''<header class="rc-tete"><div class="wrap">
+  <h1>Recruter un apprenti</h1>
+  <p>Dites-nous le poste et la ville&nbsp;: l’école vous rappelle, vous présente des candidats et prépare avec vous le contrat et la convention de formation.</p>
+  {entrees('/recrutement/entreprises/')}
+</div></header>
+<section class="rc-duo"><div class="wrap">
+  <div>
+    <h2>Ce que fait l’école</h2>
+    <ul>
+      <li>Chercher des candidats et vous les présenter.</li>
+      <li>Préparer avec vous le contrat d’apprentissage et la convention de formation.</li>
+      <li>Former l’apprenti&nbsp;: cours en ligne et en classe virtuelle, séances sur place, travail rendu chaque semaine depuis votre entreprise.</li>
+    </ul>
+    <p>Restaurants, commerces, structures de soin, entreprises de services&nbsp;: Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne.</p>
+  </div>
+  <div class="rc-postuler" id="postuler"><h2>Déposer mon besoin</h2>{formulaire('entreprise', contact)}</div>
+</div></section>'''
+    urls.append(page('/recrutement/entreprises/', 'Recruter un apprenti | Swipe Learn School',
+                     'Vous cherchez un apprenti ? Déposez votre besoin : Swipe Learn School vous présente des candidats et prépare le contrat avec vous.',
+                     corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Recruter un apprenti', '/recrutement/entreprises/'))]}))
 
     # ------------------------------------------------------------------ une page par offre
     S = D['salaire']
@@ -173,17 +383,18 @@ def construire(h, public, site, contact, script_appli):
       <dt>Prise de poste</dt><dd>{typo(o["prise"][0].upper() + o["prise"][1:])}</dd>
       <dt>Lieu de travail</dt><dd>{typo(o["lieu"])}</dd>
     </dl>
-    <a class="btn btn-m" href="{mailto}">Postuler par e-mail</a>
+    <a class="btn btn-m" href="#postuler">Postuler</a>
     <small>Offre publiée le {date_fr(D["publie"])}.</small>
   </aside>
   <div class="rc-corps">
     <p>{typo(o["intro"])}</p>
     {blocs}
     <p>{typo(o["evolution"])}</p>
-    <div class="rc-postuler">
-      <h2>Pour postuler</h2>
-      <p>Envoyez {typo(o["postuler"])} à <a href="{mailto}">{contact}</a>. {typo(o["frais"])}</p>
-      <a class="btn btn-m" href="{mailto}">Postuler par e-mail</a>
+    <div class="rc-postuler" id="postuler">
+      <h2>Postuler</h2>
+      <p>Quelques lignes et votre CV suffisent. {typo(o["frais"])}</p>
+      {formulaire('collaborateur', contact, o)}
+      <p class="rc-aide" style="margin-top:14px">Vous préférez écrire&nbsp;? <a href="{mailto}">{contact}</a></p>
     </div>
     <div class="rc-autres"><h2>Les autres offres</h2><ul>{autres}</ul></div>
   </div>
@@ -191,11 +402,11 @@ def construire(h, public, site, contact, script_appli):
         # description du bloc JobPosting : le même texte que la page (Google ne lit que p, ul et li)
         desc_html = (f'<p>{E(o["intro"])}</p>' + ''.join(f'<p>{E(b["t"])}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in b["l"])}</ul>' for b in o['blocs'])
                      + f'<p>{E(o["evolution"])}</p><p>Contrat : {E(o["contrat"])} Rémunération : {E(o["remuneration"])} Prise de poste : {E(o["prise"])}.</p>'
-                     + f'<p>Lieu de travail : {E(o["lieu"])}. {E(o["frais"])}</p><p>Pour postuler : {E(o["postuler"])}, à {contact}.</p>')
+                     + f'<p>Lieu de travail : {E(o["lieu"])}. {E(o["frais"])}</p><p>Pour postuler : le formulaire de cette page, ou {contact}.</p>')
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'JobPosting', '@id': site + chemin + '#offre', 'title': o['titre'], 'description': desc_html,
              'datePosted': D['publie'], 'validThrough': D['valable'] + 'T23:59:59+01:00',
-             'employmentType': ['FULL_TIME', 'CONTRACTOR'],
+             'employmentType': ['FULL_TIME', 'CONTRACTOR'], 'directApply': True,
              'identifier': {'@type': 'PropertyValue', 'name': 'Swipe Learn School', 'value': 'SLS-' + o['slug']},
              'hiringOrganization': {'@type': 'Organization', 'name': 'Swipe Learn School', 'sameAs': site + '/', 'logo': site + '/logos/icone-groupe-512.png'},
              'jobLocation': {'@type': 'Place', 'address': {'@type': 'PostalAddress', 'addressLocality': o['ville'], 'addressRegion': o['region'], 'addressCountry': 'FR'}},
