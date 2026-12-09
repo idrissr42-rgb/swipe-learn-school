@@ -21,7 +21,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 nav#nav{background:rgba(43,34,19,.76)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)!important}
 nav#nav.scrolled{box-shadow:0 10px 30px rgba(30,22,8,.22)!important}
 /* pastilles : le logo et les icônes */
-.brand .lg,.f-brand .lg,.mod-lg{background:linear-gradient(145deg,#E6C05C,#B7841D)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(120,84,10,.25),0 6px 16px rgba(120,84,10,.32)!important}
+.brand .lg,.f-brand .lg{background:linear-gradient(145deg,#E6C05C,#B7841D)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(120,84,10,.25),0 6px 16px rgba(120,84,10,.32)!important}
 .ecole-ic,.gc-ic{border-radius:16px!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.5))!important;border:1px solid var(--v-bord)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(74,52,12,.12)!important}
 /* bandes claires : translucides, le fond lumineux passe dessous */
 .parcours,.comparateur,.faq{background:rgba(232,230,225,.40)!important}
