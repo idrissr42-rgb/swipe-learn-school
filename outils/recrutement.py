@@ -78,6 +78,20 @@ STYLE = '''<style>/* SL_RECRUTEMENT */
 .rc-duo ol,.rc-duo ul{padding-left:1.25em;max-width:56ch;margin-bottom:18px}.rc-duo li{margin-bottom:8px}
 .rc-duo a:not(.btn){color:var(--moutarde-f);font-weight:700}
 .rc-duo .rc-postuler{margin-top:0}
+.rc-regle{background:var(--fond-sombre);color:#F2EDE2;border-radius:var(--r);padding:22px 24px;margin:0 0 26px;line-height:1.5}
+.rc-regle b{display:block;font-family:'Baloo 2',cursive;font-size:1.3rem;line-height:1.2;margin-bottom:8px}
+.rc-regle small{display:block;color:#D9CFB8;margin-top:10px;font-size:.86rem}
+.rc-acc{background:var(--blanc);border-radius:18px;margin-bottom:10px}
+.rc-acc summary{cursor:pointer;list-style:none;padding:14px 20px;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.14rem;line-height:1.2;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+.rc-acc summary::-webkit-details-marker{display:none}
+.rc-acc summary span{font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;color:var(--taupe);flex:none}
+.rc-acc summary:focus-visible,.rc-acc li a:focus-visible{outline:3px solid var(--moutarde);outline-offset:2px}
+.rc-acc ul.rc-acc-l,.rc-acc ul{list-style:none;padding:0 12px 12px;margin:0;display:grid;gap:6px;max-width:none}
+.rc-acc li{margin:0}
+.rc-acc li a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--creme);text-decoration:none;color:var(--encre)!important;min-height:48px;font-weight:400!important}
+.rc-acc li a b{font-weight:700;line-height:1.3}
+.rc-acc li a i{font-style:normal;font-weight:700;color:var(--moutarde-f);font-size:.9rem;flex:none}
+.rc-choix{background:var(--creme);border-radius:12px;padding:10px 12px;font-weight:700;margin:0}
 .rc-page{padding:34px 0 72px}
 .rc-page .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);grid-template-areas:"titre fiche" "corps fiche";gap:8px 44px;align-items:start}
 .rc-titre{grid-area:titre}.rc-corps{grid-area:corps}.rc-fiche{grid-area:fiche}
@@ -148,6 +162,10 @@ var puces=[].slice.call(document.querySelectorAll('.rc-puces button'));
 puces.forEach(function(p){p.addEventListener('click',function(){var v=p.getAttribute('data-ville');
  puces.forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false')});
  [].forEach.call(document.querySelectorAll('.rc-ville'),function(g){g.hidden=!!v&&g.getAttribute('data-ville')!==v})})});
+/* page apprentissage : « Candidater » sur une formation la reporte dans le formulaire */
+[].forEach.call(document.querySelectorAll('a[data-formation]'),function(a){a.addEventListener('click',function(){var f=document.querySelector('form[data-genre=apprenti]');if(!f)return;
+ f.elements.offre.value=a.getAttribute('data-formation');f.elements.offreTitre.value=a.getAttribute('data-titre');f.elements.domaine.value=a.getAttribute('data-domaine');
+ var c=f.querySelector('.rc-choix');c.querySelector('[data-choix]').textContent=a.getAttribute('data-titre');c.hidden=false})});
 })();</script>'''
 
 # Envoi des formulaires au pilote. Le champ « site » est un piège à robots ; « duree » = temps passé sur la page.
@@ -210,7 +228,8 @@ def formulaire(genre, contact, offre=None):
                   + contact_champs + champ('ville', 'Votre ville', requis=True, auto='address-level2', extra='maxlength="80"') + domaines
                   + '<fieldset class="rc-large"><legend>Avez-vous déjà une entreprise prête à vous prendre en apprentissage ?</legend><span class="rc-radios"><label><input type="radio" name="aEntreprise" value="oui"> Oui</label><label><input type="radio" name="aEntreprise" value="non"> Pas encore</label></span></fieldset>'
                   + '<label class="rc-large">Votre projet en quelques lignes<textarea name="message" maxlength="2000"></textarea></label>' + cv.format(', si vous en avez un') + garder)
-        bouton, merci, attrs = 'Envoyer ma demande', 'Demande envoyée.', ''
+        champs = '<p class="rc-choix rc-large" hidden>Formation choisie&nbsp;: <span data-choix></span></p><input type="hidden" name="offre"><input type="hidden" name="offreTitre">' + champs
+        bouton, merci, attrs = 'Envoyer ma candidature', 'Candidature envoyée.', ''
     else:
         champs = (champ('entreprise', 'Nom de l’entreprise', requis=True, auto='organization', extra='maxlength="120"') + champ('siret', 'SIRET', aide='facultatif', extra='inputmode="numeric" maxlength="20"')
                   + champ('nom', 'Votre nom', requis=True, auto='name', extra='maxlength="60"') + champ('ville', 'Ville du poste', requis=True, auto='address-level2', extra='maxlength="80"')
@@ -242,6 +261,8 @@ def construire(h, public, site, contact, script_appli):
     O = D['offres']
     par_ville = {v: [o for o in O if o['ville'] == v] for v in VILLES}
     assert sum(len(x) for x in par_ville.values()) == len(O) == 10
+    APP = json.load(open(os.path.join(ICI, 'source', 'apprentissage.json'), encoding='utf-8'))
+    NB_APP = sum(len(d['formations']) for d in APP['domaines'])
 
     tete0 = h[:h.index('</head>')]
     nav = re.search(r'<nav id="nav">.*?</nav>', h, flags=re.S).group(0)
@@ -280,7 +301,7 @@ def construire(h, public, site, contact, script_appli):
     def entrees(ici):
         """Les trois portes, en haut des trois pages : de vrais liens, la page en cours marquée."""
         lignes = [('/recrutement/', 'Travailler avec l’école', f'{len(O)} postes ouverts dans {len(VILLES)} villes'),
-                  ('/recrutement/apprentissage/', 'Trouver un apprentissage', 'L’école cherche une entreprise avec vous'),
+                  ('/recrutement/apprentissage/', 'Trouver un apprentissage', f'{NB_APP} formations, même sans employeur'),
                   ('/recrutement/entreprises/', 'Recruter un apprenti', 'Déposez votre besoin, l’école vous rappelle')]
         # un div, pas un nav : la règle « nav » du site (barre du haut, fixe et sombre) s'appliquerait
         return '<div class="rc-entrees" role="navigation" aria-label="Vous êtes">' + ''.join(
@@ -314,27 +335,33 @@ def construire(h, public, site, contact, script_appli):
                      corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'))]}))
 
     # ------------------------------------------------------------------ je cherche un apprentissage
+    accordeon = ''
+    for d in APP['domaines']:
+        lignes = ''.join(f'<li><a href="#postuler" data-formation="{E(f["cle"])}" data-domaine="{d["cle"]}" data-titre="{E(f["titre"])}"><b>{typo(f["titre"])}</b><i>Candidater</i></a></li>' for f in d['formations'])
+        accordeon += f'<details class="rc-acc" data-domaine="{d["cle"]}"><summary>{E(d["nom"])}<span>{len(d["formations"])} formations</span></summary><ul>{lignes}</ul></details>\n'
     corps = f'''<header class="rc-tete"><div class="wrap">
   <h1>Trouver un apprentissage</h1>
-  <p>Vous voulez apprendre un métier en travaillant&nbsp;? Laissez vos coordonnées&nbsp;: l’école vous rappelle, fait le point sur votre projet et cherche une entreprise avec vous.</p>
+  <p>{NB_APP} formations se préparent en apprentissage à Swipe Learn School&nbsp;: vous travaillez dans une entreprise et vous suivez les cours de l’école. Choisissez la vôtre et candidatez en ligne.</p>
   {entrees('/recrutement/apprentissage/')}
 </div></header>
 <section class="rc-duo"><div class="wrap">
   <div>
-    <h2>Comment ça se passe</h2>
+    <div class="rc-regle"><b>Pas encore d’employeur&nbsp;? Vous pouvez commencer quand même.</b>La loi permet de débuter la formation en apprentissage sans employeur, pendant trois mois au plus. Pendant ce temps, vous êtes stagiaire de la formation professionnelle et l’école vous aide à trouver votre entreprise. Dès que le contrat est signé, sa durée est réduite du temps déjà passé en formation.<small>De 16 à 29 ans, ou dès 15 ans après le collège. Article L.&nbsp;6222-12-1 du Code du travail.</small></div>
+    <h2>Les formations en apprentissage</h2>
+    {accordeon}
+    <h2 style="margin-top:26px">Comment ça se passe</h2>
     <ol>
-      <li>Vous remplissez le formulaire, avec ou sans CV.</li>
+      <li>Vous choisissez une formation et vous remplissez le formulaire, avec ou sans CV.</li>
       <li>L’école vous rappelle pour faire le point sur votre projet et sur le métier visé.</li>
-      <li>Nous cherchons ensemble une entreprise près de chez vous. Si vous en avez déjà une, nous préparons le contrat et la convention de formation avec elle.</li>
+      <li>Vous commencez les cours. Nous cherchons ensemble une entreprise près de chez vous&nbsp;; si vous en avez déjà une, nous préparons le contrat et la convention de formation avec elle.</li>
     </ol>
     <p>Les cours se suivent en ligne et en classe virtuelle&nbsp;; un peu plus du quart des heures se fait sur place, près de chez vous.</p>
     <p>Vous avez moins de 18 ans&nbsp;? Remplissez le formulaire avec l’un de vos parents.</p>
-    <p>Les offres d’apprentissage que les entreprises nous confient seront publiées sur cette page.</p>
   </div>
-  <div class="rc-postuler" id="postuler"><h2>Déposer ma demande</h2>{formulaire('apprenti', contact)}</div>
+  <div class="rc-postuler" id="postuler"><h2>Candidater</h2>{formulaire('apprenti', contact)}</div>
 </div></section>'''
     urls.append(page('/recrutement/apprentissage/', 'Trouver un apprentissage | Swipe Learn School',
-                     'Vous cherchez un contrat d’apprentissage ? Laissez vos coordonnées : Swipe Learn School vous rappelle et cherche une entreprise avec vous.',
+                     'CAP, BTS, titres professionnels : formations en apprentissage à Swipe Learn School. Vous pouvez commencer sans employeur, l’école vous aide à le trouver.',
                      corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Trouver un apprentissage', '/recrutement/apprentissage/'))]}))
 
     # ------------------------------------------------------------------ je recrute un apprenti

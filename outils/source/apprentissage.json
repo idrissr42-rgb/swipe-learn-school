@@ -1,0 +1,468 @@
+{
+ "_source": "Catalogue apprentissage du pilote (public/app/npec.json : référentiel des niveaux de prise en charge de France Compétences, mise à jour du 16/10/2026, lu le 2026-12-08). Les diplômes d’État préparés par la VAE ne sont pas repris. Quand deux numéros RNCP se suivent, le plus récent est gardé.",
+ "regle": "Article L. 6222-12-1 du Code du travail (code.travail.gouv.fr, lu le 09/12/2026) : début du cycle de formation en apprentissage sans employeur, trois mois au plus, statut de stagiaire de la formation professionnelle, le CFA aide à trouver un employeur, durée du contrat réduite du temps déjà passé.",
+ "domaines": [
+  {
+   "cle": "cuisine",
+   "nom": "Cuisine et restauration",
+   "formations": [
+    {
+     "cle": "cook:cap_boucher",
+     "diplome": "CAP",
+     "titre": "CAP Boucher",
+     "rncp": "RNCP37535"
+    },
+    {
+     "cle": "cook:cap_boulanger",
+     "diplome": "CAP",
+     "titre": "CAP Boulanger",
+     "rncp": "RNCP42115"
+    },
+    {
+     "cle": "cook:cap_charcuterie_traiteur",
+     "diplome": "CAP",
+     "titre": "CAP Charcuterie-traiteur",
+     "rncp": "RNCP38631"
+    },
+    {
+     "cle": "cook:cap_cshcr",
+     "diplome": "CAP",
+     "titre": "CAP Commercialisation et services en hôtel-café-restaurant",
+     "rncp": "RNCP38424"
+    },
+    {
+     "cle": "cook:cap_cuisine",
+     "diplome": "CAP",
+     "titre": "CAP Cuisine",
+     "rncp": "RNCP38430"
+    },
+    {
+     "cle": "cook:cap_poissonnier",
+     "diplome": "CAP",
+     "titre": "CAP Poissonnier-écailler",
+     "rncp": "RNCP42137"
+    },
+    {
+     "cle": "cook:cap_psr",
+     "diplome": "CAP",
+     "titre": "CAP Production et service en restaurations (rapide, collective, cafétéria)",
+     "rncp": "RNCP42120"
+    },
+    {
+     "cle": "cook:cap_patissier",
+     "diplome": "CAP",
+     "titre": "CAP Pâtissier",
+     "rncp": "RNCP38765"
+    },
+    {
+     "cle": "cook:bp_cuisine",
+     "diplome": "BP",
+     "titre": "BP Arts de la cuisine",
+     "rncp": "RNCP38431"
+    },
+    {
+     "cle": "cook:bp_service",
+     "diplome": "BP",
+     "titre": "BP Arts du service et commercialisation en restauration",
+     "rncp": "RNCP38429"
+    },
+    {
+     "cle": "cook:bp_boulanger",
+     "diplome": "BP",
+     "titre": "BP Boulanger",
+     "rncp": "RNCP41937"
+    },
+    {
+     "cle": "cook:bts_mhr_a",
+     "diplome": "BTS",
+     "titre": "BTS Management en hôtellerie-restauration",
+     "rncp": "RNCP37889"
+    },
+    {
+     "cle": "cook:cs_accueil",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Accueil-réception",
+     "rncp": "RNCP37921"
+    },
+    {
+     "cle": "cook:cs_boulangerie_specialisee",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Boulangerie spécialisée",
+     "rncp": "RNCP42130"
+    },
+    {
+     "cle": "cook:cs_desserts_restaurant",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Desserts de restaurant",
+     "rncp": "RNCP40287"
+    },
+    {
+     "cle": "cook:traiteur_mention",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Employé traiteur",
+     "rncp": "RNCP41939"
+    },
+    {
+     "cle": "cook:cs_bar",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Métiers du bar",
+     "rncp": "RNCP40096"
+    },
+    {
+     "cle": "cook:cs_receptions",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Organisateur de réceptions",
+     "rncp": "RNCP37922"
+    },
+    {
+     "cle": "cook:cs_patisserie_boutique",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Pâtisserie de boutique",
+     "rncp": "RNCP38761"
+    },
+    {
+     "cle": "cook:cs_sommellerie",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Sommellerie",
+     "rncp": "RNCP37382"
+    },
+    {
+     "cle": "cook:cs_techniques_tour",
+     "diplome": "Certificat de spécialisation",
+     "titre": "Certificat de spécialisation Techniques du tour en boulangerie et en pâtisserie",
+     "rncp": "RNCP38762"
+    },
+    {
+     "cle": "cook:tp_commis_cuisine",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Commis de cuisine",
+     "rncp": "RNCP38722"
+    },
+    {
+     "cle": "cook:tp_cuisinier_collectivite",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Cuisinier en restauration collective",
+     "rncp": "RNCP38871"
+    },
+    {
+     "cle": "cook:tp_etage",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Employé d'étage hôtellerie et hôtellerie de plein air",
+     "rncp": "RNCP38547"
+    },
+    {
+     "cle": "cook:tp_employe_restauration",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Employé polyvalent en restauration",
+     "rncp": "RNCP38663"
+    },
+    {
+     "cle": "cook:tp_gouvernant",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Gouvernant en hôtellerie",
+     "rncp": "RNCP39533"
+    },
+    {
+     "cle": "cook:tp_responsable_restauration_collective",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Responsable d'unité de restauration collective",
+     "rncp": "RNCP41538"
+    },
+    {
+     "cle": "cook:tp_receptionniste",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Réceptionniste hôtellerie et hôtellerie de plein air",
+     "rncp": "RNCP38870"
+    },
+    {
+     "cle": "cook:tp_serveur_restauration",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Serveur en restauration",
+     "rncp": "RNCP39534"
+    },
+    {
+     "cle": "cook:cert_barman",
+     "diplome": "Titre",
+     "titre": "Titre Barman",
+     "rncp": "RNCP39345"
+    },
+    {
+     "cle": "cook:cert_chef_cuisine_collective",
+     "diplome": "Titre",
+     "titre": "Titre Chef de cuisine en restauration collective",
+     "rncp": "RNCP39636"
+    },
+    {
+     "cle": "cook:cert_chef_gerant_collective",
+     "diplome": "Titre",
+     "titre": "Titre Chef gérant en restauration collective",
+     "rncp": "RNCP39629"
+    },
+    {
+     "cle": "cook:cert_commis_cuisine",
+     "diplome": "Titre",
+     "titre": "Titre Commis de cuisine",
+     "rncp": "RNCP37859"
+    },
+    {
+     "cle": "cook:cert_cuisinier_chef_partie",
+     "diplome": "Titre",
+     "titre": "Titre Cuisinier",
+     "rncp": "RNCP42189"
+    },
+    {
+     "cle": "cook:cert_employe_service_production",
+     "diplome": "Titre",
+     "titre": "Titre Employé de service et de production en restauration",
+     "rncp": "RNCP40407"
+    },
+    {
+     "cle": "cook:cert_responsable_point_restauration",
+     "diplome": "Titre",
+     "titre": "Titre Responsable opérationnel de point de restauration",
+     "rncp": "RNCP40896"
+    },
+    {
+     "cle": "cook:cert_serveur_restauration",
+     "diplome": "Titre",
+     "titre": "Titre Serveur en restauration",
+     "rncp": "RNCP37860"
+    }
+   ]
+  },
+  {
+   "cle": "vente",
+   "nom": "Vente et commerce",
+   "formations": [
+    {
+     "cle": "sell:cap_epc",
+     "diplome": "CAP",
+     "titre": "CAP Equipier polyvalent du commerce",
+     "rncp": "RNCP40994"
+    },
+    {
+     "cle": "sell:bts_mco",
+     "diplome": "BTS",
+     "titre": "BTS Management commercial opérationnel",
+     "rncp": "RNCP38362"
+    },
+    {
+     "cle": "sell:bts_ndrc",
+     "diplome": "BTS",
+     "titre": "BTS Négociation et digitalisation de la relation client",
+     "rncp": "RNCP38368"
+    },
+    {
+     "cle": "sell:tp_amum",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Assistant manager d’unité marchande",
+     "rncp": "RNCP41852"
+    },
+    {
+     "cle": "sell:tp_conseiller_vente",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Conseiller de vente",
+     "rncp": "RNCP37098"
+    },
+    {
+     "cle": "sell:tp_crcd",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Conseiller relation client à distance",
+     "rncp": "RNCP42431"
+    },
+    {
+     "cle": "sell:tp_employe_commercial",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Employé commercial",
+     "rncp": "RNCP37099"
+    },
+    {
+     "cle": "sell:tp_ntc",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Négociateur technico-commercial",
+     "rncp": "RNCP39063"
+    }
+   ]
+  },
+  {
+   "cle": "soin",
+   "nom": "Aide à la personne",
+   "formations": [
+    {
+     "cle": "care:cap_aepe",
+     "diplome": "CAP",
+     "titre": "CAP Accompagnant éducatif petite enfance",
+     "rncp": "RNCP38565"
+    },
+    {
+     "cle": "care:cap_aagga",
+     "diplome": "CAP",
+     "titre": "CAP Agent accompagnant au grand âge",
+     "rncp": "RNCP37669"
+    },
+    {
+     "cle": "care:bac_assp",
+     "diplome": "Bac pro",
+     "titre": "Bac pro Accompagnement, soins et services à la personne",
+     "rncp": "RNCP37231"
+    },
+    {
+     "cle": "care:bts_esf",
+     "diplome": "BTS",
+     "titre": "BTS Economie sociale familiale",
+     "rncp": "RNCP36938"
+    },
+    {
+     "cle": "care:bts_sp3s",
+     "diplome": "BTS",
+     "titre": "BTS Services et prestations des secteurs sanitaire et social",
+     "rncp": "RNCP36939"
+    },
+    {
+     "cle": "care:tp_asms",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Agent de service médico-social",
+     "rncp": "RNCP41365"
+    },
+    {
+     "cle": "care:tp_advf",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Assistant de vie aux familles",
+     "rncp": "RNCP37715"
+    },
+    {
+     "cle": "care:tp_rpms",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Responsable de petite ou moyenne structure",
+     "rncp": "RNCP38575"
+    }
+   ]
+  },
+  {
+   "cle": "numerique",
+   "nom": "Numérique et intelligence artificielle",
+   "formations": [
+    {
+     "cle": "code:bts_sio_slam",
+     "diplome": "BTS",
+     "titre": "BTS Services informatiques aux organisations",
+     "rncp": "RNCP40792"
+    },
+    {
+     "cle": "code:tp_devops",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Administrateur système DevOps",
+     "rncp": "RNCP42532"
+    },
+    {
+     "cle": "code:tp_cda",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Concepteur développeur d'applications",
+     "rncp": "RNCP37873"
+    },
+    {
+     "cle": "code:tp_dwwm",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Développeur web et web mobile",
+     "rncp": "RNCP37674"
+    },
+    {
+     "cle": "code:tp_tip",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Technicien informatique de proximité",
+     "rncp": "RNCP40799"
+    },
+    {
+     "cle": "code:tp_tssr",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Technicien supérieur systèmes et réseaux",
+     "rncp": "RNCP42463"
+    }
+   ]
+  },
+  {
+   "cle": "gestion",
+   "nom": "Gestion et secrétariat",
+   "formations": [
+    {
+     "cle": "manage:bac_agora",
+     "diplome": "Bac pro",
+     "titre": "Bac pro Assistance à la gestion des organisations et de leurs activités",
+     "rncp": "RNCP40705"
+    },
+    {
+     "cle": "manage:bts_cg",
+     "diplome": "BTS",
+     "titre": "BTS Comptabilité et Gestion",
+     "rncp": "RNCP39159"
+    },
+    {
+     "cle": "manage:bts_gpme",
+     "diplome": "BTS",
+     "titre": "BTS Gestion de la PME",
+     "rncp": "RNCP38363"
+    },
+    {
+     "cle": "manage:bts_sam",
+     "diplome": "BTS",
+     "titre": "BTS Support à l'action managériale",
+     "rncp": "RNCP38364"
+    },
+    {
+     "cle": "manage:tp_assistant_commercial",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Assistant commercial",
+     "rncp": "RNCP41254"
+    },
+    {
+     "cle": "manage:tp_assistant_direction",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Assistant de direction",
+     "rncp": "RNCP38667"
+    },
+    {
+     "cle": "manage:tp_arh",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Assistant ressources humaines",
+     "rncp": "RNCP41366"
+    },
+    {
+     "cle": "manage:tp_comptable_assistant",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Comptable assistant",
+     "rncp": "RNCP37121"
+    },
+    {
+     "cle": "manage:tp_gcf",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Gestionnaire comptable et fiscal",
+     "rncp": "RNCP37949"
+    },
+    {
+     "cle": "manage:tp_gestionnaire_paie",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Gestionnaire de paie",
+     "rncp": "RNCP37948"
+    },
+    {
+     "cle": "manage:tp_secretaire_assistant",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Secrétaire assistant",
+     "rncp": "RNCP36804"
+    },
+    {
+     "cle": "manage:tp_sama",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Secrétaire assistant médico-administratif",
+     "rncp": "RNCP40800"
+    },
+    {
+     "cle": "manage:tp_secretaire_comptable",
+     "diplome": "Titre professionnel",
+     "titre": "Titre professionnel Secrétaire comptable",
+     "rncp": "RNCP37123"
+    }
+   ]
+  }
+ ]
+}
