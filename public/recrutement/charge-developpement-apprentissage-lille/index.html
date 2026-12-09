@@ -768,6 +768,8 @@ nav ul a{color:#111!important}nav ul a:hover{color:#111!important;text-decoratio
 /* boutons : noirs pour l'action, blancs pour le reste ; verts sur le noir */
 .btn-m,.btn.btn-m,.nav-cta{background:#111!important;color:#fff!important;box-shadow:none!important}
 .hero .geste{color:#6B6B63!important}
+/* le titre de l'accueil surligné au feutre vert, ligne par ligne */
+.hero h1 .fluo{background:linear-gradient(transparent 50%,#C3EC5A 50%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .14em;margin-left:-.14em}
 .confiance svg{color:#111!important}
 .selecteur button.on,.rc-puces button[aria-pressed=true],.rc-entrees a[aria-current]{background:#C3EC5A!important;color:#111!important;border-color:transparent!important;box-shadow:none!important}
 .rc-entrees a[aria-current] span{color:#2C3A0C!important}
@@ -782,10 +784,17 @@ nav ul a{color:#111!important}nav ul a:hover{color:#111!important;text-decoratio
 /* écoles : la carte en dégradé orange, texte et bouton noirs */
 .ecole,.rc-regle{background:linear-gradient(140deg,#F98D52 0%,#F6B03E 35%,#F4CB3D 62%,#C8E851 100%)!important;border:0!important;box-shadow:0 12px 30px rgba(150,90,0,.16)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .ecole{--c:#111;--cp:rgba(255,255,255,.5)}
-.ecole h3,.ecole h3 small,.ecole li b,.ecole li span{color:#111!important}
+.ecole li b,.ecole li span{color:#111!important}
+/* haut de la carte : un bloc noir, le nom de l'école surligné en vert (sinon noir sur orange, ton sur ton) */
+.ecole-haut{background:#111;border-radius:18px;padding:14px;display:grid;gap:12px}
+.ecole-haut .ecole-head{gap:12px}
+.ecole h3{color:#fff!important}
+.ecole h3 .nom-ecole{display:inline-block;background:#C3EC5A;color:#111;padding:0 10px;border-radius:8px;line-height:1.25}
+.ecole h3 small{color:#D2D3CB!important;margin-top:6px}
 .ecole li{background:rgba(255,255,255,.42)!important}
-.ecole .ecole-ic{background:#111!important;color:#fff!important;border:0!important;box-shadow:none!important}
-.ecole .tag-etat,.ecole .ecole-meta span{background:rgba(255,255,255,.55)!important;color:#111!important;border:0!important;box-shadow:none!important}
+.ecole .ecole-ic{background:#222!important;color:#C3EC5A!important;border:0!important;box-shadow:none!important}
+.ecole .ecole-meta span{background:rgba(255,255,255,.55)!important;color:#111!important;border:0!important;box-shadow:none!important}
+.ecole .tag-etat{background:rgba(255,255,255,.14)!important;color:#fff!important;border:0!important;box-shadow:none!important;justify-self:start}
 .ecole .btn{background:#111!important;color:#fff!important}
 .rc-regle,.rc-regle b{color:#111!important}.rc-regle small{color:#3A2A10!important}
 /* appel du bas : carte verte ; pied de page noir */

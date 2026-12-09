@@ -768,6 +768,8 @@ nav ul a{color:#111!important}nav ul a:hover{color:#111!important;text-decoratio
 /* boutons : noirs pour l'action, blancs pour le reste ; verts sur le noir */
 .btn-m,.btn.btn-m,.nav-cta{background:#111!important;color:#fff!important;box-shadow:none!important}
 .hero .geste{color:#6B6B63!important}
+/* le titre de l'accueil surligné au feutre vert, ligne par ligne */
+.hero h1 .fluo{background:linear-gradient(transparent 50%,#C3EC5A 50%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .14em;margin-left:-.14em}
 .confiance svg{color:#111!important}
 .selecteur button.on,.rc-puces button[aria-pressed=true],.rc-entrees a[aria-current]{background:#C3EC5A!important;color:#111!important;border-color:transparent!important;box-shadow:none!important}
 .rc-entrees a[aria-current] span{color:#2C3A0C!important}
@@ -782,10 +784,17 @@ nav ul a{color:#111!important}nav ul a:hover{color:#111!important;text-decoratio
 /* écoles : la carte en dégradé orange, texte et bouton noirs */
 .ecole,.rc-regle{background:linear-gradient(140deg,#F98D52 0%,#F6B03E 35%,#F4CB3D 62%,#C8E851 100%)!important;border:0!important;box-shadow:0 12px 30px rgba(150,90,0,.16)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .ecole{--c:#111;--cp:rgba(255,255,255,.5)}
-.ecole h3,.ecole h3 small,.ecole li b,.ecole li span{color:#111!important}
+.ecole li b,.ecole li span{color:#111!important}
+/* haut de la carte : un bloc noir, le nom de l'école surligné en vert (sinon noir sur orange, ton sur ton) */
+.ecole-haut{background:#111;border-radius:18px;padding:14px;display:grid;gap:12px}
+.ecole-haut .ecole-head{gap:12px}
+.ecole h3{color:#fff!important}
+.ecole h3 .nom-ecole{display:inline-block;background:#C3EC5A;color:#111;padding:0 10px;border-radius:8px;line-height:1.25}
+.ecole h3 small{color:#D2D3CB!important;margin-top:6px}
 .ecole li{background:rgba(255,255,255,.42)!important}
-.ecole .ecole-ic{background:#111!important;color:#fff!important;border:0!important;box-shadow:none!important}
-.ecole .tag-etat,.ecole .ecole-meta span{background:rgba(255,255,255,.55)!important;color:#111!important;border:0!important;box-shadow:none!important}
+.ecole .ecole-ic{background:#222!important;color:#C3EC5A!important;border:0!important;box-shadow:none!important}
+.ecole .ecole-meta span{background:rgba(255,255,255,.55)!important;color:#111!important;border:0!important;box-shadow:none!important}
+.ecole .tag-etat{background:rgba(255,255,255,.14)!important;color:#fff!important;border:0!important;box-shadow:none!important;justify-self:start}
 .ecole .btn{background:#111!important;color:#fff!important}
 .rc-regle,.rc-regle b{color:#111!important}.rc-regle small{color:#3A2A10!important}
 /* appel du bas : carte verte ; pied de page noir */
@@ -825,7 +834,7 @@ footer#contact{background:#111!important}
 <header class="hero va">
   <div class="wrap">
     <div class="rv on g">
-      <h1>Un groupe, sept écoles.</h1>
+      <h1><span class="fluo">Un groupe, sept écoles.</span></h1>
       <p class="geste">Un seul geste&nbsp;: apprendre.</p>
       <p class="intro">Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion. La théorie en ligne, la pratique en entreprise près de chez vous. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>
       <div class="hero-actions">
@@ -889,10 +898,10 @@ footer#contact{background:#111!important}
     <div class="ecoles-grid">
 
       <div class="ecole e-cook rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h28v8a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8v-8z"/><path d="M10 27H5M43 27h-5"/><path d="M18 17c0-3 3-3 3-6M27 17c0-3 3-3 3-6"/></svg></span>
-          <h3>COOK<small>Cuisine, pâtisserie, bar &amp; hôtellerie</small></h3></div>
-      <span class="tag-etat">École ouverte</span>
+          <h3><span class="nom-ecole">COOK</span><small>Cuisine, pâtisserie, bar &amp; hôtellerie</small></h3></div>
+      <span class="tag-etat">École ouverte</span></div>
       <ul>
         <li><b>CAP Cuisine</b></li><li><b>CAP Commercialisation et services en HCR</b></li><li><b>Accueil et service en salle : les fondamentaux</b></li><li><b>Allergènes : informer et protéger le client</b></li>
         <li><b>+ 78 autres formations</b><span>à découvrir dans l’école</span></li>
@@ -902,10 +911,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-sell rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24v14a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V24"/><path d="M6 11h36l3 8c0 3-2.7 5-6 5s-6-2-6-5c0 3-2.7 5-6 5s-6-2-6-5c0 3-2.7 5-6 5s-6-2-6-5l3-8z"/><path d="M20 40V30h8v10"/></svg></span>
-          <h3>SELL<small>Vente, commerce &amp; e-commerce</small></h3></div>
-      <span class="tag-etat">École ouverte</span>
+          <h3><span class="nom-ecole">SELL</span><small>Vente, commerce &amp; e-commerce</small></h3></div>
+      <span class="tag-etat">École ouverte</span></div>
       <ul>
         <li><b>CAP Équipier polyvalent du commerce</b></li><li><b>BTS Management commercial opérationnel</b></li><li><b>Vendre en magasin : accueil, conseil et conclusion</b></li><li><b>Merchandising et mise en valeur de l’offre</b></li>
         <li><b>+ 28 autres formations</b><span>à découvrir dans l’école</span></li>
@@ -915,10 +924,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-care rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 28s-7.4-4.7-9.8-9.3C12.3 15 14.2 11 18 11c2.5 0 4.4 1.4 6 3.7 1.6-2.3 3.5-3.7 6-3.7 3.8 0 5.7 4 3.8 7.7C31.4 23.3 24 28 24 28z"/><path d="M10 38c4.5-3 9-3 14-3h7a3 3 0 0 1 0 6H21"/></svg></span>
-          <h3>CARE<small>Aide à la personne &amp; petite enfance</small></h3></div>
-      <span class="tag-etat">École ouverte</span>
+          <h3><span class="nom-ecole">CARE</span><small>Aide à la personne &amp; petite enfance</small></h3></div>
+      <span class="tag-etat">École ouverte</span></div>
       <ul>
         <li><b>CAP Accompagnant éducatif petite enfance</b></li><li><b>Préparation au CAP Agent accompagnant au grand âge (AAGA)</b></li><li><b>Le développement de l’enfant de 0 à 6 ans</b></li><li><b>La sécurité du jeune enfant : accidents, sommeil, alerte</b></li>
         <li><b>+ 35 autres formations</b><span>à découvrir dans l’école</span></li>
@@ -928,10 +937,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-code rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="4"/><path d="M6 16h36"/><path d="M17 24l-5 5 5 5M31 24l5 5-5 5M26 22l-4 14"/></svg></span>
-          <h3>IA<small>Intelligence artificielle &amp; numérique</small></h3></div>
-      <span class="tag-etat">École ouverte</span>
+          <h3><span class="nom-ecole">IA</span><small>Intelligence artificielle &amp; numérique</small></h3></div>
+      <span class="tag-etat">École ouverte</span></div>
       <ul>
         <li><b>BTS SIO option SLAM</b></li><li><b>BTS SIO option SISR</b></li><li><b>L&#x27;IA générative au quotidien</b></li><li><b>Bien formuler ses demandes à l&#x27;IA</b></li>
         <li><b>+ 25 autres formations</b><span>à découvrir dans l’école</span></li>
@@ -941,10 +950,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-build bientot rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 31a16 16 0 0 1 12.5-15.6V13a3.5 3.5 0 0 1 7 0v2.4A16 16 0 0 1 40 31"/><path d="M5 31h38v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4z"/><path d="M24 15v10"/></svg></span>
-          <h3>BUILD<small>Bâtiment &amp; rénovation énergétique</small></h3></div>
-      <span class="tag-etat">Ouverture prochaine</span>
+          <h3><span class="nom-ecole">BUILD</span><small>Bâtiment &amp; rénovation énergétique</small></h3></div>
+      <span class="tag-etat">Ouverture prochaine</span></div>
       <ul>
         <li><b>Lire un plan &amp; préparer le chantier</b></li><li><b>Gestes techniques : électricité &amp; plomberie</b></li><li><b>Rénovation énergétique</b></li><li><b>Diagnostic de performance énergétique</b></li>
         <li><b>19 formations prévues</b></li>
@@ -954,10 +963,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-drive bientot rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h23v19H4z"/><path d="M27 19h9l8 8v5H27"/><circle cx="12" cy="36" r="4"/><circle cx="34" cy="36" r="4"/><path d="M16 36h14"/></svg></span>
-          <h3>DRIVE<small>Transport &amp; logistique</small></h3></div>
-      <span class="tag-etat">Ouverture prochaine</span>
+          <h3><span class="nom-ecole">DRIVE</span><small>Transport &amp; logistique</small></h3></div>
+      <span class="tag-etat">Ouverture prochaine</span></div>
       <ul>
         <li><b>Code &amp; réglementation transport</b></li><li><b>Logistique d’entrepôt &amp; CACES</b></li><li><b>Capacité de transport léger</b></li><li><b>Chauffeur VTC (examen théorique)</b></li>
         <li><b>17 formations prévues</b></li>
@@ -967,10 +976,10 @@ footer#contact{background:#111!important}
       </div>
 
       <div class="ecole e-manage rv">
-        <div class="ecole-head">
+        <div class="ecole-haut"><div class="ecole-head">
           <span class="ecole-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="15" width="36" height="24" rx="4"/><path d="M18 15v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3"/><path d="M6 26h15M27 26h15"/><rect x="21" y="23.5" width="6" height="5" rx="1.5"/></svg></span>
-          <h3>MANAGE<small>Gestion, secrétariat &amp; paie</small></h3></div>
-      <span class="tag-etat">École ouverte</span>
+          <h3><span class="nom-ecole">MANAGE</span><small>Gestion, secrétariat &amp; paie</small></h3></div>
+      <span class="tag-etat">École ouverte</span></div>
       <ul>
         <li><b>BTS Comptabilité et gestion</b></li><li><b>BTS Support à l’action managériale</b></li><li><b>Accueil physique et téléphonique en entreprise</b></li><li><b>Écrits professionnels et orthographe</b></li>
         <li><b>+ 32 autres formations</b><span>à découvrir dans l’école</span></li>
