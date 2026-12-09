@@ -1,6 +1,6 @@
 # Site du groupe Swipe Learn School (swipelearn.school) : version vraie de la maquette.
 # Entrée : maquette-origine.html (design et structure gardés) et formations-cook.json (catalogue réel de Cook).
-# Sortie : public/index.html, public/sitemap.xml, public/robots.txt, public/404.html.
+# Sortie : public/index.html, public/recrutement/ (outils/recrutement.py), public/sitemap.xml, public/robots.txt, public/404.html.
 # Règles : nom public « Swipe Learn School » (jamais « Swipe and … »), Cook, Sell, Care, IA et Manage sont ouvertes (données lues par outils/ecoles.py), aucun financement
 # public annoncé avant Qualiopi, aucun témoignage ni chiffre inventé, liens simples vers les écoles.
 import json, re, html, os
@@ -332,6 +332,8 @@ rep('</head>', MA.tete() + '\n' + MA.STYLE + '\n</head>')
 rep('<li><a href="#faq">Accessibilité &amp; handicap</a></li>',
     '<li><a href="#faq">Accessibilité &amp; handicap</a></li>\n        <li><a href="#" id="sl-installer-lien">Installer l’application</a></li>')
 rep('</body>', MA.SCRIPT + '\n</body>')
+# pied de page : lien vers les offres d'emploi de l'école (pages écrites par outils/recrutement.py)
+rep('<li><a href="#faq">Questions fréquentes</a></li>', '<li><a href="#faq">Questions fréquentes</a></li>\n        <li><a href="/recrutement/">Recrutement</a></li>')
 rep('setInterval(()=>allerA((cIdx+1)%slides.length),2600)', 'setInterval(()=>allerA((cIdx+1)%slides.length),1700)')
 rep('const COMP_MAX=12;', "const COMP_MAX=window.matchMedia('(max-width:700px)').matches?6:12;")
 # typographie : pas de « ? » seul en début de ligne dans les questions
@@ -367,7 +369,11 @@ for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00'
 os.makedirs(os.path.join(RAC, 'public'), exist_ok=True)
 open(os.path.join(RAC, 'public/index.html'), 'w', encoding='utf-8').write(h)
 open(os.path.join(RAC, 'public/robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-open(os.path.join(RAC, 'public/sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>{SITE}/</loc><priority>1.0</priority></url>\n</urlset>\n')
+# pages « Recrutement » : la liste et une page par offre (outils/recrutement.py)
+import recrutement as RC
+PAGES_RC = RC.construire(h, os.path.join(RAC, 'public'), SITE, CONTACT, MA.SCRIPT)
+open(os.path.join(RAC, 'public/sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>{SITE}/</loc><priority>1.0</priority></url>\n'
+                                                         + ''.join(f'<url><loc>{u}</loc><priority>{"0.8" if u.endswith("/recrutement/") else "0.7"}</priority></url>\n' for u in PAGES_RC) + '</urlset>\n')
 open(os.path.join(RAC, 'public/404.html'), 'w', encoding='utf-8').write(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page introuvable · Swipe Learn School</title><meta name="robots" content="noindex"></head><body style="font-family:Nunito,Arial,sans-serif;padding:40px;color:#2E2415;background:#FAF6EE"><h1>Cette page n’existe pas</h1><p><a href="/">Retour à l’accueil de Swipe Learn School</a> · <a href="{COOK}/">Cook, l’école de cuisine</a></p></body></html>')
 # icônes du groupe : l'or du groupe (même dessin que dans le pilote)
 import shutil

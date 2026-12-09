@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://swipelearn.school/</loc><priority>1.0</priority></url>
+<url><loc>https://swipelearn.school/recrutement/</loc><priority>0.8</priority></url>
+<url><loc>https://swipelearn.school/recrutement/responsable-centre-formation-paris/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/charge-developpement-apprentissage-paris/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/responsable-centre-formation-lyon/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/charge-developpement-apprentissage-lyon/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/responsable-centre-formation-bordeaux/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/charge-developpement-apprentissage-bordeaux/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/responsable-centre-formation-toulouse/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/charge-developpement-apprentissage-toulouse/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/responsable-centre-formation-lille/</loc><priority>0.7</priority></url>
+<url><loc>https://swipelearn.school/recrutement/charge-developpement-apprentissage-lille/</loc><priority>0.7</priority></url>
 </urlset>

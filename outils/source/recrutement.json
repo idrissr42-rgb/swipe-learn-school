@@ -1,0 +1,454 @@
+{
+ "_source": "Textes des annonces validés le 09/12/2026 (pilote, module expansion-region, onglet Textes types). Dates : publication et fin de validité choisies pour le site.",
+ "publie": "2026-12-09",
+ "valable": "2027-02-28",
+ "salaire": {
+  "min": 1500,
+  "max": 2000,
+  "unite": "MONTH",
+  "devise": "EUR",
+  "precision": "net"
+ },
+ "offres": [
+  {
+   "ville": "Paris",
+   "region": "Île-de-France",
+   "en": "en Île-de-France",
+   "titre": "Responsable de centre de formation (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle ; un peu plus du quart des heures se fait sur place, près de chez eux. Nous ouvrons notre centre de Paris, en Île-de-France, et recrutons la personne qui le fera vivre au quotidien.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Ouvrir le centre : trouver et tenir le lieu des séances sur place (convention, sécurité, affichages).",
+      "Recruter : rencontrer les employeurs de Paris et de sa région, constituer le premier groupe d’apprentis.",
+      "Former : animer les séances pratiques sur place, sur un déroulé fourni par l’école.",
+      "Suivre : veiller au travail que chaque apprenti rend chaque semaine depuis son entreprise.",
+      "Rendre compte chaque lundi à la direction de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Vous venez d’un métier que nous enseignons : restauration, vente, soin, gestion ou informatique, avec cinq ans d’expérience ou plus.",
+      "Vous avez déjà formé un apprenti, un stagiaire ou une équipe.",
+      "Vous connaissez les employeurs de votre ville et vous aimez aller les voir.",
+      "Vous êtes à l’aise avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les cours déjà écrits, le déroulé de chaque séance et le planning de l’année.",
+      "L’outil de suivi des apprentis, les documents et toute la partie administrative.",
+      "L’appui de la direction pour ouvrir le centre."
+     ]
+    }
+   ],
+   "poste": "responsable",
+   "slug": "responsable-centre-formation-paris",
+   "evolution": "Le poste peut évoluer vers la direction du centre quand celui-ci est installé.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil, plus une prime sur chaque contrat d’apprentissage signé.",
+   "prise": "dès que possible",
+   "lieu": "Paris et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre métier et votre ville"
+  },
+  {
+   "ville": "Paris",
+   "region": "Île-de-France",
+   "en": "en Île-de-France",
+   "titre": "Chargé de développement apprentissage (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle, avec des séances sur place près de chez eux. Nous développons l’apprentissage à Paris, en Île-de-France, et recrutons la personne qui fera connaître l’école auprès des employeurs.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Prospecter les employeurs de Paris et de sa région : restaurants, commerces, structures de soin, entreprises de services.",
+      "Leur présenter l’apprentissage avec Swipe Learn School et recueillir leurs besoins.",
+      "Trouver les candidats, les présenter aux employeurs, suivre chaque dossier jusqu’à la signature du contrat.",
+      "Tenir vos contacts à jour dans l’outil de l’école et rendre compte chaque lundi."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience de la vente, du recrutement ou de la relation avec les entreprises.",
+      "Un réseau local, ou l’envie de le construire sur le terrain.",
+      "Autonome, organisé, à l’aise au téléphone et en rendez-vous."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Une formation à l’offre de l’école et à l’apprentissage, dès l’arrivée.",
+      "Un espace en ligne pour inscrire vos candidats et suivre vos dossiers.",
+      "L’appui de la direction pour les rendez-vous importants."
+     ]
+    }
+   ],
+   "poste": "developpement",
+   "slug": "charge-developpement-apprentissage-paris",
+   "evolution": "Le poste peut évoluer vers la responsabilité d’un centre.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil.",
+   "prise": "dès que possible",
+   "lieu": "Paris et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  },
+  {
+   "ville": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "en": "en Auvergne-Rhône-Alpes",
+   "titre": "Responsable de centre de formation (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle ; un peu plus du quart des heures se fait sur place, près de chez eux. Nous ouvrons notre centre de Lyon, en Auvergne-Rhône-Alpes, et recrutons la personne qui le fera vivre au quotidien.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Ouvrir le centre : trouver et tenir le lieu des séances sur place (convention, sécurité, affichages).",
+      "Recruter : rencontrer les employeurs de Lyon et de sa région, constituer le premier groupe d’apprentis.",
+      "Former : animer les séances pratiques sur place, sur un déroulé fourni par l’école.",
+      "Suivre : veiller au travail que chaque apprenti rend chaque semaine depuis son entreprise.",
+      "Rendre compte chaque lundi à la direction de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Vous venez d’un métier que nous enseignons : restauration, vente, soin, gestion ou informatique, avec cinq ans d’expérience ou plus.",
+      "Vous avez déjà formé un apprenti, un stagiaire ou une équipe.",
+      "Vous connaissez les employeurs de votre ville et vous aimez aller les voir.",
+      "Vous êtes à l’aise avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les cours déjà écrits, le déroulé de chaque séance et le planning de l’année.",
+      "L’outil de suivi des apprentis, les documents et toute la partie administrative.",
+      "L’appui de la direction pour ouvrir le centre."
+     ]
+    }
+   ],
+   "poste": "responsable",
+   "slug": "responsable-centre-formation-lyon",
+   "evolution": "Le poste peut évoluer vers la direction du centre quand celui-ci est installé.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil, plus une prime sur chaque contrat d’apprentissage signé.",
+   "prise": "dès que possible",
+   "lieu": "Lyon et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre métier et votre ville"
+  },
+  {
+   "ville": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "en": "en Auvergne-Rhône-Alpes",
+   "titre": "Chargé de développement apprentissage (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle, avec des séances sur place près de chez eux. Nous développons l’apprentissage à Lyon, en Auvergne-Rhône-Alpes, et recrutons la personne qui fera connaître l’école auprès des employeurs.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Prospecter les employeurs de Lyon et de sa région : restaurants, commerces, structures de soin, entreprises de services.",
+      "Leur présenter l’apprentissage avec Swipe Learn School et recueillir leurs besoins.",
+      "Trouver les candidats, les présenter aux employeurs, suivre chaque dossier jusqu’à la signature du contrat.",
+      "Tenir vos contacts à jour dans l’outil de l’école et rendre compte chaque lundi."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience de la vente, du recrutement ou de la relation avec les entreprises.",
+      "Un réseau local, ou l’envie de le construire sur le terrain.",
+      "Autonome, organisé, à l’aise au téléphone et en rendez-vous."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Une formation à l’offre de l’école et à l’apprentissage, dès l’arrivée.",
+      "Un espace en ligne pour inscrire vos candidats et suivre vos dossiers.",
+      "L’appui de la direction pour les rendez-vous importants."
+     ]
+    }
+   ],
+   "poste": "developpement",
+   "slug": "charge-developpement-apprentissage-lyon",
+   "evolution": "Le poste peut évoluer vers la responsabilité d’un centre.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil.",
+   "prise": "dès que possible",
+   "lieu": "Lyon et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  },
+  {
+   "ville": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "en": "en Nouvelle-Aquitaine",
+   "titre": "Responsable de centre de formation (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle ; un peu plus du quart des heures se fait sur place, près de chez eux. Nous ouvrons notre centre de Bordeaux, en Nouvelle-Aquitaine, et recrutons la personne qui le fera vivre au quotidien.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Ouvrir le centre : trouver et tenir le lieu des séances sur place (convention, sécurité, affichages).",
+      "Recruter : rencontrer les employeurs de Bordeaux et de sa région, constituer le premier groupe d’apprentis.",
+      "Former : animer les séances pratiques sur place, sur un déroulé fourni par l’école.",
+      "Suivre : veiller au travail que chaque apprenti rend chaque semaine depuis son entreprise.",
+      "Rendre compte chaque lundi à la direction de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Vous venez d’un métier que nous enseignons : restauration, vente, soin, gestion ou informatique, avec cinq ans d’expérience ou plus.",
+      "Vous avez déjà formé un apprenti, un stagiaire ou une équipe.",
+      "Vous connaissez les employeurs de votre ville et vous aimez aller les voir.",
+      "Vous êtes à l’aise avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les cours déjà écrits, le déroulé de chaque séance et le planning de l’année.",
+      "L’outil de suivi des apprentis, les documents et toute la partie administrative.",
+      "L’appui de la direction pour ouvrir le centre."
+     ]
+    }
+   ],
+   "poste": "responsable",
+   "slug": "responsable-centre-formation-bordeaux",
+   "evolution": "Le poste peut évoluer vers la direction du centre quand celui-ci est installé.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil, plus une prime sur chaque contrat d’apprentissage signé.",
+   "prise": "dès que possible",
+   "lieu": "Bordeaux et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre métier et votre ville"
+  },
+  {
+   "ville": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "en": "en Nouvelle-Aquitaine",
+   "titre": "Chargé de développement apprentissage (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle, avec des séances sur place près de chez eux. Nous développons l’apprentissage à Bordeaux, en Nouvelle-Aquitaine, et recrutons la personne qui fera connaître l’école auprès des employeurs.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Prospecter les employeurs de Bordeaux et de sa région : restaurants, commerces, structures de soin, entreprises de services.",
+      "Leur présenter l’apprentissage avec Swipe Learn School et recueillir leurs besoins.",
+      "Trouver les candidats, les présenter aux employeurs, suivre chaque dossier jusqu’à la signature du contrat.",
+      "Tenir vos contacts à jour dans l’outil de l’école et rendre compte chaque lundi."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience de la vente, du recrutement ou de la relation avec les entreprises.",
+      "Un réseau local, ou l’envie de le construire sur le terrain.",
+      "Autonome, organisé, à l’aise au téléphone et en rendez-vous."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Une formation à l’offre de l’école et à l’apprentissage, dès l’arrivée.",
+      "Un espace en ligne pour inscrire vos candidats et suivre vos dossiers.",
+      "L’appui de la direction pour les rendez-vous importants."
+     ]
+    }
+   ],
+   "poste": "developpement",
+   "slug": "charge-developpement-apprentissage-bordeaux",
+   "evolution": "Le poste peut évoluer vers la responsabilité d’un centre.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil.",
+   "prise": "dès que possible",
+   "lieu": "Bordeaux et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  },
+  {
+   "ville": "Toulouse",
+   "region": "Occitanie",
+   "en": "en Occitanie",
+   "titre": "Responsable de centre de formation (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle ; un peu plus du quart des heures se fait sur place, près de chez eux. Nous ouvrons notre centre de Toulouse, en Occitanie, et recrutons la personne qui le fera vivre au quotidien.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Ouvrir le centre : trouver et tenir le lieu des séances sur place (convention, sécurité, affichages).",
+      "Recruter : rencontrer les employeurs de Toulouse et de sa région, constituer le premier groupe d’apprentis.",
+      "Former : animer les séances pratiques sur place, sur un déroulé fourni par l’école.",
+      "Suivre : veiller au travail que chaque apprenti rend chaque semaine depuis son entreprise.",
+      "Rendre compte chaque lundi à la direction de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Vous venez d’un métier que nous enseignons : restauration, vente, soin, gestion ou informatique, avec cinq ans d’expérience ou plus.",
+      "Vous avez déjà formé un apprenti, un stagiaire ou une équipe.",
+      "Vous connaissez les employeurs de votre ville et vous aimez aller les voir.",
+      "Vous êtes à l’aise avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les cours déjà écrits, le déroulé de chaque séance et le planning de l’année.",
+      "L’outil de suivi des apprentis, les documents et toute la partie administrative.",
+      "L’appui de la direction pour ouvrir le centre."
+     ]
+    }
+   ],
+   "poste": "responsable",
+   "slug": "responsable-centre-formation-toulouse",
+   "evolution": "Le poste peut évoluer vers la direction du centre quand celui-ci est installé.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil, plus une prime sur chaque contrat d’apprentissage signé.",
+   "prise": "dès que possible",
+   "lieu": "Toulouse et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre métier et votre ville"
+  },
+  {
+   "ville": "Toulouse",
+   "region": "Occitanie",
+   "en": "en Occitanie",
+   "titre": "Chargé de développement apprentissage (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle, avec des séances sur place près de chez eux. Nous développons l’apprentissage à Toulouse, en Occitanie, et recrutons la personne qui fera connaître l’école auprès des employeurs.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Prospecter les employeurs de Toulouse et de sa région : restaurants, commerces, structures de soin, entreprises de services.",
+      "Leur présenter l’apprentissage avec Swipe Learn School et recueillir leurs besoins.",
+      "Trouver les candidats, les présenter aux employeurs, suivre chaque dossier jusqu’à la signature du contrat.",
+      "Tenir vos contacts à jour dans l’outil de l’école et rendre compte chaque lundi."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience de la vente, du recrutement ou de la relation avec les entreprises.",
+      "Un réseau local, ou l’envie de le construire sur le terrain.",
+      "Autonome, organisé, à l’aise au téléphone et en rendez-vous."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Une formation à l’offre de l’école et à l’apprentissage, dès l’arrivée.",
+      "Un espace en ligne pour inscrire vos candidats et suivre vos dossiers.",
+      "L’appui de la direction pour les rendez-vous importants."
+     ]
+    }
+   ],
+   "poste": "developpement",
+   "slug": "charge-developpement-apprentissage-toulouse",
+   "evolution": "Le poste peut évoluer vers la responsabilité d’un centre.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil.",
+   "prise": "dès que possible",
+   "lieu": "Toulouse et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  },
+  {
+   "ville": "Lille",
+   "region": "Hauts-de-France",
+   "en": "dans les Hauts-de-France",
+   "titre": "Responsable de centre de formation (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle ; un peu plus du quart des heures se fait sur place, près de chez eux. Nous ouvrons notre centre de Lille, dans les Hauts-de-France, et recrutons la personne qui le fera vivre au quotidien.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Ouvrir le centre : trouver et tenir le lieu des séances sur place (convention, sécurité, affichages).",
+      "Recruter : rencontrer les employeurs de Lille et de sa région, constituer le premier groupe d’apprentis.",
+      "Former : animer les séances pratiques sur place, sur un déroulé fourni par l’école.",
+      "Suivre : veiller au travail que chaque apprenti rend chaque semaine depuis son entreprise.",
+      "Rendre compte chaque lundi à la direction de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Vous venez d’un métier que nous enseignons : restauration, vente, soin, gestion ou informatique, avec cinq ans d’expérience ou plus.",
+      "Vous avez déjà formé un apprenti, un stagiaire ou une équipe.",
+      "Vous connaissez les employeurs de votre ville et vous aimez aller les voir.",
+      "Vous êtes à l’aise avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les cours déjà écrits, le déroulé de chaque séance et le planning de l’année.",
+      "L’outil de suivi des apprentis, les documents et toute la partie administrative.",
+      "L’appui de la direction pour ouvrir le centre."
+     ]
+    }
+   ],
+   "poste": "responsable",
+   "slug": "responsable-centre-formation-lille",
+   "evolution": "Le poste peut évoluer vers la direction du centre quand celui-ci est installé.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil, plus une prime sur chaque contrat d’apprentissage signé.",
+   "prise": "dès que possible",
+   "lieu": "Lille et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre métier et votre ville"
+  },
+  {
+   "ville": "Lille",
+   "region": "Hauts-de-France",
+   "en": "dans les Hauts-de-France",
+   "titre": "Chargé de développement apprentissage (H/F)",
+   "intro": "Swipe Learn School est un centre de formation d’apprentis créé à Saint-Étienne. Nos apprentis suivent leurs cours en ligne et en classe virtuelle, avec des séances sur place près de chez eux. Nous développons l’apprentissage à Lille, dans les Hauts-de-France, et recrutons la personne qui fera connaître l’école auprès des employeurs.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Prospecter les employeurs de Lille et de sa région : restaurants, commerces, structures de soin, entreprises de services.",
+      "Leur présenter l’apprentissage avec Swipe Learn School et recueillir leurs besoins.",
+      "Trouver les candidats, les présenter aux employeurs, suivre chaque dossier jusqu’à la signature du contrat.",
+      "Tenir vos contacts à jour dans l’outil de l’école et rendre compte chaque lundi."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience de la vente, du recrutement ou de la relation avec les entreprises.",
+      "Un réseau local, ou l’envie de le construire sur le terrain.",
+      "Autonome, organisé, à l’aise au téléphone et en rendez-vous."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Une formation à l’offre de l’école et à l’apprentissage, dès l’arrivée.",
+      "Un espace en ligne pour inscrire vos candidats et suivre vos dossiers.",
+      "L’appui de la direction pour les rendez-vous importants."
+     ]
+    }
+   ],
+   "poste": "developpement",
+   "slug": "charge-developpement-apprentissage-lille",
+   "evolution": "Le poste peut évoluer vers la responsabilité d’un centre.",
+   "contrat": "CDI à temps plein, ou statut indépendant selon votre profil et votre projet.",
+   "remuneration": "1 500 à 2 000 € net par mois selon profil.",
+   "prise": "dès que possible",
+   "lieu": "Lille et sa région",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  }
+ ]
+}
