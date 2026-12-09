@@ -59,7 +59,7 @@ LD = {'@context': 'https://schema.org', '@graph': [
 rep_re(r'<title>.*?</title>\s*<meta name="description" content="[^"]*">',
        f'<title>{E(TITRE)}</title>\n<meta name="description" content="{E(DESC)}">\n<link rel="canonical" href="{SITE}/">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
        f'<meta property="og:site_name" content="Swipe Learn School"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/"><meta property="og:title" content="{E(TITRE)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:image" content="{SITE}/logos/icone-groupe-512.png">\n'
-       f'<link rel="icon" type="image/svg+xml" href="/logos/icone-groupe.svg"><link rel="icon" href="/favicon.ico" sizes="48x48">\n<script type="application/ld+json">{json.dumps(LD, ensure_ascii=False)}</script>')
+       f'<link rel="icon" type="image/png" sizes="192x192" href="/logos/icone-groupe-192.png"><link rel="icon" type="image/svg+xml" href="/logos/icone-groupe.svg"><link rel="icon" href="/favicon.ico" sizes="48x48">\n<script type="application/ld+json">{json.dumps(LD, ensure_ascii=False)}</script>')
 # styles ajoutés : écoles à venir, offre intensive
 rep('</style>', '''.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{background:var(--beige);color:var(--taupe)}.ecole.bientot ul li span{display:none}
 .intensif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
