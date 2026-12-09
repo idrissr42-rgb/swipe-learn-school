@@ -112,14 +112,15 @@ NOMS = {'cook': 'Cook', 'sell': 'Sell', 'care': 'Care', 'code': 'IA', 'build': '
 
 def carte(k):
     e = OUV[k]
-    lis = ''.join(f'<li><b>{E(v["nom"])}</b><span>{v["prix"]}</span></li>' for v in e['vitrine'])
+    # aucun prix sur le site du groupe (consigne de la direction du 09/12/2026) : « Tarifs sur demande »
+    lis = ''.join(f'<li><b>{E(v["nom"])}</b></li>' for v in e['vitrine'])
     return f'''<h3>{e['nom'].upper()}<small>{e['sous']}</small></h3></div>
       <span class="tag-etat">École ouverte</span>
       <ul>
         {lis}
         <li><b>+ {e['nb_f'] - len(e['vitrine'])} autres formations</b><span>à découvrir dans l’école</span></li>
       </ul>
-      <div class="ecole-meta"><span>{e['nb_f']} formations</span><span>{fr(e['nb_l'])} leçons</span><span>{e['nb_x']} examens blancs</span></div>
+      <div class="ecole-meta"><span>{e['nb_f']} formations</span><span>{fr(e['nb_l'])} leçons</span><span>{e['nb_x']} examens blancs</span><span>Tarifs sur demande</span></div>
       <a class="btn" href="{e['url']}">Entrer dans l'école</a>'''
 # carte de Cook : le vrai catalogue
 rep_re(r'(<div class="ecole e-cook rv">\s*<div class="ecole-head">\s*<span class="ecole-ic">(?:(?!</span>).)*</span>\s*)<h3>SWIPE AND COOK<small>Cuisine &amp; métiers de bouche</small></h3></div>.*?<a class="btn" href="swipe-and-cook-plateforme.html">Entrer dans l\'école</a>',
@@ -187,13 +188,13 @@ for a, b in [
 rep('<p class="sec-sub rv">Missions réelles, salaires indicatifs, débouchés et formation associée. Cliquez sur un métier pour voir sa fiche complète.</p>',
     '<p class="sec-sub rv">Les métiers de nos cinq écoles ouvertes : missions, débouchés et formation associée. Les métiers des autres écoles arriveront avec leur ouverture.</p>')
 rep('<p class="sec-sub rv">Durée, niveau, rythme et financement : filtrez pour trouver le parcours qui colle à votre situation.</p>',
-    f'<p class="sec-sub rv">Les {TOT_F} formations de nos cinq écoles : niveau, durée indicative et prix par stagiaire. Filtrez pour trouver celle qui vous correspond.</p>')
+    f'<p class="sec-sub rv">Les {TOT_F} formations de nos cinq écoles : niveau et durée indicative. Tarifs sur demande. Filtrez pour trouver celle qui vous correspond.</p>')
 
 # ------------------------------------------------------------------ financement et reconversion : aujourd'hui, et après Qualiopi
 rep_re(r'<div class="guide-fin">.*?</div>\s*(?=<aside class="reconv rv">)', '''<div class="guide-fin">
         <details class="gcard rv" open>
           <summary><span class="gc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><span class="gc-t"><b>Aujourd’hui</b><small>Financement personnel ou employeur</small></span></summary>
-          <div class="gc-body"><p>Vous pouvez financer vous-même votre formation, ou la faire payer par votre employeur sur son propre budget de formation. Le prix est affiché sur chaque fiche de formation.</p><p><b class="hl">Entreprises :</b> devis sur demande pour former vos équipes.</p></div>
+          <div class="gc-body"><p>Vous pouvez financer vous-même votre formation, ou la faire payer par votre employeur sur son propre budget de formation. Le tarif vous est communiqué sur demande.</p><p><b class="hl">Entreprises :</b> devis sur demande pour former vos équipes.</p></div>
         </details>
         <details class="gcard rv">
           <summary><span class="gc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="gc-t"><b>Après Qualiopi</b><small>CPF, OPCO, France Travail</small></span></summary>
@@ -284,8 +285,8 @@ rep('<div class="mcard-stats"><span><i>●</i> ${m.sal}</span><span><i>●</i> D
 rep_re(r'<div class="mmodal-stats">.*?</div>\s*</div>\s*(?=<h5>Le métier</h5>)', '<div class="mmodal-stats"><div><b>${m.for}</b><small>Formation associée</small></div></div>\n      ')
 rep('<a class="btn btn-m mmodal-cta" href="${e.url}">Découvrir la formation', '<a class="btn btn-m mmodal-cta" href="${m.url}">Découvrir le métier et ses formations')
 rep_re(r'<p style="font-size:\.74rem;color:var\(--taupe\);margin-top:14px">Salaires et niveaux de demande.*?</p>', '')
-# comparateur : les 50 formations de Cook, prix au lieu du financement
-form_js = "const FORMATIONS=" + json.dumps([{'ec': e['cle'], **{c: f[c] for c in ('nom', 'niv', 'duree', 'prix', 'url')}} for e in EC['ecoles'] for f in e['formations'] if f['niv'] != 'Module'], ensure_ascii=False) + ";"
+# comparateur : les formations des cinq écoles ; la colonne « Tarif » dit « Sur demande » (aucun prix sur le site du groupe)
+form_js = "const FORMATIONS=" + json.dumps([{'ec': e['cle'], **{c: f[c] for c in ('nom', 'niv', 'duree', 'url')}} for e in EC['ecoles'] for f in e['formations'] if f['niv'] != 'Module'], ensure_ascii=False) + ";"
 rep_re(r'const FORMATIONS=\[.*?\n\];', form_js.replace('\\', '\\\\'))
 rep_re(r'const FILTRES=\[.*?\n\];', '''const FILTRES=[
   {id:'tous',lab:'Toutes'},
@@ -293,8 +294,8 @@ rep_re(r'const FILTRES=\[.*?\n\];', '''const FILTRES=[
   {id:'module',lab:'Modules de diplôme',test:f=>f.niv==='Module'},
   {id:'court',lab:'Formations courtes',test:f=>f.niv==='Courte'}
 ];''')
-rep('<span>Formation</span><span>Niveau</span><span>Durée</span><span>Rythme</span><span></span>', '<span>Formation</span><span>Niveau</span><span>Durée</span><span>Prix</span><span></span>')
-rep('<span class="comp-cell mut" data-l="Rythme">${f.rythme}</span>', '<span class="comp-cell mut" data-l="Prix">${f.prix}</span>')
+rep('<span>Formation</span><span>Niveau</span><span>Durée</span><span>Rythme</span><span></span>', '<span>Formation</span><span>Niveau</span><span>Durée</span><span>Tarif</span><span></span>')
+rep('<span class="comp-cell mut" data-l="Rythme">${f.rythme}</span>', '<span class="comp-cell mut" data-l="Tarif">Sur demande</span>')
 rep('<a class="btn-mini" href="${ECOLES[f.ec].url}">Voir</a>', '<a class="btn-mini" href="${f.url}">Voir</a>')
 # test d'orientation : une école encore fermée propose d'être prévenu
 rep("  const forms=FORMATIONS.filter(f=>f.ec===top).slice(0,3).map(f=>f.nom);", "  const forms=e.ouvert?FORMATIONS.filter(f=>f.ec===top).slice(0,3).map(f=>f.nom):[];")
@@ -369,6 +370,7 @@ for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00'
 # couche « verre » (outils/style_verre.py) : après tous les autres styles ; les pages Recrutement en héritent
 import style_verre as SV
 h = SV.appliquer(h)
+assert '€' not in h, 'un prix reste sur la page d’accueil du groupe'
 os.makedirs(os.path.join(RAC, 'public'), exist_ok=True)
 open(os.path.join(RAC, 'public/index.html'), 'w', encoding='utf-8').write(h)
 open(os.path.join(RAC, 'public/robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
