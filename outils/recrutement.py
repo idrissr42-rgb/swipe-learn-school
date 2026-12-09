@@ -290,6 +290,8 @@ def construire(h, public, site, contact, script_appli):
                + (script_form + '\n' if 'rc-form' in corps else '') + script_appli + '\n</body>\n</html>\n')
         for interdit in ['Swipe and', 'SWIPE AND', 'candidat libre', 'pris en charge', 'gratuit']:
             assert interdit not in doc[doc.index('<main>'):doc.index('</main>')], 'reste : ' + interdit
+        import palette as PAL   # les couleurs écrites dans ce fichier suivent la palette du site
+        doc = PAL.couleurs(doc)
         d = os.path.join(public, chemin.strip('/'))
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc)

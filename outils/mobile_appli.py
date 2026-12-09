@@ -6,7 +6,7 @@ import json, os
 from PIL import Image
 
 NOM, COURT = 'Swipe Learn School', 'Swipe Learn'
-FOND, THEME, OR = '#F2F1EE', '#2B2213', (200, 155, 46)
+FOND, THEME, OR = '#EFEDE5', '#EFEDE5', (17, 17, 17)   # palette du 09/12/2026 : fond clair, barre claire, icône sur noir
 VERSION_CACHE = 'sls-v2'
 
 

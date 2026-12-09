@@ -370,6 +370,9 @@ for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00'
 # couche « verre » (outils/style_verre.py) : après tous les autres styles ; les pages Recrutement en héritent
 import style_verre as SV
 h = SV.appliquer(h)
+# palette (outils/palette.py) : vert lime, noir, blanc et dégradé orange, placés comme la direction l'a choisi
+import palette as PAL
+h = PAL.appliquer(h)
 assert '€' not in h, 'un prix reste sur la page d’accueil du groupe'
 os.makedirs(os.path.join(RAC, 'public'), exist_ok=True)
 open(os.path.join(RAC, 'public/index.html'), 'w', encoding='utf-8').write(h)
@@ -389,3 +392,10 @@ MA.fichiers(os.path.join(RAC, 'public'), DESC, [('Nos écoles', '/#ecoles'), ('T
 open(os.path.join(RAC, 'netlify.toml'), 'w').write('[build]\n  publish = "public"\n\n[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Content-Type-Options = "nosniff"\n    Referrer-Policy = "strict-origin-when-cross-origin"\n'
                                                    '\n[[headers]]\n  for = "/sw.js"\n  [headers.values]\n    Cache-Control = "no-cache"\n')
 print('ok', len(h))
+
+# pages de secours (hors connexion, 404) : mêmes couleurs que le reste du site
+for _f in ('hors-ligne.html', '404.html'):
+    _p = os.path.join(RAC, 'public', _f)
+    if os.path.exists(_p):
+        open(_p, 'w', encoding='utf-8').write(PAL.couleurs(open(_p, encoding='utf-8').read()))
+
