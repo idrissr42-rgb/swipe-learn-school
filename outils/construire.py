@@ -381,6 +381,13 @@ h = SV.appliquer(h)
 # palette (outils/palette.py) : vert lime, noir, blanc et dégradé orange, placés comme la direction l'a choisi
 import palette as PAL
 h = PAL.appliquer(h)
+# logo du haut et du pied de page = l'icône officielle du groupe (deux cartes, S noir sur carte vert lime, fond noir),
+# la même que logos/icone-groupe.svg, l'icône de l'application et l'image Google (demande de la direction du 12/12/2026)
+LOGO_G = '<span class="lg lg-groupe"><img src="/logos/icone-groupe.svg" width="48" height="48" alt=""></span>'
+h, n_logo = re.subn(r'<span class="lg"><svg viewBox="0 0 24 24"[^>]*>.*?</svg></span>', LOGO_G, h, flags=re.S)
+assert n_logo == 2, f'logo du groupe : {n_logo} emplacement(s) au lieu de 2'
+h = h.replace('</head>', '<style>.brand .lg.lg-groupe,.f-brand .lg.lg-groupe{background:none!important;box-shadow:none!important;padding:0!important;overflow:hidden}'
+              '.lg.lg-groupe img{display:block;width:100%;height:100%}.f-brand .lg.lg-groupe{width:44px;height:44px}</style>\n</head>', 1)
 assert '€' not in h, 'un prix reste sur la page d’accueil du groupe'
 os.makedirs(os.path.join(RAC, 'public'), exist_ok=True)
 open(os.path.join(RAC, 'public/index.html'), 'w', encoding='utf-8').write(h)
