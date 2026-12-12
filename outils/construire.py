@@ -45,12 +45,16 @@ def prevenir(ecole):
 
 # ------------------------------------------------------------------ en-tête : titre, description, données structurées
 TITRE = 'Swipe Learn School : écoles de formation en ligne'
+IMG_GROUPE = '/images/swipe-learn-school-groupe-sept-ecoles.png'  # outils/image_groupe.py (modèle A, 12/12/2026)
+ALT_GROUPE = 'Swipe Learn School, groupe de formation : les sept écoles Cook, Sell, Care, IA, Manage, Build et Drive'
 DESC = 'Sept écoles de formation en ligne. Cook, Sell, Care, IA et Manage sont ouvertes : la théorie en ligne, la pratique sur le terrain.'
 assert len(TITRE) <= 60 and len(DESC) <= 160
 LD = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebPage', '@id': SITE + '/#page', 'url': SITE + '/', 'name': TITRE, 'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#organisation'},
+     'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + IMG_GROUPE, 'width': 1200, 'height': 630, 'caption': ALT_GROUPE}},
     {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Swipe Learn School', 'url': SITE + '/', 'inLanguage': 'fr-FR', 'publisher': {'@id': SITE + '/#organisation'}},
     {'@type': 'EducationalOrganization', '@id': SITE + '/#organisation', 'name': 'Swipe Learn School', 'legalName': 'SWIPE LEARN SCHOOL', 'url': SITE + '/',
-     'logo': SITE + '/logos/icone-groupe-512.png', 'email': CONTACT,
+     'logo': SITE + '/logos/icone-groupe-512.png', 'image': SITE + IMG_GROUPE, 'email': CONTACT,
      'identifier': {'@type': 'PropertyValue', 'propertyID': 'SIRET', 'value': '13129496900012'},
      'address': {'@type': 'PostalAddress', 'streetAddress': '40 rue de la Badouillère', 'postalCode': '42000', 'addressLocality': 'Saint-Étienne', 'addressRegion': 'Auvergne-Rhône-Alpes', 'addressCountry': 'FR'},
      'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Auvergne-Rhône-Alpes'}, {'@type': 'Country', 'name': 'France'}],
@@ -58,14 +62,18 @@ LD = {'@context': 'https://schema.org', '@graph': [
 ]}
 rep_re(r'<title>.*?</title>\s*<meta name="description" content="[^"]*">',
        f'<title>{E(TITRE)}</title>\n<meta name="description" content="{E(DESC)}">\n<link rel="canonical" href="{SITE}/">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
-       f'<meta property="og:site_name" content="Swipe Learn School"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/"><meta property="og:title" content="{E(TITRE)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:image" content="{SITE}/logos/icone-groupe-512.png">\n'
+       f'<meta property="og:site_name" content="Swipe Learn School"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/"><meta property="og:title" content="{E(TITRE)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:image" content="{SITE}{IMG_GROUPE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(ALT_GROUPE)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{IMG_GROUPE}">\n'
        f'<link rel="icon" type="image/png" sizes="192x192" href="/logos/icone-groupe-192.png"><link rel="icon" type="image/svg+xml" href="/logos/icone-groupe.svg"><link rel="icon" href="/favicon.ico" sizes="48x48">\n<script type="application/ld+json">{json.dumps(LD, ensure_ascii=False)}</script>')
+# image du groupe en tête de « Choisissez votre école » : celle que Google et les partages doivent montrer
+rep_re(r'(<section id="ecoles">\s*<div class="wrap">\s*<h2 class="sec-titre rv">Choisissez votre école<span class="tiret"></span></h2>\s*<p class="sec-sub rv">.*?</p>)',
+       r'\1\n    <figure class="groupe-visuel rv"><img src="' + IMG_GROUPE + '" width="1200" height="630" alt="' + E(ALT_GROUPE) + '" fetchpriority="high" decoding="async"></figure>')
 # styles ajoutés : écoles à venir, offre intensive
 rep('</style>', '''.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{background:var(--beige);color:var(--taupe)}.ecole.bientot ul li span{display:none}
 .intensif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
 .intensif-grid .carte{background:var(--blanc);border:1px solid var(--beige-f);border-radius:var(--r);padding:22px}
 .intensif-grid .carte b{display:block;font-family:'Baloo 2';font-size:1.15rem;margin-bottom:6px;color:var(--cook)}
 .intensif-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}.intensif-cta small{color:var(--taupe)}
+.groupe-visuel{margin:22px 0 26px}.groupe-visuel img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 </style>''', n=1)
 
 # ------------------------------------------------------------------ navigation et marque
