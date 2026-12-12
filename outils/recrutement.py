@@ -439,6 +439,8 @@ def construire(h, public, site, contact, script_appli):
              'identifier': {'@type': 'PropertyValue', 'name': 'Swipe Learn School', 'value': 'SLS-' + o['slug']},
              'hiringOrganization': {'@type': 'Organization', 'name': 'Swipe Learn School', 'sameAs': site + '/', 'logo': site + '/logos/icone-groupe-512.png'},
              'jobLocation': {'@type': 'Place', 'address': {'@type': 'PostalAddress', 'addressLocality': o['ville'], 'addressRegion': o['region'], 'addressCountry': 'FR'}},
+             'jobLocationType': 'TELECOMMUTE',
+             'applicantLocationRequirements': {'@type': 'AdministrativeArea', 'name': o['region']},
              'baseSalary': {'@type': 'MonetaryAmount', 'currency': S['devise'], 'value': {'@type': 'QuantitativeValue', 'minValue': S['min'], 'maxValue': S['max'], 'unitText': S['unite']}},
              'url': site + chemin},
             fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), (f'{nom_court}, {o["ville"]}', chemin)),
