@@ -74,6 +74,11 @@ rep('</style>', '''.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{backgroun
 .intensif-grid .carte b{display:block;font-family:'Baloo 2';font-size:1.15rem;margin-bottom:6px;color:var(--cook)}
 .intensif-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}.intensif-cta small{color:var(--taupe)}
 .groupe-visuel{margin:22px 0 26px}.groupe-visuel img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#tension .sec-sub{max-width:64ch}
+.tension-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.tension-grid .carte{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-top:5px solid #C3EC5A!important;padding:16px 0 0!important;font-size:16px;line-height:1.55;color:#111}
+.tension-grid .carte b{display:block;font-size:1.12rem;margin-bottom:6px;color:#111}
+@media(max-width:760px){.tension-grid{grid-template-columns:1fr;gap:20px;margin-top:22px}}
 </style>''', n=1)
 
 # ------------------------------------------------------------------ navigation et marque
@@ -106,6 +111,19 @@ rep_re(r'<div class="chiffres">.*?</div>\s*</div>\s*(?=<section id="ecoles">)',
 </div>
 ''')
 
+# ------------------------------------------------------------------ métiers en tension (idée fondatrice, direction 12/12/2026)
+rep('<section id="ecoles">', '''<section id="tension">
+  <div class="wrap">
+    <h2 class="sec-titre rv">Former aux métiers qui recrutent<span class="tiret"></span></h2>
+    <p class="sec-sub rv">Le travail fait la vie : il donne un revenu, une place et des perspectives. Pourtant, dans la Loire comme partout en France, des entreprises ne trouvent pas les personnes qu’elles cherchent, en cuisine, en salle, dans la vente, l’aide à la personne, la petite enfance ou la gestion.</p>
+    <div class="tension-grid">
+      <div class="carte rv"><b>Né pour répondre à ce manque</b>Swipe Learn School forme aux métiers en tension, ceux où des postes attendent.</div>
+      <div class="carte rv"><b>La pratique près de chez vous</b>La théorie en ligne, les gestes du métier chez un professionnel de votre secteur, que nous cherchons avec vous.</div>
+      <div class="carte rv"><b>Un objectif simple</b>Que chaque personne formée trouve un emploi, et que chaque entreprise trouve la personne qu’il lui faut.</div>
+    </div>
+  </div>
+</section>
+<section id="ecoles">''')
 # ------------------------------------------------------------------ écoles
 rep('<p class="sec-sub rv">Chaque école a sa couleur, sa plateforme et ses formateurs métier — toutes partagent la même exigence et la même pédagogie Swipe and Learn.</p>',
     '<p class="sec-sub rv">Chaque école a sa couleur, sa plateforme et ses formateurs du métier ; toutes partagent la même méthode. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>')
@@ -244,7 +262,7 @@ rep('<p>Nos conseillers en formation vous aident à choisir le parcours adapté 
 rep('<a class="btn btn-m" href="#contact">Être rappelé par un conseiller</a>', f'<a class="btn btn-m" href="{COOK}/#inscription">Demander un rendez-vous</a>')
 rep('<b class="baloo" style="color:var(--creme);letter-spacing:.05em">SWIPE AND LEARN</b>', '<b class="baloo" style="color:var(--creme);letter-spacing:.05em">SWIPE LEARN SCHOOL</b>')
 rep('<p style="font-size:.88rem;max-width:36ch">Le groupe de formation aux métiers qui recrutent. Sept écoles, une méthode, des certifications reconnues.</p>',
-    '<p style="font-size:.88rem;max-width:36ch">Organisme de formation. Sept écoles, une méthode : la théorie en ligne, la pratique sur le terrain.</p>')
+    '<p style="font-size:.88rem;max-width:36ch">Organisme de formation aux métiers qui recrutent. Sept écoles, une méthode : la théorie en ligne, la pratique sur le terrain.</p>')
 rep('<p style="margin-top:12px;font-size:.88rem">15 rue des Écoles — 69000 Lyon<br>contact@swipeandlearn.com · 04 00 00 00 00</p>',
     f'<p style="margin-top:12px;font-size:.88rem">40 rue de la Badouillère, 42000 Saint-Étienne<br><a href="mailto:{CONTACT}" style="color:inherit">{CONTACT}</a></p>')
 rep_re(r'<li><i style="background:var\(--cook\)"></i><a href="swipe-and-cook-plateforme.html">Swipe and Cook — Cuisine</a></li>',
