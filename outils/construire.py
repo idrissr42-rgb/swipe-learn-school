@@ -75,6 +75,9 @@ rep('</style>', '''.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{backgroun
 .intensif-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}.intensif-cta small{color:var(--taupe)}
 .groupe-visuel{margin:22px 0 26px}.groupe-visuel img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 #tension .sec-sub{max-width:64ch}
+.tension-haut{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.tension-carte{margin:0}.tension-carte img{display:block;width:100%;height:auto;border-radius:22px}
+@media(max-width:760px){.tension-haut{grid-template-columns:1fr;gap:18px}}
 .tension-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
 .tension-grid .carte{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-top:5px solid #C3EC5A!important;padding:16px 0 0!important;font-size:16px;line-height:1.55;color:#111}
 .tension-grid .carte b{display:block;font-size:1.12rem;margin-bottom:6px;color:#111}
@@ -114,8 +117,13 @@ rep_re(r'<div class="chiffres">.*?</div>\s*</div>\s*(?=<section id="ecoles">)',
 # ------------------------------------------------------------------ métiers en tension (idée fondatrice, direction 12/12/2026)
 rep('<section id="ecoles">', '''<section id="tension">
   <div class="wrap">
-    <h2 class="sec-titre rv">Former aux métiers qui recrutent<span class="tiret"></span></h2>
-    <p class="sec-sub rv">Le travail fait la vie : il donne un revenu, une place et des perspectives. Pourtant, dans la Loire comme partout en France, des entreprises ne trouvent pas les personnes qu’elles cherchent, en cuisine, en salle, dans la vente, l’aide à la personne, la petite enfance ou la gestion.</p>
+    <div class="tension-haut">
+      <div>
+        <h2 class="sec-titre rv">Former aux métiers qui recrutent<span class="tiret"></span></h2>
+        <p class="sec-sub rv">Le travail fait la vie : il donne un revenu, une place et des perspectives. Pourtant, dans la Loire comme partout en France, des entreprises ne trouvent pas les personnes qu’elles cherchent, en cuisine, en salle, dans la vente, l’aide à la personne, la petite enfance ou la gestion.</p>
+      </div>
+      <figure class="tension-carte rv"><img src="/images/swipe-learn-school-partout-en-france.webp" width="900" height="900" loading="lazy" alt="Carte de France Swipe Learn School : des professionnels pour vous former partout en France, siège à Saint-Étienne"></figure>
+    </div>
     <div class="tension-grid">
       <div class="carte rv"><b>Né pour répondre à ce manque</b>Swipe Learn School forme aux métiers en tension, ceux où des postes attendent.</div>
       <div class="carte rv"><b>La pratique près de chez vous</b>La théorie en ligne, les gestes du métier chez un professionnel de votre secteur, que nous cherchons avec vous.</div>
