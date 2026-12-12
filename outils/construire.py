@@ -44,10 +44,10 @@ def prevenir(ecole):
 
 
 # ------------------------------------------------------------------ en-tête : titre, description, données structurées
-TITRE = 'Swipe Learn School : écoles de formation en ligne'
+TITRE = 'Swipe Learn School : formation et CFA à Saint-Étienne'
 IMG_GROUPE = '/images/swipe-learn-school-groupe-sept-ecoles.png'  # outils/image_groupe.py (modèle A, 12/12/2026)
 ALT_GROUPE = 'Swipe Learn School, groupe de formation : les sept écoles Cook, Sell, Care, IA, Manage, Build et Drive'
-DESC = 'Sept écoles de formation en ligne. Cook, Sell, Care, IA et Manage sont ouvertes : la théorie en ligne, la pratique sur le terrain.'
+DESC = 'Centre de formation et CFA à Saint-Étienne : 5 écoles métiers, CAP, bac pro, BTS et formations courtes, en ligne et en alternance partout en France.'
 assert len(TITRE) <= 60 and len(DESC) <= 160
 LD = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': SITE + '/#page', 'url': SITE + '/', 'name': TITRE, 'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#organisation'},
@@ -369,6 +369,8 @@ rep('<li><a href="#faq">Accessibilité &amp; handicap</a></li>',
 rep('</body>', MA.SCRIPT + '\n</body>')
 # pied de page : lien vers les offres d'emploi de l'école (pages écrites par outils/recrutement.py)
 rep('<li><a href="#faq">Questions fréquentes</a></li>', '<li><a href="#faq">Questions fréquentes</a></li>\n        <li><a href="/recrutement/">Recrutement</a></li>')
+# pages de référencement local (outils/seo_local.py)
+rep('<li><a href="/recrutement/">Recrutement</a></li>', '<li><a href="/recrutement/">Recrutement</a></li>\n        <li><a href="/formation-saint-etienne/">Formation à Saint-Étienne</a></li>\n        <li><a href="/alternance-saint-etienne/">Alternance à Saint-Étienne</a></li>\n        <li><a href="/formation-a-distance/">Formation à distance</a></li>')
 rep('setInterval(()=>allerA((cIdx+1)%slides.length),2600)', 'setInterval(()=>allerA((cIdx+1)%slides.length),1700)')
 rep('const COMP_MAX=12;', "const COMP_MAX=window.matchMedia('(max-width:700px)').matches?6:12;")
 # typographie : pas de « ? » seul en début de ligne dans les questions
@@ -421,7 +423,10 @@ open(os.path.join(RAC, 'public/robots.txt'), 'w').write(f'User-agent: *\nAllow: 
 # pages « Recrutement » : la liste et une page par offre (outils/recrutement.py)
 import recrutement as RC
 PAGES_RC = RC.construire(h, os.path.join(RAC, 'public'), SITE, CONTACT, MA.SCRIPT)
+import seo_local as SL
+PAGES_SL = SL.construire(h, os.path.join(RAC, 'public'), SITE, CONTACT, MA.SCRIPT, RC.SCRIPT_NAV)
 open(os.path.join(RAC, 'public/sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>{SITE}/</loc><priority>1.0</priority></url>\n'
+                                                         + ''.join(f'<url><loc>{u}</loc><priority>0.9</priority></url>\n' for u in PAGES_SL)
                                                          + ''.join(f'<url><loc>{u}</loc><priority>{"0.8" if u.endswith("/recrutement/") else "0.7"}</priority></url>\n' for u in PAGES_RC) + '</urlset>\n')
 open(os.path.join(RAC, 'public/404.html'), 'w', encoding='utf-8').write(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page introuvable · Swipe Learn School</title><meta name="robots" content="noindex"></head><body style="font-family:Nunito,Arial,sans-serif;padding:40px;color:#2E2415;background:#FAF6EE"><h1>Cette page n’existe pas</h1><p><a href="/">Retour à l’accueil de Swipe Learn School</a> · <a href="{COOK}/">Cook, l’école de cuisine</a></p></body></html>')
 # icônes du groupe : l'or du groupe (même dessin que dans le pilote)

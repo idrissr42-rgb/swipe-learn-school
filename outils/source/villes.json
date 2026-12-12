@@ -1,0 +1,10 @@
+{
+ "_regle": "Une page « Formation à <ville> » n'est publiée que si \"actif\" vaut true ET qu'un formateur ou un lieu réel existe dans la ville (règle de la direction : jamais de page de ville sans partenaire réel ; Google pénalise les pages de ville vides). Pour activer une ville : remplir \"lieu\" (adresse réelle, code postal), \"formateurs\" (métiers couverts), mettre \"actif\": true, reconstruire, pousser.",
+ "villes": [
+  {"ville": "Lyon", "slug": "lyon", "region": "Auvergne-Rhône-Alpes", "departement": "Rhône", "actif": false, "lieu": null, "formateurs": []},
+  {"ville": "Paris", "slug": "paris", "region": "Île-de-France", "departement": "Paris", "actif": false, "lieu": null, "formateurs": []},
+  {"ville": "Bordeaux", "slug": "bordeaux", "region": "Nouvelle-Aquitaine", "departement": "Gironde", "actif": false, "lieu": null, "formateurs": []},
+  {"ville": "Toulouse", "slug": "toulouse", "region": "Occitanie", "departement": "Haute-Garonne", "actif": false, "lieu": null, "formateurs": []},
+  {"ville": "Lille", "slug": "lille", "region": "Hauts-de-France", "departement": "Nord", "actif": false, "lieu": null, "formateurs": []}
+ ]
+}
