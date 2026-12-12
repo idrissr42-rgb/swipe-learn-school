@@ -1,10 +1,120 @@
 {
- "_regle": "Une page « Formation à <ville> » n'est publiée que si \"actif\" vaut true ET qu'un formateur ou un lieu réel existe dans la ville (règle de la direction : jamais de page de ville sans partenaire réel ; Google pénalise les pages de ville vides). Pour activer une ville : remplir \"lieu\" (adresse réelle, code postal), \"formateurs\" (métiers couverts), mettre \"actif\": true, reconstruire, pousser.",
+ "_regle": "Pages /formation-<ville>/. Deux niveaux. (1) \"publier\": true, sans \"lieu\" : page « en ligne et en alternance » sans adresse, sans fiche locale, avec un contenu propre à la ville et sourcé (marché de l'emploi BMO de France Travail, offres de l'école) — validé par la direction le 13/12/2026 à 00h28. (2) \"lieu\" rempli (adresse réelle, code postal, lieu tenu par une personne) : la page affiche l'adresse et déclare l'établissement local à Google. Jamais d'adresse inventée ni de domiciliation présentée comme un centre.",
  "villes": [
-  {"ville": "Lyon", "slug": "lyon", "region": "Auvergne-Rhône-Alpes", "departement": "Rhône", "actif": false, "lieu": null, "formateurs": []},
-  {"ville": "Paris", "slug": "paris", "region": "Île-de-France", "departement": "Paris", "actif": false, "lieu": null, "formateurs": []},
-  {"ville": "Bordeaux", "slug": "bordeaux", "region": "Nouvelle-Aquitaine", "departement": "Gironde", "actif": false, "lieu": null, "formateurs": []},
-  {"ville": "Toulouse", "slug": "toulouse", "region": "Occitanie", "departement": "Haute-Garonne", "actif": false, "lieu": null, "formateurs": []},
-  {"ville": "Lille", "slug": "lille", "region": "Hauts-de-France", "departement": "Nord", "actif": false, "lieu": null, "formateurs": []}
+  {
+   "ville": "Lyon",
+   "slug": "lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "departement": "Rhône",
+   "actif": false,
+   "lieu": null,
+   "formateurs": [],
+   "publier": true,
+   "bmo": {
+    "zone": "Auvergne-Rhône-Alpes",
+    "projets": "255 400",
+    "metiers": [
+     "Aides à domicile et auxiliaires de vie",
+     "Aides de cuisine et employés polyvalents de la restauration",
+     "Aides-soignants",
+     "Agents d’entretien de locaux",
+     "Employés de libre-service"
+    ],
+    "source": "France Travail Auvergne-Rhône-Alpes, « Les métiers qui recrutent en 2026 », 22/04/2026",
+    "url": "https://www.francetravail.fr/region/auvergne-rhone-alpes/candidat/opportunites-demploi/metiers-qui-recrutent-2026.html"
+   }
+  },
+  {
+   "ville": "Paris",
+   "slug": "paris",
+   "region": "Île-de-France",
+   "departement": "Paris",
+   "actif": false,
+   "lieu": null,
+   "formateurs": [],
+   "publier": true,
+   "bmo": {
+    "zone": "Île-de-France",
+    "projets": "388 806",
+    "difficiles": "35,6 %",
+    "metiers": [],
+    "secteurs": "L’hébergement-restauration, la santé et l’action sociale, et les services aux entreprises font 44,3 % des projets ; l’hébergement-restauration progresse de 5,3 %. Dans le commerce, 65,3 % des recrutements sont jugés difficiles.",
+    "source": "France Travail Île-de-France, « Enquête BMO 2026, des opportunités dans tous les secteurs », 21/04/2026",
+    "url": "https://www.francetravail.org/regions/ile-de-france/actualites/2026/enquete-bmo-2026-des-opportunites-dans-tous-les-secteurs.html?type=article"
+   }
+  },
+  {
+   "ville": "Bordeaux",
+   "slug": "bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "departement": "Gironde",
+   "actif": false,
+   "lieu": null,
+   "formateurs": [],
+   "publier": true,
+   "bmo": {
+    "zone": "Nouvelle-Aquitaine",
+    "projets": "249 000",
+    "difficiles": "50 %",
+    "metiers": [
+     "Serveurs de cafés-restaurants (11 700 projets)",
+     "Aides de cuisine et employés polyvalents de la restauration (11 100)",
+     "Aides-soignants (8 000)",
+     "Aides à domicile et auxiliaires de vie (6 900)",
+     "Employés de libre-service (6 700)"
+    ],
+    "source": "Cap Métiers Nouvelle-Aquitaine, « BMO 2026 : baisse des intentions de recrutement en Nouvelle-Aquitaine », 22/04/2026",
+    "url": "https://pro.cap-metiers.fr/economie-competences/bmo-2026-baisse-des-intentions-de-recrutement-en-nouvelle-aquitaine/"
+   }
+  },
+  {
+   "ville": "Toulouse",
+   "slug": "toulouse",
+   "region": "Occitanie",
+   "departement": "Haute-Garonne",
+   "actif": false,
+   "lieu": null,
+   "formateurs": [],
+   "publier": true,
+   "bmo": {
+    "zone": "Occitanie",
+    "projets": "200 470",
+    "difficiles": "41 %",
+    "metiers": [
+     "Agents d’entretien",
+     "Aides à domicile",
+     "Aides-soignants",
+     "Employés de cuisine et de restauration",
+     "Infirmiers",
+     "Employés de libre-service"
+    ],
+    "secteurs": "La Haute-Garonne et l’Hérault concentrent ensemble 42 % des projets de la région.",
+    "source": "Enquête BMO 2026 de France Travail Occitanie, reprise par La Lettre M le 22/04/2026",
+    "url": "https://www.lalettrem.fr/actualites/plus-de-200-000-intentions-dembauche-cette-annee-en-occitanie"
+   }
+  },
+  {
+   "ville": "Lille",
+   "slug": "lille",
+   "region": "Hauts-de-France",
+   "departement": "Nord",
+   "actif": false,
+   "lieu": null,
+   "formateurs": [],
+   "publier": true,
+   "bmo": {
+    "zone": "Hauts-de-France",
+    "projets": "151 300",
+    "difficiles": "43 %",
+    "metiers": [
+     "Aides à domicile et auxiliaires de vie (6 360 projets)",
+     "Aides de cuisine et employés polyvalents de la restauration (6 121)",
+     "Employés de libre-service (4 965)"
+    ],
+    "secteurs": "Le département du Nord compte 68 158 projets de recrutement ; les recrutements jugés difficiles augmentent dans le bassin de Lille (+4,4 %).",
+    "source": "France Travail Hauts-de-France, « Éclairages et synthèses, enquête BMO 2026 », 05/05/2026",
+    "url": "https://www.francetravail.org/files/live/sites/peorg-hdf/files/statistiques_analyses/entreprises/bmo/2026/E&S_BMO2026_HDF_VF.pdf"
+   }
+  }
  ]
 }

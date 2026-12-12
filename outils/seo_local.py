@@ -45,6 +45,8 @@ a.lp-carte:hover b{color:var(--moutarde-f)}
 .lp-adresse{background:var(--fond-sombre);color:#F2EDE2;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 30px;align-items:center}
 .lp-adresse b{font-family:'Baloo 2',cursive;font-size:1.3rem;display:block}
 .lp-adresse a{color:#C3EC5A!important;font-weight:800}
+.lp-liste{padding-left:1.2em;margin:6px 0 12px;max-width:66ch}.lp-liste li{margin-bottom:4px}
+.lp-source{font-size:.9rem;color:var(--taupe)}
 .lp-regions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
 .lp-regions li{background:var(--blanc);border-radius:999px;padding:8px 14px;font-weight:700}
 .lp-sec a:not(.btn):not(.lp-carte),.lp-faq a{color:var(--moutarde-f);font-weight:700}
@@ -182,8 +184,8 @@ def construire(h, public, site, contact, script_appli, script_nav):
                      corps, [cours, faq_ld(qr2), fil(('Accueil', '/'), ('Saint-Étienne', '/formation-saint-etienne/'), ('Alternance', '/alternance-saint-etienne/'))]))
 
     # ------------------------------------------------------------------ 3. à distance, partout en France
-    actives = [v for v in VI if v.get('actif') and v.get('lieu')]
-    pres = ('<div class="lp-grille">' + ''.join(f'<a class="lp-carte" href="/formation-{v["slug"]}/"><b>{E(v["ville"])}</b><span>{E(v["region"])}</span></a>' for v in actives) + '</div>') if actives else ''
+    actives = [v for v in VI if v.get('publier') or (v.get('actif') and v.get('lieu'))]
+    pres = ('<h3 style="margin-top:22px">Pages par ville</h3><div class="lp-grille">' + ''.join(f'<a class="lp-carte" href="/formation-{v["slug"]}/"><b>Formation à {E(v["ville"])}</b><span>{E(v["region"])}</span></a>' for v in actives) + '</div>') if actives else ''
     bientot = ', '.join(v['ville'] for v in VI if not (v.get('actif') and v.get('lieu')))
     qr3 = [('Peut-on suivre une formation Swipe Learn School depuis n’importe quelle région ?',
             'Oui. Les cours se suivent en ligne depuis toute la France. La pratique se fait sur le terrain, dans une entreprise ou chez un professionnel près de chez vous, que nous cherchons avec vous.'),
@@ -210,25 +212,60 @@ def construire(h, public, site, contact, script_appli, script_nav):
                      'Formation à distance partout en France : CAP, bac pro, BTS et formations courtes en ligne, pratique près de chez vous, en apprentissage ou non.',
                      corps, [faq_ld(qr3), fil(('Accueil', '/'), ('Formation à distance', '/formation-a-distance/'))]))
 
-    # ------------------------------------------------------------------ 4. villes réellement ouvertes (aucune aujourd'hui)
+    # ------------------------------------------------------------------ 4. pages de ville (villes.json : « publier », et « lieu » quand une adresse réelle existe)
+    OFF = json.load(open(os.path.join(ICI, 'source', 'recrutement.json'), encoding='utf-8'))['offres']
+    ECOLE_DE = [('cuisine', 'Cook', 'https://cook.swipelearn.school/'), ('restauration', 'Cook', 'https://cook.swipelearn.school/'), ('serveur', 'Cook', 'https://cook.swipelearn.school/'),
+                ('domicile', 'Care', 'https://care.swipelearn.school/'), ('soignant', 'Care', 'https://care.swipelearn.school/'), ('auxiliaire', 'Care', 'https://care.swipelearn.school/'),
+                ('libre-service', 'Sell', 'https://sell.swipelearn.school/'), ('commerce', 'Sell', 'https://sell.swipelearn.school/'), ('vente', 'Sell', 'https://sell.swipelearn.school/')]
     for v in actives:
-        lieu = v['lieu']
-        assert lieu.get('streetAddress') and lieu.get('postalCode'), 'ville active sans adresse réelle : ' + v['ville']
-        metiers = ', '.join(v.get('formateurs') or []) or 'plusieurs métiers'
-        qrv = [(f'Où se former à {v["ville"]} avec Swipe Learn School ?', f'Au {E(lieu["streetAddress"])}, {E(lieu["postalCode"])} {E(v["ville"])}, et en ligne.'),
-               (f'Peut-on faire une alternance à {v["ville"]} ?', f'Oui : vous travaillez dans une entreprise de {E(v["departement"])} et vous suivez les cours en ligne avec notre CFA.')]
+        V, b, lieu = v['ville'], v['bmo'], v.get('lieu') or None
+        if lieu:
+            assert lieu.get('streetAddress') and lieu.get('postalCode'), 'ville avec lieu incomplet : ' + V
+        def ecole(m):
+            for k, n, u in ECOLE_DE:
+                if k in m.lower():
+                    return f' <a href="{u}">École {n}</a>'
+            return ''
+        metiers = ''.join(f'<li>{E(m)}{ecole(m)}</li>' for m in b.get('metiers', []))
+        diff = f', dont {E(b["difficiles"])} jugés difficiles à pourvoir par les employeurs' if b.get('difficiles') else ''
+        marche = (f'<p>En {E(b["zone"])}, les employeurs prévoient {E(b["projets"])} projets de recrutement en 2026{diff}.</p>'
+                  + (f'<p>{E(b["secteurs"])}</p>' if b.get('secteurs') else '')
+                  + (f'<p>Les métiers les plus recherchés&nbsp;:</p><ul class="lp-liste">{metiers}</ul>' if metiers else '')
+                  + f'<p class="lp-source">Source&nbsp;: <a href="{E(b["url"])}" rel="noopener">{E(b["source"])}</a>, enquête Besoins en main-d’œuvre (BMO) 2026.</p>')
+        offres = ''.join(f'<a class="lp-carte" href="/recrutement/{o["slug"]}/"><b>{E(o["titre"])}</b><span>{E(V)}, en partie à distance</span></a>' for o in OFF if o['ville'] == V)
+        if lieu:
+            ou = f'Au {E(lieu["streetAddress"])}, {E(lieu["postalCode"])} {E(V)}, et en ligne.'
+            bloc_lieu = f'<section class="lp-sec"><div class="wrap"><div class="lp-adresse"><div><b>Swipe Learn School {E(V)}</b>{E(lieu["streetAddress"])}, {E(lieu["postalCode"])} {E(V)}</div><div><a href="mailto:{contact}">{contact}</a></div></div></div></section>'
+        else:
+            ou = (f'En ligne, depuis {E(V)} : les cours se suivent à distance, la pratique se fait dans une entreprise de la ville ou chez un professionnel près de chez vous. '
+                  'Le siège et le CFA sont à <a href="/formation-saint-etienne/">Saint-Étienne</a>.')
+            bloc_lieu = ''
+        qrv = [(f'Où se former à {V} avec Swipe Learn School ?', ou),
+               (f'Peut-on faire une alternance à {V} ?', f'Oui. Vous signez votre contrat avec une entreprise de {E(v["departement"])} et vous suivez les cours en ligne avec notre CFA (UAI 0422423F). Vous pouvez commencer sans employeur, pendant trois mois au plus (article L. 6222-12-1 du Code du travail).'),
+               (f'Quelles formations mènent aux métiers qui recrutent à {V} ?', 'Cuisine et restauration avec l’école Cook, vente et commerce avec Sell, aide à domicile et soin avec Care, gestion et secrétariat avec Manage, numérique et intelligence artificielle avec IA.'),
+               (f'Swipe Learn School recrute-t-il à {V} ?', f'Oui, nous cherchons les personnes qui ouvriront et feront connaître l’école à {E(V)}. <a href="/recrutement/">Voir les offres</a>.')]
         corps = f'''<header class="lp-tete"><div class="wrap">
-  <p class="lp-fil"><a href="/">Accueil</a> › <a href="/formation-a-distance/">Partout en France</a> › {E(v["ville"])}</p>
-  <h1>Formation à {E(v["ville"])}&nbsp;: en ligne et en alternance</h1>
-  <p>Swipe Learn School à {E(v["ville"])}&nbsp;: des formateurs du métier ({E(metiers)}), la théorie en ligne, la pratique près de chez vous.</p>
+  <p class="lp-fil"><a href="/">Accueil</a> › <a href="/formation-a-distance/">Partout en France</a> › {E(V)}</p>
+  <h1>Formation et alternance à {E(V)}</h1>
+  <p>Vous habitez {E(V)} ou {"le " if v["departement"] in ("Rhône", "Nord") else "la " if v["departement"] in ("Gironde", "Haute-Garonne") else ""}{E(v["departement"])}&nbsp;? Préparez un CAP, un bac pro, un BTS ou une formation courte avec Swipe Learn School&nbsp;: la théorie en ligne avec un formateur du métier, la pratique dans une entreprise de votre ville, en apprentissage ou non.</p>
+  <div class="lp-cta"><a class="btn" href="/recrutement/apprentissage/">Trouver un apprentissage</a><a class="btn btn-ghost" href="/#ecoles">Choisir mon école</a></div>
 </div></header>
-<section class="lp-sec"><div class="wrap"><div class="lp-adresse"><div><b>Swipe Learn School {E(v["ville"])}</b>{E(lieu["streetAddress"])}, {E(lieu["postalCode"])} {E(v["ville"])}</div><div><a href="mailto:{contact}">{contact}</a></div></div></div></section>
-<section class="lp-sec"><div class="wrap"><h2>Nos écoles</h2><div class="lp-grille">{ecoles}</div></div></section>
+{bloc_lieu}
+<section class="lp-sec"><div class="wrap"><h2>Ce qui recrute en {E(b["zone"])}</h2>{marche}</div></section>
+<section class="lp-sec"><div class="wrap"><h2>{NB_EC} écoles pour s’y préparer</h2><div class="lp-grille">{ecoles}</div></div></section>
+<section class="lp-sec"><div class="wrap"><h2>L’alternance depuis {E(V)}</h2><p>{NB_APP} diplômes et titres se préparent en apprentissage avec notre CFA. Vous travaillez chez votre employeur à {E(V)} et vous suivez les cours en ligne. <a href="/alternance-saint-etienne/">Voir toutes les formations en alternance</a>.</p></div></section>
+{f'<section class="lp-sec"><div class="wrap"><h2>Nous recrutons à {E(V)}</h2><div class="lp-grille">{offres}</div></div></section>' if offres else ''}
 <section class="lp-sec" style="padding-bottom:72px"><div class="wrap"><h2>Questions fréquentes</h2>{faq_html(qrv)}</div></section>'''
-        lb = {'@type': ['EducationalOrganization', 'LocalBusiness'], 'name': f'Swipe Learn School {v["ville"]}', 'parentOrganization': org,
-              'address': {'@type': 'PostalAddress', 'streetAddress': lieu['streetAddress'], 'postalCode': lieu['postalCode'], 'addressLocality': v['ville'],
-                          'addressRegion': v['region'], 'addressCountry': 'FR'}}
-        urls.append(page(f'/formation-{v["slug"]}/', f'Formation à {v["ville"]} : en ligne et en alternance | Swipe Learn'[:60],
-                         f'Formation à {v["ville"]} avec Swipe Learn School : CAP, bac pro, BTS et formations courtes, en ligne et en alternance, avec des formateurs du métier.',
-                         corps, [lb, faq_ld(qrv), fil(('Accueil', '/'), ('Partout en France', '/formation-a-distance/'), (v['ville'], f'/formation-{v["slug"]}/'))]))
+        graphe = [faq_ld(qrv), fil(('Accueil', '/'), ('Partout en France', '/formation-a-distance/'), (V, f'/formation-{v["slug"]}/'))]
+        if lieu:
+            graphe.insert(0, {'@type': ['EducationalOrganization', 'LocalBusiness'], 'name': f'Swipe Learn School {V}', 'parentOrganization': org,
+                              'address': {'@type': 'PostalAddress', 'streetAddress': lieu['streetAddress'], 'postalCode': lieu['postalCode'], 'addressLocality': V, 'addressRegion': v['region'], 'addressCountry': 'FR'}})
+        else:
+            graphe.insert(0, {'@type': 'Service', 'name': f'Formation en ligne et en alternance à {V}', 'serviceType': 'Formation professionnelle et apprentissage',
+                              'provider': org, 'areaServed': {'@type': 'City', 'name': V}})
+        titre = f'Formation et alternance à {V} | Swipe Learn School'
+        if len(titre) > 60: titre = f'Formation et alternance à {V} | Swipe Learn'
+        urls.append(page(f'/formation-{v["slug"]}/', titre,
+                         f'Formation et alternance à {V} : CAP, bac pro, BTS et formations courtes en ligne, pratique en entreprise à {V}, avec le CFA Swipe Learn School.'[:160],
+                         corps, graphe))
     return urls
