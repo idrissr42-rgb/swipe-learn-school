@@ -22,6 +22,7 @@ VILLES = ['Lyon', 'Paris', 'Bordeaux', 'Toulouse', 'Lille']  # Lyon d'abord : le
 RESUME = {
     'responsable': 'Ouvrir le centre, constituer le premier groupe d’apprentis et animer les séances sur place.',
     'developpement': 'Faire connaître l’école auprès des employeurs et suivre chaque dossier jusqu’à la signature.',
+    'formateur': 'Transmettre votre métier en indépendant : vos heures facturées, et une commission sur chaque apprenant que vous amenez.',
 }
 DOMAINES = [('cuisine', 'Cuisine et restauration'), ('vente', 'Vente et commerce'), ('soin', 'Aide à la personne'),
             ('numerique', 'Numérique et intelligence artificielle'), ('gestion', 'Gestion et secrétariat'), ('indecis', 'Je ne sais pas encore')]
@@ -260,7 +261,8 @@ def construire(h, public, site, contact, script_appli):
     D = json.load(open(os.path.join(ICI, 'source', 'recrutement.json'), encoding='utf-8'))
     O = D['offres']
     par_ville = {v: [o for o in O if o['ville'] == v] for v in VILLES}
-    assert sum(len(x) for x in par_ville.values()) == len(O) == 10
+    assert sum(len(x) for x in par_ville.values()) == len(O)
+    assert len([o for o in O if o['poste'] != 'formateur']) == 10
     APP = json.load(open(os.path.join(ICI, 'source', 'apprentissage.json'), encoding='utf-8'))
     NB_APP = sum(len(d['formations']) for d in APP['domaines'])
 
@@ -310,7 +312,7 @@ def construire(h, public, site, contact, script_appli):
             '<a href="{}"{}><b>{}</b><span>{}</span></a>'.format(c, ' aria-current="page"' if c == ici else '', a, b) for c, a, b in lignes) + '</div>'
 
     # ------------------------------------------------------------------ les offres pour travailler avec l'école
-    un = O[0]
+    un = next(o for o in O if o['poste'] != 'formateur')
     villes_html = ''
     for v in VILLES:
         lignes = ''.join(f'<a class="rc-offre" href="/recrutement/{o["slug"]}/"><b>{typo(o["titre"])}</b><span>{typo(RESUME[o["poste"]])}</span><i>Voir l’offre et postuler</i></a>' for o in par_ville[v])
@@ -326,7 +328,7 @@ def construire(h, public, site, contact, script_appli):
 </div></header>
 <section class="rc-villes" aria-label="Les offres par ville"><div class="wrap">
   <h2>Nous ouvrons à Lyon, Paris, Bordeaux, Toulouse et Lille.</h2>
-  <p class="rc-cond">Dans chaque ville, deux postes&nbsp;: la personne qui ouvre le centre et celle qui le fait connaître auprès des employeurs. {typo(un["contrat"])} {typo(sans_prime)} Prise de poste {typo(un["prise"])}.</p>
+  <p class="rc-cond">Dans chaque ville, la personne qui ouvre le centre et celle qui le fait connaître auprès des employeurs ({typo(un["contrat"][0].lower() + un["contrat"][1:])} {typo(sans_prime)}), et des formateurs indépendants du métier, payés à l’heure de formation avec une commission sur les apprenants qu’ils amènent.</p>
   {puces}
 {villes_html}</div></section>
 <section class="rc-plus"><div class="wrap">
@@ -394,10 +396,11 @@ def construire(h, public, site, contact, script_appli):
         chemin = f'/recrutement/{o["slug"]}/'
         nom_court = re.sub(r'\s*\(H/F\)', '', o['titre'])
         sujet = quote(f'Candidature : {nom_court} ({o["ville"]})')
-        mailto = f'mailto:{contact}?subject={sujet}'
+        ct = o.get('contact', contact)
+        mailto = f'mailto:{ct}?subject={sujet}'
         blocs = ''.join(f'<h2>{typo(b["t"])}</h2><ul>{"".join(f"<li>{typo(x)}</li>" for x in b["l"])}</ul>' for b in o['blocs'])
         memes = [x for x in par_ville[o['ville']] if x is not o]
-        ailleurs = [x for x in O if x['poste'] == o['poste'] and x is not o]
+        ailleurs = [x for x in O if x['poste'] == o['poste'] and x is not o and x['ville'] != o['ville'] and x.get('metier') == o.get('metier')]
         autres = ''.join(f'<li><a href="/recrutement/{x["slug"]}/">{typo(x["titre"])}, {E(x["ville"])}</a></li>' for x in memes + sorted(ailleurs, key=lambda x: VILLES.index(x['ville'])))
         corps = f'''<article class="rc-page"><div class="wrap">
   <div class="rc-titre">
@@ -422,8 +425,8 @@ def construire(h, public, site, contact, script_appli):
     <div class="rc-postuler" id="postuler">
       <h2>Postuler</h2>
       <p>Quelques lignes et votre CV suffisent. {typo(o["frais"])}</p>
-      {formulaire('collaborateur', contact, o)}
-      <p class="rc-aide" style="margin-top:14px">Vous préférez écrire&nbsp;? <a href="{mailto}">{contact}</a></p>
+      {formulaire('collaborateur', ct, o)}
+      <p class="rc-aide" style="margin-top:14px">Vous préférez écrire&nbsp;? <a href="{mailto}">{ct}</a></p>
     </div>
     <div class="rc-autres"><h2>Les autres offres</h2><ul>{autres}</ul></div>
   </div>
@@ -431,22 +434,26 @@ def construire(h, public, site, contact, script_appli):
         # description du bloc JobPosting : le même texte que la page (Google ne lit que p, ul et li)
         desc_html = (f'<p>{E(o["intro"])}</p>' + ''.join(f'<p>{E(b["t"])}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in b["l"])}</ul>' for b in o['blocs'])
                      + f'<p>{E(o["evolution"])}</p><p>Contrat : {E(o["contrat"])} Rémunération : {E(o["remuneration"])} Prise de poste : {E(o["prise"])}.</p>'
-                     + f'<p>Lieu de travail : {E(o["lieu"])}. {E(o["frais"])}</p><p>Pour postuler : le formulaire de cette page, ou {contact}.</p>')
+                     + f'<p>Lieu de travail : {E(o["lieu"])}. {E(o["frais"])}</p><p>Pour postuler : le formulaire de cette page, ou {ct}.</p>')
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'JobPosting', '@id': site + chemin + '#offre', 'title': o['titre'], 'description': desc_html,
              'datePosted': D['publie'], 'validThrough': D['valable'] + 'T23:59:59+01:00',
-             'employmentType': ['FULL_TIME', 'CONTRACTOR'], 'directApply': True,
+             'employmentType': ['CONTRACTOR', 'PART_TIME'] if o['poste'] == 'formateur' else ['FULL_TIME', 'CONTRACTOR'], 'directApply': True,
              'identifier': {'@type': 'PropertyValue', 'name': 'Swipe Learn School', 'value': 'SLS-' + o['slug']},
              'hiringOrganization': {'@type': 'Organization', 'name': 'Swipe Learn School', 'sameAs': site + '/', 'logo': site + '/logos/icone-groupe-512.png'},
              'jobLocation': {'@type': 'Place', 'address': {'@type': 'PostalAddress', 'addressLocality': o['ville'], 'addressRegion': o['region'], 'addressCountry': 'FR'}},
              'jobLocationType': 'TELECOMMUTE',
              'applicantLocationRequirements': {'@type': 'AdministrativeArea', 'name': o['region']},
-             'baseSalary': {'@type': 'MonetaryAmount', 'currency': S['devise'], 'value': {'@type': 'QuantitativeValue', 'minValue': S['min'], 'maxValue': S['max'], 'unitText': S['unite']}},
              'url': site + chemin},
             fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), (f'{nom_court}, {o["ville"]}', chemin)),
         ]}
+        if o['poste'] != 'formateur':   # salaire seulement pour les postes salariés ; les formateurs facturent au tarif convenu
+            ld['@graph'][0]['baseSalary'] = {'@type': 'MonetaryAmount', 'currency': S['devise'], 'value': {'@type': 'QuantitativeValue', 'minValue': S['min'], 'maxValue': S['max'], 'unitText': S['unite']}}
         titre = f'{o["titre"]}, {o["ville"]}'
-        article = 'un responsable de centre de formation' if o['poste'] == 'responsable' else 'un chargé de développement apprentissage'
-        desc = f'Swipe Learn School recrute {article} (H/F) à {o["ville"]}. CDI ou indépendant, 1 500 à 2 000 € net par mois. À pourvoir au plus tôt.'
+        if o['poste'] == 'formateur':
+            desc = f'Swipe Learn School cherche un {nom_court.lower()} (H/F) à {o["ville"]} : vos heures facturées et une commission sur chaque apprenant apporté.'
+        else:
+            article = 'un responsable de centre de formation' if o['poste'] == 'responsable' else 'un chargé de développement apprentissage'
+            desc = f'Swipe Learn School recrute {article} (H/F) à {o["ville"]}. CDI ou indépendant, 1 500 à 2 000 € net par mois. À pourvoir au plus tôt.'
         urls.append(page(chemin, titre, desc, corps, ld))
     return urls

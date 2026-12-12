@@ -449,6 +449,477 @@
    "lieu": "Lille et sa région, en partie à distance (sur le terrain auprès des entreprises et des apprenants, et en télétravail)",
    "frais": "Aucuns frais ne sont demandés aux candidats.",
    "postuler": "votre CV et quelques lignes sur votre expérience et votre ville"
+  },
+  {
+   "ville": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "en": "en Auvergne-Rhône-Alpes",
+   "titre": "Formateur cuisine indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Lyon des professionnels de la cuisine qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Cuisine, CAP Pâtissier et formations courtes de cuisine : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : restaurants, traiteurs, cuisines collectives, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée en cuisine (cuisinier, chef de partie, chef, pâtissier) ; une expérience de formateur ou de tuteur d’apprentis est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Lyon déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "cuisine",
+   "slug": "formateur-cuisine-lyon",
+   "evolution": "Vous pouvez devenir le référent de l’école à Lyon, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Lyon et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "en": "en Auvergne-Rhône-Alpes",
+   "titre": "Formateur aide à la personne indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Lyon des professionnels de l’aide à la personne et de la petite enfance qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Accompagnant éducatif petite enfance, CAP Agent accompagnant au grand âge, bac pro Accompagnement, soins et services à la personne et formations courtes : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : crèches, structures d’aide à domicile, établissements pour personnes âgées, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée du métier (auxiliaire de vie, aide-soignant, accompagnant petite enfance, éducateur…) ; une expérience de formateur ou de tuteur est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Lyon déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "soin",
+   "slug": "formateur-aide-personne-lyon",
+   "evolution": "Vous pouvez devenir le référent de l’école à Lyon, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Lyon et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Paris",
+   "region": "Île-de-France",
+   "en": "en Île-de-France",
+   "titre": "Formateur cuisine indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Paris des professionnels de la cuisine qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Cuisine, CAP Pâtissier et formations courtes de cuisine : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : restaurants, traiteurs, cuisines collectives, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée en cuisine (cuisinier, chef de partie, chef, pâtissier) ; une expérience de formateur ou de tuteur d’apprentis est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Paris déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "cuisine",
+   "slug": "formateur-cuisine-paris",
+   "evolution": "Vous pouvez devenir le référent de l’école à Paris, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Paris et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Paris",
+   "region": "Île-de-France",
+   "en": "en Île-de-France",
+   "titre": "Formateur aide à la personne indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Paris des professionnels de l’aide à la personne et de la petite enfance qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Accompagnant éducatif petite enfance, CAP Agent accompagnant au grand âge, bac pro Accompagnement, soins et services à la personne et formations courtes : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : crèches, structures d’aide à domicile, établissements pour personnes âgées, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée du métier (auxiliaire de vie, aide-soignant, accompagnant petite enfance, éducateur…) ; une expérience de formateur ou de tuteur est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Paris déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "soin",
+   "slug": "formateur-aide-personne-paris",
+   "evolution": "Vous pouvez devenir le référent de l’école à Paris, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Paris et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "en": "en Nouvelle-Aquitaine",
+   "titre": "Formateur cuisine indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Bordeaux des professionnels de la cuisine qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Cuisine, CAP Pâtissier et formations courtes de cuisine : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : restaurants, traiteurs, cuisines collectives, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée en cuisine (cuisinier, chef de partie, chef, pâtissier) ; une expérience de formateur ou de tuteur d’apprentis est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Bordeaux déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "cuisine",
+   "slug": "formateur-cuisine-bordeaux",
+   "evolution": "Vous pouvez devenir le référent de l’école à Bordeaux, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Bordeaux et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "en": "en Nouvelle-Aquitaine",
+   "titre": "Formateur aide à la personne indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Bordeaux des professionnels de l’aide à la personne et de la petite enfance qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Accompagnant éducatif petite enfance, CAP Agent accompagnant au grand âge, bac pro Accompagnement, soins et services à la personne et formations courtes : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : crèches, structures d’aide à domicile, établissements pour personnes âgées, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée du métier (auxiliaire de vie, aide-soignant, accompagnant petite enfance, éducateur…) ; une expérience de formateur ou de tuteur est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Bordeaux déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "soin",
+   "slug": "formateur-aide-personne-bordeaux",
+   "evolution": "Vous pouvez devenir le référent de l’école à Bordeaux, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Bordeaux et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Toulouse",
+   "region": "Occitanie",
+   "en": "en Occitanie",
+   "titre": "Formateur cuisine indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Toulouse des professionnels de la cuisine qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Cuisine, CAP Pâtissier et formations courtes de cuisine : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : restaurants, traiteurs, cuisines collectives, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée en cuisine (cuisinier, chef de partie, chef, pâtissier) ; une expérience de formateur ou de tuteur d’apprentis est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Toulouse déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "cuisine",
+   "slug": "formateur-cuisine-toulouse",
+   "evolution": "Vous pouvez devenir le référent de l’école à Toulouse, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Toulouse et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Toulouse",
+   "region": "Occitanie",
+   "en": "en Occitanie",
+   "titre": "Formateur aide à la personne indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Toulouse des professionnels de l’aide à la personne et de la petite enfance qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Accompagnant éducatif petite enfance, CAP Agent accompagnant au grand âge, bac pro Accompagnement, soins et services à la personne et formations courtes : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : crèches, structures d’aide à domicile, établissements pour personnes âgées, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée du métier (auxiliaire de vie, aide-soignant, accompagnant petite enfance, éducateur…) ; une expérience de formateur ou de tuteur est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Toulouse déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "soin",
+   "slug": "formateur-aide-personne-toulouse",
+   "evolution": "Vous pouvez devenir le référent de l’école à Toulouse, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Toulouse et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Lille",
+   "region": "Hauts-de-France",
+   "en": "dans les Hauts-de-France",
+   "titre": "Formateur cuisine indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Lille des professionnels de la cuisine qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Cuisine, CAP Pâtissier et formations courtes de cuisine : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : restaurants, traiteurs, cuisines collectives, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée en cuisine (cuisinier, chef de partie, chef, pâtissier) ; une expérience de formateur ou de tuteur d’apprentis est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Lille déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "cuisine",
+   "slug": "formateur-cuisine-lille",
+   "evolution": "Vous pouvez devenir le référent de l’école à Lille, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Lille et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
+  },
+  {
+   "ville": "Lille",
+   "region": "Hauts-de-France",
+   "en": "dans les Hauts-de-France",
+   "titre": "Formateur aide à la personne indépendant (H/F)",
+   "intro": "Swipe Learn School est un centre de formation et CFA créé à Saint-Étienne. Nos apprenants suivent la théorie en ligne et pratiquent sur le terrain, près de chez eux. Nous cherchons à Lille des professionnels de l’aide à la personne et de la petite enfance qui veulent transmettre leur métier en indépendant et faire grandir l’école dans leur ville.",
+   "blocs": [
+    {
+     "t": "Vos missions",
+     "l": [
+      "Former nos apprenants en CAP Accompagnant éducatif petite enfance, CAP Agent accompagnant au grand âge, bac pro Accompagnement, soins et services à la personne et formations courtes : séances pratiques près de chez eux et classes virtuelles.",
+      "Les suivre jusqu’à l’examen, avec les programmes et les supports de l’école.",
+      "Faire connaître l’école autour de vous : crèches, structures d’aide à domicile, établissements pour personnes âgées, futurs apprenants.",
+      "Noter vos séances et le suivi de chaque apprenant dans l’outil en ligne de l’école."
+     ]
+    },
+    {
+     "t": "Votre profil",
+     "l": [
+      "Une expérience confirmée du métier (auxiliaire de vie, aide-soignant, accompagnant petite enfance, éducateur…) ; une expérience de formateur ou de tuteur est un plus.",
+      "Le statut d’indépendant (micro-entreprise ou société), ou l’envie de le créer : nous vous guidons pas à pas.",
+      "Pour former en sous-traitance, une déclaration d’activité de formateur est nécessaire : nous vous accompagnons dans la démarche.",
+      "Le goût de transmettre, de la rigueur, et l’aisance avec les outils en ligne."
+     ]
+    },
+    {
+     "t": "Ce que l’école apporte",
+     "l": [
+      "Les programmes, les supports de cours et l’espace en ligne des apprenants.",
+      "Des apprenants et des entreprises, et le dossier administratif de chaque formation.",
+      "Une commission sur chaque apprenant ou entreprise que vous amenez, en plus de vos heures.",
+      "Une page de l’école à Lille déjà publiée et référencée sur Google."
+     ]
+    }
+   ],
+   "poste": "formateur",
+   "metier": "soin",
+   "slug": "formateur-aide-personne-lille",
+   "evolution": "Vous pouvez devenir le référent de l’école à Lille, puis ouvrir un centre partenaire.",
+   "contrat": "Indépendant (micro-entreprise ou société) : contrat de prestation de formation.",
+   "remuneration": "Vos heures de formation, facturées au tarif convenu ensemble, et une commission sur chaque apprenant ou entreprise que vous apportez.",
+   "prise": "dès que possible",
+   "lieu": "Lille et sa région : séances sur place près des apprenants, et classes virtuelles",
+   "frais": "Aucuns frais ne sont demandés aux candidats.",
+   "postuler": "votre CV et quelques lignes sur votre expérience du métier",
+   "contact": "swiplearnschoolrecrutement@gmail.com"
   }
- ]
+ ],
+ "_source_formateurs": "Offres « formateur indépendant » : plan validé par la direction le 12/12/2026 à 12h51 (« on va tout mettre en place ») ; boîte de recrutement donnée le 13/12/2026 à 00h45 ; villes et métiers par défaut (Lyon, Paris, Bordeaux, Toulouse, Lille ; cuisine et aide à la personne)."
 }
