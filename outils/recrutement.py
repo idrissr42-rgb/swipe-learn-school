@@ -412,17 +412,18 @@ def construire(h, public, site, contact, script_appli):
       <li>Le CFA (UAI 0422423F)&nbsp;: les contrats d’apprentissage, les dossiers et le suivi administratif.</li>
       <li>L’outil de pilotage de l’école pour suivre vos apprenants, vos entreprises et vos formateurs.</li>
       <li>Une page de votre ville sur notre site, déjà publiée et référencée sur Google, et les candidats qui s’y inscrivent.</li>
+      <li>Un accompagnement complet à l’ouverture&nbsp;: la direction se déplace dans votre ville, cherche et choisit le lieu avec vous, et vous forme au fonctionnement de l’école.</li>
     </ul>
     <h2>Ce que vous apportez</h2>
     <ul>
       <li>Votre métier et votre envie de le transmettre.</li>
-      <li>Un lieu pour les séances pratiques et l’accueil des apprenants, ou le projet d’en trouver un avec nous.</li>
+      <li>Votre présence sur place pour accueillir les apprenants. Le lieu, nous le trouvons ensemble.</li>
       <li>Votre réseau local&nbsp;: entreprises qui recrutent, futurs apprenants, formateurs.</li>
     </ul>
     <h2>Comment ça se passe</h2>
     <ol>
       <li>Vous nous présentez votre projet avec le formulaire.</li>
-      <li>Nous vous appelons pour en parler et voir votre ville.</li>
+      <li>Nous vous appelons, puis la direction vient vous rencontrer dans votre ville et visiter les lieux possibles avec vous.</li>
       <li>Nous vous présentons le contrat de partenariat, ses conditions et les documents prévus par la loi, avant tout engagement.</li>
       <li>Nous ouvrons ensemble&nbsp;: votre page de ville passe à votre adresse, et les premiers apprenants arrivent.</li>
     </ol>
