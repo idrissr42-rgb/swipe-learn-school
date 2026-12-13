@@ -65,6 +65,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
     VI = json.load(open(os.path.join(ICI, 'source', 'villes.json'), encoding='utf-8'))['villes']
     NB_APP = sum(len(d['formations']) for d in APP['domaines'])
     NB_EC = len(EC)
+    NB_F = sum(e['nb_f'] for e in EC); NB_DIP = sum(e['nb_dip'] for e in EC)
 
     tete0 = h[:h.index('</head>')]
     nav = re.sub(r'href="#([a-z]+)"', r'href="/#\1"', re.search(r'<nav id="nav">.*?</nav>', h, flags=re.S).group(0))
@@ -130,8 +131,8 @@ def construire(h, public, site, contact, script_appli, script_nav):
 </div></header>
 <section class="lp-sec"><div class="wrap">{adresse}</div></section>
 <section class="lp-sec"><div class="wrap">
-  <h2>{NB_EC} écoles, une par grand métier</h2>
-  <p>Chaque école a son site, ses formateurs du métier et ses formations. Toutes sont rattachées au centre de Saint-Étienne.</p>
+  <h2>{NB_EC} écoles, {NB_F} formations</h2>
+  <p>{NB_F} formations, dont {NB_DIP} diplômes et titres. Chaque école a son site, ses formateurs du métier et ses formations. Toutes sont rattachées au centre de Saint-Étienne.</p>
   <div class="lp-grille">{ecoles}</div>
 </div></section>
 <section class="lp-sec"><div class="wrap">
@@ -205,7 +206,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
   <p>Nos apprenants suivent les cours en ligne et pratiquent dans leur région. Le siège et le CFA sont à <a href="/formation-saint-etienne/">Saint-Étienne</a>.</p>
   {regions}{pres}
 </div></section>
-<section class="lp-sec"><div class="wrap"><h2>{NB_EC} écoles, une par grand métier</h2><div class="lp-grille">{ecoles}</div></div></section>
+<section class="lp-sec"><div class="wrap"><h2>{NB_EC} écoles, {NB_F} formations</h2><div class="lp-grille">{ecoles}</div></div></section>
 <section class="lp-sec"><div class="wrap"><h2>Questions fréquentes</h2>{faq_html(qr3)}</div></section>
 <section class="lp-sec" style="padding-bottom:72px"><div class="wrap">{adresse}</div></section>'''
     urls.append(page('/formation-a-distance/', 'Formation à distance partout en France | Swipe Learn School',
@@ -252,7 +253,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
 </div></header>
 {bloc_lieu}
 <section class="lp-sec"><div class="wrap"><h2>Ce qui recrute en {E(b["zone"])}</h2>{marche}</div></section>
-<section class="lp-sec"><div class="wrap"><h2>{NB_EC} écoles pour s’y préparer</h2><div class="lp-grille">{ecoles}</div></div></section>
+<section class="lp-sec"><div class="wrap"><h2>{NB_F} formations dans {NB_EC} écoles pour s’y préparer</h2><div class="lp-grille">{ecoles}</div></div></section>
 <section class="lp-sec"><div class="wrap"><h2>L’alternance depuis {E(V)}</h2><p>{NB_APP} diplômes et titres se préparent en apprentissage avec notre CFA. Vous travaillez chez votre employeur à {E(V)} et vous suivez les cours en ligne. <a href="/alternance-saint-etienne/">Voir toutes les formations en alternance</a>.</p></div></section>
 {f'<section class="lp-sec"><div class="wrap"><h2>Nous recrutons à {E(V)}</h2><div class="lp-grille">{offres}</div></div></section>' if offres else ''}
 <section class="lp-sec" style="padding-bottom:72px"><div class="wrap"><h2>Questions fréquentes</h2>{faq_html(qrv)}</div></section>'''

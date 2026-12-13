@@ -267,6 +267,8 @@ def construire(h, public, site, contact, script_appli):
     assert len([o for o in O if o['poste'] != 'formateur']) == 10
     APP = json.load(open(os.path.join(ICI, 'source', 'apprentissage.json'), encoding='utf-8'))
     NB_APP = sum(len(d['formations']) for d in APP['domaines'])
+    EC = json.load(open(os.path.join(ICI, 'source', 'ecoles.json'), encoding='utf-8'))['ecoles']
+    NB_F = sum(e['nb_f'] for e in EC); NB_DIP = sum(e['nb_dip'] for e in EC)   # catalogue des écoles (source/ecoles.json)
 
     tete0 = h[:h.index('</head>')]
     nav = re.search(r'<nav id="nav">.*?</nav>', h, flags=re.S).group(0)
@@ -309,7 +311,7 @@ def construire(h, public, site, contact, script_appli):
         lignes = [('/recrutement/', 'Travailler avec l’école', f'{len(O)} postes ouverts dans {len(VILLES)} villes'),
                   ('/recrutement/apprentissage/', 'Trouver un apprentissage', f'{NB_APP} formations, même sans employeur'),
                   ('/recrutement/entreprises/', 'Recruter un apprenti', 'Déposez votre besoin, l’école vous rappelle'),
-                  ('/recrutement/creer-un-centre/', 'Créer votre centre Swipe Learn School', 'Ouvrez l’école dans votre ville')]
+                  ('/recrutement/creer-un-centre/', 'Créer votre centre Swipe Learn School', f'Ouvrez l’école dans votre ville, avec ses {NB_F} formations')]
         # un div, pas un nav : la règle « nav » du site (barre du haut, fixe et sombre) s'appliquerait
         return '<div class="rc-entrees" role="navigation" aria-label="Vous êtes">' + ''.join(
             '<a href="{}"{}{}><b>{}</b><span>{}</span></a>'.format(c, ' class="rc-centre"' if 'creer-un-centre' in c else '', ' aria-current="page"' if c == ici else '', a, b) for c, a, b in lignes) + '</div>'
@@ -405,7 +407,7 @@ def construire(h, public, site, contact, script_appli):
   <div>
     <h2>Ce que l’école vous apporte</h2>
     <ul>
-      <li>La marque Swipe Learn School, ses {NB_APP} diplômes et titres en apprentissage, et ses formations courtes.</li>
+      <li>La marque Swipe Learn School et tout son catalogue&nbsp;: <b>{NB_F} formations dans {len(EC)} écoles</b>, dont {NB_DIP} diplômes et titres (CAP, bac pro, BP, BTS, titres professionnels), {NB_APP} d’entre eux en apprentissage, et des formations courtes.</li>
       <li>Les programmes, les supports de cours et l’espace en ligne des apprenants.</li>
       <li>Le CFA (UAI 0422423F)&nbsp;: les contrats d’apprentissage, les dossiers et le suivi administratif.</li>
       <li>L’outil de pilotage de l’école pour suivre vos apprenants, vos entreprises et vos formateurs.</li>
