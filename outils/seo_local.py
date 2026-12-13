@@ -194,9 +194,12 @@ def construire(h, public, site, contact, script_appli, script_nav):
             'Oui. Votre employeur peut se trouver dans n’importe quelle région : vous travaillez chez lui et vous suivez les cours en ligne avec notre CFA.'),
            ('Y a-t-il des formateurs près de chez moi ?',
             f'Nous recrutons des formateurs et des responsables de centre à {E(bientot)}. <a href="/recrutement/">Voir les offres</a>.')]
+    from carte_france import bloc as _cf, CSS as _cfcss
+    CARTE = '<style>' + _cfcss + '</style>' + _cf()
     regions = '<ul class="lp-regions">' + ''.join(f'<li>{E(r)}</li>' for r in REGIONS) + '</ul>'
     corps = f'''<header class="lp-tete"><div class="wrap">
   <p class="lp-fil"><a href="/">Accueil</a> › Formation à distance</p>
+  {CARTE}
   <h1>Formation à distance, partout en France</h1>
   <p>Des pros pour vous former, où que vous soyez&nbsp;: la théorie en ligne, à votre rythme, la pratique avec un professionnel près de chez vous. CAP, bac pro, BTS et formations courtes, en apprentissage ou non.</p>
   <div class="lp-cta"><a class="btn" href="/#ecoles">Choisir mon école</a><a class="btn btn-ghost" href="/recrutement/apprentissage/">Trouver un apprentissage</a></div>
