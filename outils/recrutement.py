@@ -46,7 +46,9 @@ STYLE = '''<style>/* SL_RECRUTEMENT */
 .rc-tete{padding:48px 0 14px}
 .rc-tete h1{font-size:clamp(2.1rem,4.8vw,3.8rem);line-height:1.05;letter-spacing:-.025em;word-spacing:0;max-width:18ch}
 .rc-tete p{max-width:62ch;font-size:18px;line-height:1.55;margin-top:16px}
-.rc-entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.rc-entrees{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.rc-entrees a.rc-centre:not([aria-current]){background:#111!important;color:#fff!important}.rc-entrees a.rc-centre:not([aria-current]) b{color:#fff!important}.rc-entrees a.rc-centre:not([aria-current]) span{color:#C3EC5A!important}
+@media(max-width:1100px){.rc-entrees{grid-template-columns:repeat(2,1fr)}}
 .rc-entrees a{display:block;background:var(--blanc);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--encre)}
 .rc-entrees a b{display:block;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.12rem;line-height:1.2}
 .rc-entrees a span{display:block;font-size:.9rem;color:var(--taupe);margin-top:2px}
@@ -306,10 +308,11 @@ def construire(h, public, site, contact, script_appli):
         """Les trois portes, en haut des trois pages : de vrais liens, la page en cours marquée."""
         lignes = [('/recrutement/', 'Travailler avec l’école', f'{len(O)} postes ouverts dans {len(VILLES)} villes'),
                   ('/recrutement/apprentissage/', 'Trouver un apprentissage', f'{NB_APP} formations, même sans employeur'),
-                  ('/recrutement/entreprises/', 'Recruter un apprenti', 'Déposez votre besoin, l’école vous rappelle')]
+                  ('/recrutement/entreprises/', 'Recruter un apprenti', 'Déposez votre besoin, l’école vous rappelle'),
+                  ('/recrutement/creer-un-centre/', 'Créer votre centre Swipe Learn School', 'Ouvrez l’école dans votre ville')]
         # un div, pas un nav : la règle « nav » du site (barre du haut, fixe et sombre) s'appliquerait
         return '<div class="rc-entrees" role="navigation" aria-label="Vous êtes">' + ''.join(
-            '<a href="{}"{}><b>{}</b><span>{}</span></a>'.format(c, ' aria-current="page"' if c == ici else '', a, b) for c, a, b in lignes) + '</div>'
+            '<a href="{}"{}{}><b>{}</b><span>{}</span></a>'.format(c, ' class="rc-centre"' if 'creer-un-centre' in c else '', ' aria-current="page"' if c == ici else '', a, b) for c, a, b in lignes) + '</div>'
 
     # ------------------------------------------------------------------ les offres pour travailler avec l'école
     un = next(o for o in O if o['poste'] != 'formateur')
@@ -328,7 +331,7 @@ def construire(h, public, site, contact, script_appli):
 </div></header>
 <section class="rc-villes" aria-label="Les offres par ville"><div class="wrap">
   <h2>Nous ouvrons à Lyon, Paris, Bordeaux, Toulouse et Lille.</h2>
-  <p class="rc-cond">Dans chaque ville, la personne qui ouvre le centre et celle qui le fait connaître auprès des employeurs ({typo(un["contrat"][0].lower() + un["contrat"][1:])} {typo(sans_prime)}), et des formateurs indépendants du métier, payés à l’heure de formation avec une commission sur les apprenants qu’ils amènent.</p>
+  <p class="rc-cond">Dans chaque ville, la personne qui ouvre le centre et celle qui le fait connaître auprès des employeurs ({typo(un["contrat"])} {typo(sans_prime.rstrip("."))}), et des formateurs indépendants du métier, payés à l’heure de formation avec une commission sur les apprenants qu’ils amènent.</p>
   {puces}
 {villes_html}</div></section>
 <section class="rc-plus"><div class="wrap">
@@ -389,6 +392,48 @@ def construire(h, public, site, contact, script_appli):
     urls.append(page('/recrutement/entreprises/', 'Recruter un apprenti | Swipe Learn School',
                      'Vous cherchez un apprenti ? Déposez votre besoin : Swipe Learn School vous présente des candidats et prépare le contrat avec vous.',
                      corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Recruter un apprenti', '/recrutement/entreprises/'))]}))
+
+    # ------------------------------------------------------------------ créer son centre (demande de la direction du 13/12/2026 : notre site, canal du déploiement en région)
+    offre_centre = {'slug': 'creer-un-centre', 'titre': 'Créer un centre Swipe Learn School'}
+    villes_txt = ', '.join(VILLES[:-1]) + ' et ' + VILLES[-1]
+    corps = f'''<header class="rc-tete"><div class="wrap">
+  <h1>Créez votre centre Swipe Learn School</h1>
+  <p>Vous êtes un professionnel de votre métier, formateur ou entrepreneur, et vous voulez ouvrir une école près de chez vous&nbsp;? Rejoignez le réseau Swipe Learn School&nbsp;: vous accueillez et formez les apprenants de votre ville, l’école vous apporte tout le reste.</p>
+  {entrees('/recrutement/creer-un-centre/')}
+</div></header>
+<section class="rc-duo"><div class="wrap">
+  <div>
+    <h2>Ce que l’école vous apporte</h2>
+    <ul>
+      <li>La marque Swipe Learn School, ses {NB_APP} diplômes et titres en apprentissage, et ses formations courtes.</li>
+      <li>Les programmes, les supports de cours et l’espace en ligne des apprenants.</li>
+      <li>Le CFA (UAI 0422423F)&nbsp;: les contrats d’apprentissage, les dossiers et le suivi administratif.</li>
+      <li>L’outil de pilotage de l’école pour suivre vos apprenants, vos entreprises et vos formateurs.</li>
+      <li>Une page de votre ville sur notre site, déjà publiée et référencée sur Google, et les candidats qui s’y inscrivent.</li>
+    </ul>
+    <h2>Ce que vous apportez</h2>
+    <ul>
+      <li>Votre métier et votre envie de le transmettre.</li>
+      <li>Un lieu pour les séances pratiques et l’accueil des apprenants, ou le projet d’en trouver un avec nous.</li>
+      <li>Votre réseau local&nbsp;: entreprises qui recrutent, futurs apprenants, formateurs.</li>
+    </ul>
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li>Vous nous présentez votre projet avec le formulaire.</li>
+      <li>Nous vous appelons pour en parler et voir votre ville.</li>
+      <li>Nous vous présentons le contrat de partenariat, ses conditions et les documents prévus par la loi, avant tout engagement.</li>
+      <li>Nous ouvrons ensemble&nbsp;: votre page de ville passe à votre adresse, et les premiers apprenants arrivent.</li>
+    </ol>
+    <p>Villes prioritaires&nbsp;: {E(villes_txt)}. Toutes les autres sont étudiées.</p>
+  </div>
+  <div class="rc-postuler" id="postuler"><h2>Présenter mon projet</h2>
+    <p>Quelques lignes suffisent&nbsp;: votre métier, votre ville, votre projet. Aucuns frais ne sont demandés pour nous contacter.</p>
+    {formulaire('collaborateur', contact, offre_centre)}
+  </div>
+</div></section>'''
+    urls.append(page('/recrutement/creer-un-centre/', 'Créer un centre de formation Swipe Learn School',
+                     'Ouvrez un centre Swipe Learn School dans votre ville : marque, programmes, CFA et apprenants apportés par l’école. Présentez votre projet en ligne.',
+                     corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Créer un centre', '/recrutement/creer-un-centre/'))]}))
 
     # ------------------------------------------------------------------ une page par offre
     S = D['salaire']

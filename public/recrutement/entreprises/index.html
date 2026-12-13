@@ -828,7 +828,9 @@ footer#contact{background:#111!important}
 .rc-tete{padding:48px 0 14px}
 .rc-tete h1{font-size:clamp(2.1rem,4.8vw,3.8rem);line-height:1.05;letter-spacing:-.025em;word-spacing:0;max-width:18ch}
 .rc-tete p{max-width:62ch;font-size:18px;line-height:1.55;margin-top:16px}
-.rc-entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.rc-entrees{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.rc-entrees a.rc-centre:not([aria-current]){background:#111!important;color:#fff!important}.rc-entrees a.rc-centre:not([aria-current]) b{color:#fff!important}.rc-entrees a.rc-centre:not([aria-current]) span{color:#C3EC5A!important}
+@media(max-width:1100px){.rc-entrees{grid-template-columns:repeat(2,1fr)}}
 .rc-entrees a{display:block;background:var(--blanc);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--encre)}
 .rc-entrees a b{display:block;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.12rem;line-height:1.2}
 .rc-entrees a span{display:block;font-size:.9rem;color:var(--taupe);margin-top:2px}
@@ -962,7 +964,7 @@ footer#contact{background:#111!important}
 <header class="rc-tete"><div class="wrap">
   <h1>Recruter un apprenti</h1>
   <p>Dites-nous le poste et la ville&nbsp;: l’école vous rappelle, vous présente des candidats et prépare avec vous le contrat et la convention de formation.</p>
-  <div class="rc-entrees" role="navigation" aria-label="Vous êtes"><a href="/recrutement/"><b>Travailler avec l’école</b><span>20 postes ouverts dans 5 villes</span></a><a href="/recrutement/apprentissage/"><b>Trouver un apprentissage</b><span>72 formations, même sans employeur</span></a><a href="/recrutement/entreprises/" aria-current="page"><b>Recruter un apprenti</b><span>Déposez votre besoin, l’école vous rappelle</span></a></div>
+  <div class="rc-entrees" role="navigation" aria-label="Vous êtes"><a href="/recrutement/"><b>Travailler avec l’école</b><span>20 postes ouverts dans 5 villes</span></a><a href="/recrutement/apprentissage/"><b>Trouver un apprentissage</b><span>72 formations, même sans employeur</span></a><a href="/recrutement/entreprises/" aria-current="page"><b>Recruter un apprenti</b><span>Déposez votre besoin, l’école vous rappelle</span></a><a href="/recrutement/creer-un-centre/" class="rc-centre"><b>Créer votre centre Swipe Learn School</b><span>Ouvrez l’école dans votre ville</span></a></div>
 </div></header>
 <section class="rc-duo"><div class="wrap">
   <div>
