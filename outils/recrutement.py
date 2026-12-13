@@ -412,27 +412,22 @@ def construire(h, public, site, contact, script_appli):
       <li>Le CFA (UAI 0422423F)&nbsp;: les contrats d’apprentissage, les dossiers et le suivi administratif.</li>
       <li>L’outil de pilotage de l’école pour suivre vos apprenants, vos entreprises et vos formateurs.</li>
       <li>Une page de votre ville sur notre site, déjà publiée et référencée sur Google, et les candidats qui s’y inscrivent.</li>
-      <li>Un accompagnement complet à l’ouverture&nbsp;: la direction se déplace dans votre ville, cherche et choisit les lieux avec vous, et vous forme au fonctionnement de l’école.</li>
+      <li>Un accompagnement complet à chaque étape&nbsp;: la direction se déplace dans votre ville et vous forme au fonctionnement de l’école.</li>
     </ul>
     <h2>Ce que vous apportez</h2>
     <ul>
       <li>Votre métier et votre envie de le transmettre.</li>
-      <li>Votre présence sur place pour accueillir les apprenants. Les lieux, nous les trouvons ensemble, étape par étape.</li>
+      <li>Votre présence sur place pour accueillir les apprenants.</li>
       <li>Votre réseau local&nbsp;: entreprises qui recrutent, futurs apprenants, formateurs.</li>
     </ul>
     <h2>Un centre se construit par étapes</h2>
-    <p>Un centre ne s’ouvre pas en un claquement de doigts. Nous le construisons avec vous, dans cet ordre, et nous l’expliquons dès le premier rendez-vous.</p>
-    <ol>
-      <li><b>Démarrer sans local.</b> Les cours se suivent en ligne. La pratique se fait sur des plateaux techniques partenaires&nbsp;: cuisines de restaurants, structures d’accueil, maisons familiales rurales ou autres établissements de formation, que nous cherchons avec vous.</li>
-      <li><b>Monter en charge.</b> Les premiers apprenants et les premières entreprises signent, vous animez les séances, nous suivons les résultats ensemble.</li>
-      <li><b>Ouvrir votre agence.</b> Quand le nombre d’apprenants le justifie, vous installez vos propres locaux&nbsp;: votre agence Swipe Learn School, avec son adresse sur notre site et sur Google.</li>
-    </ol>
+    <p>Un centre ne s’ouvre pas en un claquement de doigts. Nous le construisons avec vous, étape par étape, avec un accompagnement complet. Le parcours vous est présenté lors du premier rendez-vous.</p>
     <h2>Comment ça se passe</h2>
     <ol>
       <li>Vous nous présentez votre projet avec le formulaire.</li>
-      <li>Nous vous appelons, puis la direction vient vous rencontrer dans votre ville et visiter les lieux possibles avec vous.</li>
+      <li>Nous vous appelons, puis la direction vient vous rencontrer dans votre ville.</li>
       <li>Nous vous présentons le contrat de partenariat, ses conditions et les documents prévus par la loi, avant tout engagement.</li>
-      <li>Nous démarrons ensemble sur les plateaux techniques partenaires, puis nous avançons vers votre agence, étape par étape.</li>
+      <li>Nous démarrons ensemble, étape par étape.</li>
     </ol>
     <p>Villes prioritaires&nbsp;: {E(villes_txt)}. Toutes les autres sont étudiées.</p>
   </div>
