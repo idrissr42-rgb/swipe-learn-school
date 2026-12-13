@@ -953,6 +953,10 @@ puces.forEach(function(p){p.addEventListener('click',function(){var v=p.getAttri
 [].forEach.call(document.querySelectorAll('a[data-formation]'),function(a){a.addEventListener('click',function(){var f=document.querySelector('form[data-genre=apprenti]');if(!f)return;
  f.elements.offre.value=a.getAttribute('data-formation');f.elements.offreTitre.value=a.getAttribute('data-titre');f.elements.domaine.value=a.getAttribute('data-domaine');
  var c=f.querySelector('.rc-choix');c.querySelector('[data-choix]').textContent=a.getAttribute('data-titre');c.hidden=false})});
+/* page d'une formation en apprentissage : la formation est déjà choisie dans le formulaire */
+var pr=document.querySelector('[data-preset-formation]');if(pr){var fp=document.querySelector('form[data-genre=apprenti]');if(fp){
+ fp.elements.offre.value=pr.getAttribute('data-preset-formation');fp.elements.offreTitre.value=pr.getAttribute('data-titre');fp.elements.domaine.value=pr.getAttribute('data-domaine');
+ var cp=fp.querySelector('.rc-choix');cp.querySelector('[data-choix]').textContent=pr.getAttribute('data-titre');cp.hidden=false}}
 })();</script>
 <script>/* SL_APPLI : carrousels sur téléphone, application installable */
 (function(){

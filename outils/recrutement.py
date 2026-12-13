@@ -169,6 +169,10 @@ puces.forEach(function(p){p.addEventListener('click',function(){var v=p.getAttri
 [].forEach.call(document.querySelectorAll('a[data-formation]'),function(a){a.addEventListener('click',function(){var f=document.querySelector('form[data-genre=apprenti]');if(!f)return;
  f.elements.offre.value=a.getAttribute('data-formation');f.elements.offreTitre.value=a.getAttribute('data-titre');f.elements.domaine.value=a.getAttribute('data-domaine');
  var c=f.querySelector('.rc-choix');c.querySelector('[data-choix]').textContent=a.getAttribute('data-titre');c.hidden=false})});
+/* page d'une formation en apprentissage : la formation est déjà choisie dans le formulaire */
+var pr=document.querySelector('[data-preset-formation]');if(pr){var fp=document.querySelector('form[data-genre=apprenti]');if(fp){
+ fp.elements.offre.value=pr.getAttribute('data-preset-formation');fp.elements.offreTitre.value=pr.getAttribute('data-titre');fp.elements.domaine.value=pr.getAttribute('data-domaine');
+ var cp=fp.querySelector('.rc-choix');cp.querySelector('[data-choix]').textContent=pr.getAttribute('data-titre');cp.hidden=false}}
 })();</script>'''
 
 # Envoi des formulaires au pilote. Le champ « site » est un piège à robots ; « duree » = temps passé sur la page.
@@ -200,6 +204,11 @@ SCRIPT_FORM = '''<script>(function(){var API='__API__',CONTACT='__CONTACT__',t0=
   var lec=new FileReader();lec.onerror=function(){dire('Le CV n’a pas pu être lu. Réessayez, ou envoyez sans le CV.')};
   lec.onload=function(){d.cv={nom:fic.name,base64:String(lec.result).split(',')[1]||''};envoyer()};lec.readAsDataURL(fic)})});
 })();</script>'''
+
+
+def slug_app(f):
+    """Adresse de l'annonce d'une formation en apprentissage : « cook:cap_cuisine » -> « cap-cuisine »."""
+    return f['cle'].split(':', 1)[1].replace('_', '-')
 
 
 def champ(nom, libelle, type_='text', requis=False, auto='', aide='', large=False, extra=''):
@@ -346,7 +355,7 @@ def construire(h, public, site, contact, script_appli):
     # ------------------------------------------------------------------ je cherche un apprentissage
     accordeon = ''
     for d in APP['domaines']:
-        lignes = ''.join(f'<li><a href="#postuler" data-formation="{E(f["cle"])}" data-domaine="{d["cle"]}" data-titre="{E(f["titre"])}"><b>{typo(f["titre"])}</b><i>Candidater</i></a></li>' for f in d['formations'])
+        lignes = ''.join(f'<li><a href="/recrutement/apprentissage/{slug_app(f)}/"><b>{typo(f["titre"])}</b><i>Voir l’annonce</i></a></li>' for f in d['formations'])
         accordeon += f'<details class="rc-acc" data-domaine="{d["cle"]}"><summary>{E(d["nom"])}<span>{len(d["formations"])} formations</span></summary><ul>{lignes}</ul></details>\n'
     corps = f'''<header class="rc-tete"><div class="wrap">
   <h1>Trouver un apprentissage</h1>
@@ -372,6 +381,67 @@ def construire(h, public, site, contact, script_appli):
     urls.append(page('/recrutement/apprentissage/', 'Trouver un apprentissage | Swipe Learn School',
                      'CAP, BTS, titres professionnels : formations en apprentissage à Swipe Learn School. Vous pouvez commencer sans employeur, l’école vous aide à le trouver.',
                      corps, {'@context': 'https://schema.org', '@graph': [fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Trouver un apprentissage', '/recrutement/apprentissage/'))]}))
+
+    # ------------------------------------------------------------------ une annonce par formation en apprentissage (demande de la direction du 13/12/2026 :
+    # « toutes les annonces sur notre site » ; modèle validé le 13/12 sur le CAP Cuisine ; seules les données de source/apprentissage.json)
+    ENT = {'cuisine': 'le restaurant ou l’entreprise', 'vente': 'le commerce ou l’entreprise', 'soin': 'la structure ou l’entreprise'}
+    for d in APP['domaines']:
+        for f in d['formations']:
+            s = slug_app(f)
+            chemin = f'/recrutement/apprentissage/{s}/'
+            mot = 'ce titre' if f['diplome'] == 'Titre professionnel' else 'ce diplôme'
+            voisins = ''.join(f'<li><a href="/recrutement/apprentissage/{slug_app(g)}/">{typo(g["titre"])}</a></li>' for g in d['formations'] if g is not f)
+            corps = f'''<article class="rc-page"><div class="wrap">
+  <div class="rc-titre">
+    <p class="rc-fil"><a href="/recrutement/apprentissage/">Toutes les formations en apprentissage</a></p>
+    <h1>Apprenti(e) {typo(f["titre"])}</h1>
+    <p class="rc-lieu">{E(d["nom"])} · {E(f["rncp"])}</p>
+  </div>
+  <aside class="rc-fiche" aria-label="L’essentiel de l’annonce">
+    <dl>
+      <dt>Formation</dt><dd>{typo(f["titre"])} ({E(f["rncp"])})</dd>
+      <dt>Contrat</dt><dd>Contrat d’apprentissage avec l’entreprise qui vous embauche</dd>
+      <dt>Cours</dt><dd>En ligne et en classe virtuelle</dd>
+      <dt>Lieu</dt><dd>Partout en France, en entreprise près de chez vous</dd>
+    </dl>
+    <a class="btn btn-m" href="#postuler">Candidater</a>
+  </aside>
+  <div class="rc-corps" data-preset-formation="{E(f["cle"])}" data-domaine="{d["cle"]}" data-titre="{E(f["titre"])}">
+    <p>Vous voulez préparer le {typo(f["titre"])} en apprentissage&nbsp;? Swipe Learn School, centre de formation d’apprentis à Saint-Étienne, prépare {mot} ({E(f["rncp"])}). Les cours se suivent en ligne et en classe virtuelle, la pratique se fait en entreprise près de chez vous.</p>
+    <h2>Ce que nous faisons pour vous</h2>
+    <ul>
+      <li>Nous vous aidons à trouver {ENT.get(d["cle"], "l’entreprise")} qui vous embauchera en apprentissage.</li>
+      <li>Vous pouvez commencer la formation avant d’avoir signé, pendant trois mois au plus (article L.&nbsp;6222-12-1 du Code du travail).</li>
+      <li>Nous vous suivons jusqu’à l’examen.</li>
+    </ul>
+    <h2>Qui peut postuler</h2>
+    <p>En règle générale, les jeunes de 16 à 29 ans révolus. La limite d’âge est plus haute dans certains cas (travailleurs handicapés, création ou reprise d’entreprise…).</p>
+    <p>Aucuns frais ne sont demandés aux candidats.</p>
+    <div class="rc-postuler" id="postuler">
+      <h2>Candidater</h2>
+      <p>Votre CV, si vous en avez un, et quelques lignes sur votre projet.</p>
+      {formulaire('apprenti', contact)}
+    </div>
+    <div class="rc-autres"><h2>Les autres formations en {E(d["nom"].lower())}</h2><ul>{voisins}</ul></div>
+  </div>
+</div></article>'''
+            titre = f'Apprentissage {f["titre"]} | Swipe Learn School'
+            if len(titre) > 60:
+                titre = f'Apprentissage {f["titre"]}'
+            if len(titre) > 60:
+                titre = f['titre'] if len(f['titre']) <= 60 else f['titre'][:57].rsplit(' ', 1)[0] + '…'
+            desc = f'Apprenti(e) {f["titre"]} : Swipe Learn School vous aide à trouver votre entreprise. Cours en ligne, démarrage possible sans employeur.'
+            if len(desc) > 160:
+                desc = f'{f["titre"]} en apprentissage : l’école vous aide à trouver votre entreprise. Cours en ligne.'
+            if len(desc) > 160:
+                desc = desc[:157].rsplit(' ', 1)[0] + '…'
+            ld = {'@context': 'https://schema.org', '@graph': [
+                {'@type': 'Course', '@id': site + chemin + '#formation', 'name': f['titre'] + ' en apprentissage',
+                 'description': f'Préparation du {f["titre"]} ({f["rncp"]}) en apprentissage : cours en ligne et en classe virtuelle, pratique en entreprise.',
+                 'provider': {'@type': 'EducationalOrganization', 'name': 'Swipe Learn School', 'sameAs': site + '/'},
+                 'educationalCredentialAwarded': f['titre'], 'url': site + chemin},
+                fil(('Accueil', '/'), ('Recrutement', '/recrutement/'), ('Trouver un apprentissage', '/recrutement/apprentissage/'), (f['titre'], chemin))]}
+            urls.append(page(chemin, titre, desc, corps, ld))
 
     # ------------------------------------------------------------------ je recrute un apprenti
     corps = f'''<header class="rc-tete"><div class="wrap">
