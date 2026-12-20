@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Simulateur employeur : combien vous rapporte un salarié en apprentissage ? | Swipe Learn School</title>
+<meta name="description" content="Restaurateurs : calculez en 30 secondes l’aide de l’État et la formation financée quand vos salariés en poste préparent un CAP en apprentissage.">
+<link rel="icon" href="/logos/icone-groupe-192.png">
+<link rel="canonical" href="https://swipelearn.school/simulateur/">
+<link rel="preload" href="/polices/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/simulateur/simulateur.css">
+</head>
+<body>
+<header class="hd"><a href="/" aria-label="Accueil Swipe Learn School" style="display:flex"><img src="/logos/icone-groupe.svg" alt="" width="44" height="44"></a><div><b>SWIPE LEARN SCHOOL</b><small>Groupe de formation · Simulateur employeur</small></div></header>
+<main class="w">
+<h1>Même salaire net pour vos salariés. <em id="t-h1">8 000 €</em> pour vous, par salarié.</h1>
+<p class="sub">En apprentissage, ils gardent leur net, vous payez moins de brut et l’État vous verse une aide. Entrez vos chiffres : le calcul est immédiat.</p>
+
+<section class="c" aria-label="Vos chiffres">
+<label for="n">Salariés à former</label>
+<div class="pas"><button type="button" id="moins" aria-label="Un salarié de moins">−</button><input id="n" type="number" inputmode="numeric" min="1" max="50" value="3"><button type="button" id="plus" aria-label="Un salarié de plus">+</button></div>
+<label for="b">Votre établissement</label>
+<select id="b">
+<option value="7278" selected>Restaurant, brasserie, hôtel-restaurant</option>
+<option value="7278">Restauration rapide</option>
+<option value="9098">Restauration collective (cantine, self)</option>
+<option value="7000">Boulangerie-pâtisserie</option>
+<option value="7212">Commerce alimentaire</option>
+</select>
+<label for="s">Salaire brut mensuel d’un salarié</label>
+<div class="eur"><input id="s" type="number" inputmode="numeric" min="500" max="6000" step="10" value="1900"><span>€</span></div>
+<label for="a">Âge du salarié</label>
+<select id="a"><option value="0.43">18 à 20 ans</option><option value="0.53" selected>21 à 25 ans</option><option value="1">26 à 29 ans</option><option value="0">30 ans ou plus</option></select>
+<label class="ck"><input type="checkbox" id="pme" checked> Mon entreprise a moins de 250 salariés</label>
+</section>
+
+<section class="res" aria-live="polite">
+<p class="k">Ce que vous gagnez, à net égal pour eux</p>
+<div class="gros" id="r-total">0 €</div>
+<p class="k2">sur les 2 ans du CAP, pour <span id="r-n">3 salariés</span></p>
+<div class="l"><span>Aide de l’État, versée la 1<sup>re</sup> année</span><b id="r-aide">0 €</b></div>
+<div class="l"><span>Salaire brut économisé sur 2 ans</span><b id="r-brut2">0 €</b></div>
+<div class="l"><span>En plus : formation réglée par votre OPCO</span><b id="r-form">0 €</b></div>
+<div class="l"><span>Formation qui reste à votre charge</span><b>0 €</b></div>
+</section>
+
+<h2>Pourquoi vous payez moins</h2>
+<section class="duo">
+<div class="carte deg"><small>À NET ÉGAL · VOTRE ÉCONOMIE</small><b id="r-brut">0 €</b><span>de salaire brut en moins par mois et par salarié. Son net ne bouge pas.</span><span class="mini" id="r-brutnote"></span></div>
+<div class="carte"><small>OU, SI VOUS GARDEZ LE MÊME BRUT</small><b id="r-net">0 €</b><span>net de plus par mois pour votre salarié, sans coût pour vous.</span></div>
+</section>
+<section class="grille">
+<div><b id="r-mois">0 €</b><span>gagnés par mois et par salarié la 1<sup>re</sup> année</span></div>
+<div><b id="r-part">0 %</b><span>de son salaire brut couvert la 1<sup>re</sup> année</span></div>
+</section>
+<p class="alerte" id="alerte" hidden></p>
+
+<a class="btn" href="tel:+33667944198">Mon étude gratuite : 06 67 94 41 98</a>
+<a class="btn s" id="mail" href="mailto:contact@swipeandlearn.school">Envoyer ma simulation par e-mail</a>
+
+<details><summary>Comment c’est calculé</summary>
+<p>Aide à l’embauche d’un apprenti : 5 000 € par contrat, versés par l’État la première année, pour les entreprises de moins de 250 salariés et un diplôme de niveau CAP à bac, sous réserve d’acceptation du dossier.</p>
+<p>Formation : montant annuel payé par l’OPCO au centre de formation pour le CAP Production et service en restaurations (référentiel France compétences du 16/10/2026), sur 2 ans. Ce montant peut être réduit de 20 % selon l’organisation des cours ; cela ne change rien pour vous : la formation ne vous est pas facturée.</p>
+<p>Brut et net : pour un contrat d’apprentissage conclu depuis le 1er mars 2025, la part du salaire jusqu’à 50 % du SMIC (948,68 € pour un SMIC à 1 897,35 €) est exonérée de cotisations salariales, de CSG et de CRDS. Nous retenons environ 21 % de retenues sur un salaire en CDI : c’est une estimation, à faire valider par votre expert-comptable. À net égal, le nouveau brut ne peut pas descendre sous le salaire minimum de l’apprenti selon son âge (première année : 43 % du SMIC de 18 à 20 ans, 53 % de 21 à 25 ans, 100 % à partir de 26 ans) ; il demande l’accord écrit du salarié et réduit ses droits sociaux. Les cotisations patronales suivent les règles habituelles.</p>
+<p>Un salarié en CDI peut suspendre son contrat pour signer un contrat d’apprentissage chez le même employeur (article L. 6222-13 du Code du travail) ; le CDI reprend ensuite. Le maintien du salaire se décide d’un commun accord. Les cotisations patronales restent dues ; les cours ont lieu sur le temps de travail. Au-delà de 29 ans, l’apprentissage n’est ouvert que dans certains cas (reconnaissance de travailleur handicapé notamment).</p>
+<p>Simulation indicative, sans valeur contractuelle.</p></details>
+<footer>SWIPE LEARN SCHOOL, 40 rue de la Badouillère, 42000 Saint-Étienne. SAS, SIRET 131 294 969 00012. Centre de formation d’apprentis, UAI 0422423F. Déclaration d’activité enregistrée sous le numéro 84420524042 auprès du préfet de la région Auvergne-Rhône-Alpes. Cet enregistrement ne vaut pas agrément de l’État.</footer>
+</main>
+<script src="/simulateur/simulateur.js"></script>
+</body>
+</html>
