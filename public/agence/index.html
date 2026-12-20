@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex">
+<title>Responsable d’agence : simulez vos revenus | Swipe Learn School</title>
+<meta name="description" content="Responsable d’agence Swipe Learn School : choisissez un diplôme, indiquez le nombre d’apprentis placés et voyez ce que cela représente, versement par versement.">
+<link rel="icon" href="/logos/icone-groupe-192.png">
+<link rel="preload" href="/polices/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/simulateur/simulateur.css">
+<style>.ech{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:.92rem}.ech td{padding:7px 0;border-top:1px solid #333}.ech td:last-child{text-align:right;font-weight:800}.pas3{display:grid;gap:10px;margin:10px 0}.pas3 div{background:#fff;border:1px solid #D2D2C8;border-radius:16px;padding:12px 14px}.pas3 b{display:block;font:800 1.05rem/1.2 "Baloo 2",Arial,sans-serif}.pas3 span{font-size:.9rem;line-height:1.4;color:#55564F}</style>
+</head>
+<body>
+<header class="hd"><a href="/" aria-label="Accueil Swipe Learn School" style="display:flex"><img src="/logos/icone-groupe.svg" alt="" width="44" height="44"></a><div><b>SWIPE LEARN SCHOOL</b><small>Groupe de formation · Responsable d’agence</small></div></header>
+<main class="w">
+<h1>Vous placez des apprentis. <em id="t-h1">0 €</em> pour vous.</h1>
+<p class="sub">Vous ouvrez les portes des entreprises de votre région, nous formons leurs salariés en apprentissage. Choisissez un diplôme et un nombre d’apprentis : le calcul est immédiat.</p>
+
+<section class="c" aria-label="Vos chiffres">
+<label for="n">Apprentis placés</label>
+<div class="pas"><button type="button" id="moins" aria-label="Un apprenti de moins">−</button><input id="n" type="number" inputmode="numeric" min="1" max="200" value="10"><button type="button" id="plus" aria-label="Un apprenti de plus">+</button></div>
+<label for="e">Secteur</label>
+<select id="e">
+<option value="cook" selected>Restauration, hôtellerie, métiers de bouche</option>
+<option value="sell">Commerce et vente</option>
+<option value="care">Petite enfance, aide à la personne, santé-social</option>
+<option value="manage">Gestion, comptabilité, secrétariat</option>
+<option value="ia">Numérique et informatique</option>
+</select>
+<label for="d">Diplôme préparé</label>
+<select id="d"></select>
+<label for="a">Durée du contrat</label>
+<select id="a"><option value="2" selected>2 ans</option><option value="1">1 an (salarié expérimenté)</option></select>
+<label class="ck"><input type="checkbox" id="cl"> Je suis aussi formateur : je fais la classe de mes apprentis</label>
+</section>
+
+<section class="res" aria-live="polite">
+<p class="k">Votre part, sur la durée des contrats</p>
+<div class="gros" id="r-total">0 €</div>
+<p class="k2">pour <span id="r-n">10 apprentis</span>, soit <span id="r-ent">2 entreprises</span> de 5</p>
+<div class="l"><span>Au premier versement de l’OPCO</span><b id="r-1">0 €</b></div>
+<div class="l"><span>Par an</span><b id="r-an">0 €</b></div>
+<div class="l"><span>Par apprenti, sur son contrat</span><b id="r-app">0 €</b></div>
+<div class="l" id="l-cl" style="display:none"><span>Dont part formateur, pour la classe</span><b id="r-cl">0 €</b></div>
+<table class="ech"><tr><td>Chaque année : au démarrage (40 %)</td><td id="e-1">0 €</td></tr><tr><td>Au 7<sup>e</sup> mois (30 %)</td><td id="e-2">0 €</td></tr><tr><td>Au 10<sup>e</sup> mois (20 %)</td><td id="e-3">0 €</td></tr><tr><td>Au solde (10 %)</td><td id="e-4">0 €</td></tr></table>
+</section>
+<p class="alerte" id="alerte" hidden></p>
+
+<h2>Comment ça marche</h2>
+<section class="pas3">
+<div><b>1. Vous proposez le CDI apprentissage</b><span>Un salarié déjà en poste prépare un diplôme d’État sans quitter son travail. Il garde son salaire net, son employeur paie moins de brut, et la formation est réglée par l’OPCO de l’entreprise.</span></div>
+<div><b>2. Nous montons tout</b><span>Étude chiffrée, contrat, dossier OPCO, cours, suivi, examen : c’est le centre qui s’en occupe. Vous n’avez rien à vendre, l’employeur ne paie rien.</span></div>
+<div><b>3. Vous touchez 25 %</b><span>Sur chaque versement de l’OPCO à l’école pour vos apprentis, pendant toute la durée de leur contrat. Si vous faites aussi la classe, la part formateur s’ajoute.</span></div>
+<div><b>4. À partir de 6 apprentis</b><span>Un contrat de responsable d’agence en CDI peut vous être proposé. Ses conditions sont fixées avec la direction.</span></div>
+</section>
+
+<a class="btn" href="/simulateur/">Voir le simulateur à montrer aux employeurs</a>
+<a class="btn s" id="mail" href="mailto:contact@swipeandlearn.school">Envoyer ma simulation et être rappelé</a>
+
+<details><summary>Comment c’est calculé</summary>
+<p>Montant annuel de référence versé par l’OPCO au centre de formation pour le diplôme choisi (référentiel France compétences du 16/10/2026). Il varie selon la branche de l’employeur, et baisse de 20 % si 80 % des cours ou plus sont à distance.</p>
+<p>Votre part : 25 % des sommes réellement versées par l’OPCO, au même rythme (40 %, 30 %, 20 % et 10 % chaque année). Le premier versement intervient après le démarrage de la formation, au plus tard au troisième mois. Un contrat rompu arrête les versements.</p>
+<p>Part formateur : 25 % en plus pour la classe en direct de vos propres apprentis, payée à l’heure selon le nombre d’apprentis présents, avec un plafond horaire fixé par contrat.</p>
+<p>Ce sont des objectifs, pas des revenus garantis. Simulation indicative, sans valeur contractuelle : seul le contrat signé avec SWIPE LEARN SCHOOL engage.</p></details>
+<footer>SWIPE LEARN SCHOOL, 40 rue de la Badouillère, 42000 Saint-Étienne. SAS, SIRET 131 294 969 00012. Centre de formation d’apprentis, UAI 0422423F. Déclaration d’activité enregistrée sous le numéro 84420524042 auprès du préfet de la région Auvergne-Rhône-Alpes. Cet enregistrement ne vaut pas agrément de l’État.</footer>
+</main>
+<script src="/agence/agence.js"></script>
+</body>
+</html>
