@@ -12,7 +12,8 @@ lire = lambda *p: open(os.path.join(RAC, *p), 'rb').read()
 b64 = lambda *p: base64.b64encode(lire(*p)).decode()
 svg = lambda *p: 'data:image/svg+xml;base64,' + b64(*p)
 ECOLES = [('cook', 'Cook', 'Cuisine, pâtisserie, bar'), ('sell', 'Sell', 'Vente &amp; commerce'), ('care', 'Care', 'Aide à la personne'),
-          ('code', 'IA', 'Intelligence artificielle'), ('manage', 'Manage', 'Gestion &amp; paie'), ('build', 'Build', 'Bâtiment'), ('drive', 'Drive', 'Transport')]
+          ('code', 'IA', 'Intelligence artificielle'), ('manage', 'Manage', 'Gestion &amp; paie'), ('build', 'Build', 'Bâtiment'), ('drive', 'Drive', 'Transport &amp; logistique')]
+# icônes Build (#F5B400) et Drive (#00A6C7) : couleurs du 22/12/2026, mêmes fichiers que public/logos/ du pilote
 POLICES = ''.join(f"@font-face{{font-family:'{n}';font-weight:{w};src:url(data:font/woff2;base64,{b64('public/polices', f)})}}" for n, w, f in [
     ('Baloo 2', 700, 'baloo-2-latin-700-normal.woff2'), ('Baloo 2', 800, 'baloo-2-latin-800-normal.woff2'),
     ('Nunito', 700, 'nunito-latin-700-normal.woff2'), ('Nunito', 800, 'nunito-latin-800-normal.woff2')])

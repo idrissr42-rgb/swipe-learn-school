@@ -278,6 +278,12 @@ def construire(h, public, site, contact, script_appli):
     NB_APP = sum(len(d['formations']) for d in APP['domaines'])
     EC = json.load(open(os.path.join(ICI, 'source', 'ecoles.json'), encoding='utf-8'))['ecoles']
     NB_F = sum(e['nb_f'] for e in EC); NB_DIP = sum(e['nb_dip'] for e in EC)   # catalogue des écoles (source/ecoles.json)
+    # textes des offres (validés dans le pilote) : le compte « N formations dans N écoles » suit le catalogue réel,
+    # sur la page comme dans le bloc JobPosting (Build et Drive ouvertes le 22/12/2026)
+    compte = lambda x: re.sub(r'\b\d+ formations dans \d+ écoles\b', f'{NB_F} formations dans {len(EC)} écoles', x)
+    for o in O:
+        for b in o['blocs']:
+            b['l'] = [compte(x) for x in b['l']]
 
     tete0 = h[:h.index('</head>')]
     nav = re.search(r'<nav id="nav">.*?</nav>', h, flags=re.S).group(0)

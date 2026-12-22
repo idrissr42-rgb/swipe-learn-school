@@ -2368,6 +2368,352 @@
      "url": "https://manage.swipelearn.school/metiers/manager.html"
     }
    ]
+  },
+  {
+   "cle": "build",
+   "nom": "Build",
+   "url": "https://build.swipelearn.school/",
+   "sous": "Bâtiment : chantier, études &amp; chiffrage",
+   "lu_le": "22/12/2026",
+   "nb_f": 10,
+   "nb_dip": 7,
+   "nb_l": 192,
+   "nb_x": 20,
+   "vitrine": [
+    {
+     "id": "cap_macon",
+     "nom": "CAP Maçon",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-macon.html"
+    },
+    {
+     "id": "cap_peintre",
+     "nom": "CAP Peintre applicateur de revêtements",
+     "niv": "CAP",
+     "duree": "environ 148 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-peintre.html"
+    },
+    {
+     "id": "mod_lire_un_plan",
+     "nom": "Lire un plan de bâtiment : échelles, vues, cotes, niveaux et plans d’exécution",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-lire-un-plan.html"
+    },
+    {
+     "id": "mod_metre",
+     "nom": "Métré et quantitatif : mesurer, calculer et présenter les quantités d’un ouvrage",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-metre.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "bac_teb",
+     "nom": "Bac pro Technicien d’études du bâtiment",
+     "niv": "Bac pro",
+     "duree": "environ 151 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-teb.html"
+    },
+    {
+     "id": "bts_mec",
+     "nom": "BTS Management économique de la construction",
+     "niv": "BTS",
+     "duree": "environ 153 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bts-mec.html"
+    },
+    {
+     "id": "cap_macon",
+     "nom": "CAP Maçon",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-macon.html"
+    },
+    {
+     "id": "cap_peintre",
+     "nom": "CAP Peintre applicateur de revêtements",
+     "niv": "CAP",
+     "duree": "environ 148 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-peintre.html"
+    },
+    {
+     "id": "cap_electricien",
+     "nom": "CAP Électricien",
+     "niv": "CAP",
+     "duree": "environ 148 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-electricien.html"
+    },
+    {
+     "id": "cap_sanitaire",
+     "nom": "CAP Monteur en installations sanitaires",
+     "niv": "CAP",
+     "duree": "environ 109 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-sanitaire.html"
+    },
+    {
+     "id": "bac_afb",
+     "nom": "Bac pro Aménagement et finition du bâtiment",
+     "niv": "Bac pro",
+     "duree": "environ 149 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-afb.html"
+    },
+    {
+     "id": "mod_lire_un_plan",
+     "nom": "Lire un plan de bâtiment : échelles, vues, cotes, niveaux et plans d’exécution",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-lire-un-plan.html"
+    },
+    {
+     "id": "mod_metre",
+     "nom": "Métré et quantitatif : mesurer, calculer et présenter les quantités d’un ouvrage",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-metre.html"
+    },
+    {
+     "id": "mod_devis_travaux",
+     "nom": "Établir un devis de travaux : déboursé sec, frais, prix de vente et facturation",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-devis-travaux.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "technicien-etudes-batiment",
+     "nom": "Technicien d’études et économie de la construction",
+     "formation": "Bac pro Technicien d’études du bâtiment",
+     "pitch": "Le technicien d’études du bâtiment travaille au bureau : il lit et analyse les plans d’un projet, quantifie les ouvrages, établit les prix et prépare les dossiers et les travaux, en lien avec le chantier.",
+     "missions": [
+      "Lire et analyser les plans et les pièces écrites d’un projet",
+      "Quantifier les ouvrages : avant-métré et métré",
+      "Établir une étude de prix et un devis",
+      "Préparer les documents d’exécution et les travaux"
+     ],
+     "url": "https://build.swipelearn.school/metiers/technicien-etudes-batiment.html"
+    },
+    {
+     "s": "macon",
+     "nom": "Maçon",
+     "formation": "CAP Maçon",
+     "pitch": "Le maçon réalise les ouvrages du gros œuvre à partir des plans : fondations, murs, planchers, ouvrages en béton. Il travaille en équipe sur le chantier, sous la conduite d’un chef d’équipe ou d’un chef de chantier.",
+     "missions": [
+      "Lire les plans et préparer son poste de travail",
+      "Implanter et monter des murs en maçonnerie",
+      "Coffrer, ferrailler et couler des ouvrages en béton",
+      "Respecter les règles de prévention sur le chantier"
+     ],
+     "url": "https://build.swipelearn.school/metiers/macon.html"
+    },
+    {
+     "s": "chef-de-chantier",
+     "nom": "Chef d’équipe et chef de chantier",
+     "formation": "Lire un plan de bâtiment : échelles, vues, cotes, niveaux et plans d’exécution",
+     "pitch": "Le chef d’équipe et le chef de chantier organisent le travail sur le chantier : ils lisent les plans, répartissent les tâches, veillent à la sécurité, suivent l’avancement et rendent compte au conducteur de travaux.",
+     "missions": [
+      "Lire les plans d’exécution et préparer les tâches",
+      "Organiser l’équipe et les approvisionnements",
+      "Faire appliquer les règles de prévention",
+      "Suivre l’avancement et les quantités réalisées"
+     ],
+     "url": "https://build.swipelearn.school/metiers/chef-de-chantier.html"
+    },
+    {
+     "s": "artisan-batiment",
+     "nom": "Artisan et dirigeant du bâtiment",
+     "formation": "Établir un devis de travaux : déboursé sec, frais, prix de vente et facturation",
+     "pitch": "L’artisan du bâtiment fait le métier et dirige son entreprise : il chiffre et vend ses travaux, organise ses chantiers, répond aux consultations et assure la réception des ouvrages auprès de ses clients.",
+     "missions": [
+      "Métrer et chiffrer un ouvrage",
+      "Établir des devis justes et suivre sa marge",
+      "Répondre à une consultation ou un appel d’offres",
+      "Organiser ses chantiers et la prévention"
+     ],
+     "url": "https://build.swipelearn.school/metiers/artisan-batiment.html"
+    }
+   ]
+  },
+  {
+   "cle": "drive",
+   "nom": "Drive",
+   "url": "https://drive.swipelearn.school/",
+   "sous": "Transport &amp; logistique",
+   "lu_le": "22/12/2026",
+   "nb_f": 8,
+   "nb_dip": 4,
+   "nb_l": 158,
+   "nb_x": 16,
+   "vitrine": [
+    {
+     "id": "cap_operateur_logistique",
+     "nom": "CAP Opérateur, opératrice logistique",
+     "niv": "CAP",
+     "duree": "environ 146 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/cap-operateur-logistique.html"
+    },
+    {
+     "id": "bac_logistique",
+     "nom": "Bac pro Métiers de la logistique",
+     "niv": "Bac pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/bac-logistique.html"
+    },
+    {
+     "id": "mod_bases_logistique",
+     "nom": "Les bases de la logistique : flux, entrepôt, stocks, transport et performance",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-bases-logistique.html"
+    },
+    {
+     "id": "mod_gestion_stocks",
+     "nom": "Gestion des stocks : inventaires, valorisation, seuils et réapprovisionnement",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-gestion-stocks.html"
+    }
+   ],
+   "formations": [
+    {
+     "id": "cap_operateur_logistique",
+     "nom": "CAP Opérateur, opératrice logistique",
+     "niv": "CAP",
+     "duree": "environ 146 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/cap-operateur-logistique.html"
+    },
+    {
+     "id": "bac_logistique",
+     "nom": "Bac pro Métiers de la logistique",
+     "niv": "Bac pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/bac-logistique.html"
+    },
+    {
+     "id": "tp_agent_magasinier",
+     "nom": "Titre professionnel Agent magasinier",
+     "niv": "Titre pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-agent-magasinier.html"
+    },
+    {
+     "id": "bac_otm",
+     "nom": "Bac pro Organisation de transport de marchandises",
+     "niv": "Bac pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/bac-otm.html"
+    },
+    {
+     "id": "mod_bases_logistique",
+     "nom": "Les bases de la logistique : flux, entrepôt, stocks, transport et performance",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-bases-logistique.html"
+    },
+    {
+     "id": "mod_gestion_stocks",
+     "nom": "Gestion des stocks : inventaires, valorisation, seuils et réapprovisionnement",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-gestion-stocks.html"
+    },
+    {
+     "id": "mod_preparation_commandes",
+     "nom": "Préparation de commandes et expédition : méthodes de prélèvement, emballage, étiquetage",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-preparation-commandes.html"
+    },
+    {
+     "id": "mod_exploitation_transport",
+     "nom": "Exploitation transport : organiser une tournée et calculer un coût de revient",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-exploitation-transport.html"
+    }
+   ],
+   "metiers": [
+    {
+     "s": "agent-logistique",
+     "nom": "Agent logistique et magasinier",
+     "formation": "CAP Opérateur, opératrice logistique",
+     "pitch": "L’agent logistique réceptionne les marchandises, les range, prépare les commandes et les expédie. Il travaille dans un entrepôt, sur une plateforme ou dans un magasin, avec les documents et l’informatique de l’entrepôt.",
+     "missions": [
+      "Décharger et contrôler une livraison, émettre des réserves",
+      "Ranger les marchandises à leur adresse",
+      "Préparer les commandes et les emballer",
+      "Charger et expédier en sécurité"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/agent-logistique.html"
+    },
+    {
+     "s": "technicien-logistique",
+     "nom": "Technicien et chef d’équipe logistique",
+     "formation": "Bac pro Métiers de la logistique",
+     "pitch": "Le technicien logistique organise les opérations de l’entrepôt : il planifie la réception et l’expédition, suit les stocks, coordonne une petite équipe et cherche à améliorer les flux, en sécurité.",
+     "missions": [
+      "Organiser la réception, le stockage et l’expédition",
+      "Suivre les stocks et le réapprovisionnement",
+      "Coordonner une petite équipe",
+      "Suivre des indicateurs de performance"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/technicien-logistique.html"
+    },
+    {
+     "s": "gestionnaire-stocks",
+     "nom": "Gestionnaire de stocks et approvisionneur",
+     "formation": "Gestion des stocks : inventaires, valorisation, seuils et réapprovisionnement",
+     "pitch": "Le gestionnaire de stocks veille à ce que le bon article soit disponible au bon moment, sans stock inutile : il suit les mouvements, valorise le stock, organise les inventaires et déclenche les commandes.",
+     "missions": [
+      "Suivre les entrées, les sorties et le stock disponible",
+      "Organiser les inventaires et analyser les écarts",
+      "Valoriser le stock",
+      "Calculer les seuils et le stock de sécurité"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/gestionnaire-stocks.html"
+    },
+    {
+     "s": "exploitant-transport",
+     "nom": "Exploitant et agent d’exploitation transport",
+     "formation": "Bac pro Organisation de transport de marchandises",
+     "pitch": "L’exploitant transport organise les livraisons : il reçoit les demandes, affecte les véhicules et les conducteurs, suit les opérations et les documents, et traite les incidents, dans le respect de la réglementation.",
+     "missions": [
+      "Recevoir et étudier les demandes de transport",
+      "Organiser les tournées et affecter les moyens",
+      "Établir et suivre les documents de transport",
+      "Respecter la réglementation des temps de conduite"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/exploitant-transport.html"
+    }
+   ]
   }
  ]
 }

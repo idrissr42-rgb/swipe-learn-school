@@ -19,8 +19,9 @@
     care: [['CAP Accompagnant éducatif petite enfance', 1, 5867, 4107, 7627], ['Bac pro ASSP', 1, 7489, 5243, 9225], ['BTS Économie sociale familiale', 0, 8274, 5792, 10756], ['BTS SP3S', 0, 7532, 5273, 9791]],
     manage: [['Bac pro AGOrA', 1, 7139, 4998, 9280], ['BTS Gestion de la PME', 0, 6952, 4867, 9037], ['BTS Support à l’action managériale', 0, 7324, 5127, 9521], ['BTS Comptabilité et gestion', 0, 7280, 5096, 9464]],
     ia: [['BTS Services informatiques aux organisations (SLAM)', 0, 8278, 5795, 10761]],
-    build: [['Bac pro Technicien d’études du bâtiment', 1, null], ['BTS Management économique de la construction', 0, null], ['BTS Professions immobilières', 0, null]],
-    drive: [['Bac pro Métiers de la logistique', 1, null], ['BTS Gestion des transports et logistique associée', 0, null]]
+    // Build et Drive : diplômes publiés par leurs sites au 22/12/2026 (aucun NPEC dans app/npec.json du pilote : montant selon la branche)
+    build: [['Bac pro Technicien d’études du bâtiment', 1, null], ['BTS Management économique de la construction', 0, null]],
+    drive: [['Bac pro Métiers de la logistique', 1, null], ['Bac pro Organisation de transport de marchandises', 1, null]]
   };
   // Diplômes utiles dans tous les secteurs (vente et accueil, administratif) : ajoutés en fin de liste là où ils manquent.
   var TOUS = [['CAP Équipier polyvalent du commerce (vente, magasin, accueil)', 1, 5393, 4000, 7010], ['Bac pro AGOrA (administratif, gestion)', 1, 7139, 4998, 9280]];

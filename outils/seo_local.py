@@ -115,7 +115,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
     qr = [('Où se trouve Swipe Learn School à Saint-Étienne ?',
            f'Au 40 rue de la Badouillère, 42000 Saint-Étienne, dans la Loire. C’est le siège du groupe et de son CFA (UAI 0422423F). Écrivez à <a href="mailto:{contact}">{contact}</a> pour venir nous rencontrer.'),
           ('Quelles formations peut-on suivre ?',
-           f'Des CAP, bacs pro, BTS, titres professionnels et formations courtes, dans {NB_EC} écoles : cuisine et hôtellerie (Cook), vente (Sell), aide à la personne et petite enfance (Care), intelligence artificielle et numérique (IA), gestion et secrétariat (Manage).'),
+           f'Des CAP, bacs pro, BTS, titres professionnels et formations courtes, dans {NB_EC} écoles : cuisine et hôtellerie (Cook), vente (Sell), aide à la personne et petite enfance (Care), intelligence artificielle et numérique (IA), gestion et secrétariat (Manage), bâtiment (Build), transport et logistique (Drive).'),
           ('Peut-on faire sa formation en apprentissage à Saint-Étienne ?',
            f'Oui. Swipe Learn School est un CFA : {NB_APP} diplômes et titres se préparent en alternance, les cours en ligne et la pratique chez un employeur de la Loire ou d’ailleurs. <a href="/alternance-saint-etienne/">Voir les formations en alternance</a>.'),
           ('Faut-il déjà avoir un employeur pour commencer ?',
@@ -126,7 +126,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
     corps = f'''<header class="lp-tete"><div class="wrap">
   <p class="lp-fil"><a href="/">Accueil</a> › Saint-Étienne</p>
   <h1>Centre de formation et CFA à Saint-Étienne</h1>
-  <p>Swipe Learn School forme aux métiers qui recrutent, depuis Saint-Étienne&nbsp;: CAP, bac pro, BTS et formations courtes en cuisine, vente, aide à la personne, numérique et gestion. La théorie en ligne, la pratique sur le terrain, en apprentissage ou non.</p>
+  <p>Swipe Learn School forme aux métiers qui recrutent, depuis Saint-Étienne&nbsp;: CAP, bac pro, BTS et formations courtes en cuisine, vente, aide à la personne, numérique, gestion, bâtiment, transport et logistique. La théorie en ligne, la pratique sur le terrain, en apprentissage ou non.</p>
   <div class="lp-cta"><a class="btn" href="/alternance-saint-etienne/">Les formations en alternance</a><a class="btn btn-ghost" href="/recrutement/apprentissage/">Trouver un apprentissage</a></div>
 </div></header>
 <section class="lp-sec"><div class="wrap">{adresse}</div></section>
@@ -152,7 +152,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
            'identifier': [{'@type': 'PropertyValue', 'propertyID': 'UAI', 'value': '0422423F'}, {'@type': 'PropertyValue', 'propertyID': 'SIRET', 'value': '13129496900012'}],
            'areaServed': [{'@type': 'City', 'name': 'Saint-Étienne'}, {'@type': 'AdministrativeArea', 'name': 'Loire'}, {'@type': 'Country', 'name': 'France'}]}
     urls.append(page('/formation-saint-etienne/', 'Centre de formation et CFA à Saint-Étienne | Swipe Learn',
-                     'Centre de formation et CFA à Saint-Étienne (Loire) : CAP, bac pro, BTS et formations courtes, en ligne et en apprentissage, dans 5 écoles métiers.',
+                     f'Centre de formation et CFA à Saint-Étienne (Loire) : CAP, bac pro, BTS et formations courtes, en ligne et en apprentissage, dans {NB_EC} écoles métiers.',
                      corps, [loc, faq_ld(qr), fil(('Accueil', '/'), ('Saint-Étienne', '/formation-saint-etienne/'))]))
 
     # ------------------------------------------------------------------ 2. alternance Saint-Étienne
@@ -246,7 +246,7 @@ def construire(h, public, site, contact, script_appli, script_nav):
             bloc_lieu = ''
         qrv = [(f'Où se former à {V} avec Swipe Learn School ?', ou),
                (f'Peut-on faire une alternance à {V} ?', f'Oui. Vous signez votre contrat avec une entreprise de {E(v["departement"])} et vous suivez les cours en ligne avec notre CFA (UAI 0422423F). Vous pouvez commencer sans employeur, pendant trois mois au plus (article L. 6222-12-1 du Code du travail).'),
-               (f'Quelles formations mènent aux métiers qui recrutent à {V} ?', 'Cuisine et restauration avec l’école Cook, vente et commerce avec Sell, aide à domicile et soin avec Care, gestion et secrétariat avec Manage, numérique et intelligence artificielle avec IA.'),
+               (f'Quelles formations mènent aux métiers qui recrutent à {V} ?', 'Cuisine et restauration avec l’école Cook, vente et commerce avec Sell, aide à domicile et soin avec Care, gestion et secrétariat avec Manage, numérique et intelligence artificielle avec IA, bâtiment avec Build, logistique et transport avec Drive.'),
                (f'Swipe Learn School recrute-t-il à {V} ?', f'Oui, nous cherchons les personnes qui ouvriront et feront connaître l’école à {E(V)}. <a href="/recrutement/">Voir les offres</a>.')]
         corps = f'''<header class="lp-tete"><div class="wrap">
   <p class="lp-fil"><a href="/">Accueil</a> › <a href="/formation-a-distance/">Partout en France</a> › {E(V)}</p>

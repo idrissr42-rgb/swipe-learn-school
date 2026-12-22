@@ -1,8 +1,8 @@
 # Site du groupe Swipe Learn School (swipelearn.school) : version vraie de la maquette.
 # Entrée : maquette-origine.html (design et structure gardés) et formations-cook.json (catalogue réel de Cook).
 # Sortie : public/index.html, public/recrutement/ (outils/recrutement.py), public/sitemap.xml, public/robots.txt, public/404.html.
-# Règles : nom public « Swipe Learn School » (jamais « Swipe and … »), Cook, Sell, Care, IA et Manage sont ouvertes (données lues par outils/ecoles.py), aucun financement
-# public annoncé avant Qualiopi, aucun témoignage ni chiffre inventé, liens simples vers les écoles.
+# Règles : nom public « Swipe Learn School » (jamais « Swipe and … »), les sept écoles sont ouvertes (Build et Drive depuis le 22/12/2026 ; données lues
+# par outils/ecoles.py), aucun financement public annoncé avant Qualiopi, aucun témoignage ni chiffre inventé, aucun prix, liens simples vers les écoles.
 import json, re, html, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +20,11 @@ OUV = {e['cle']: e for e in EC['ecoles']}
 TOT_F = sum(e['nb_f'] for e in EC['ecoles']); TOT_D = sum(e['nb_dip'] for e in EC['ecoles'])
 TOT_L = sum(e['nb_l'] for e in EC['ecoles']); TOT_X = sum(e['nb_x'] for e in EC['ecoles'])
 fr = lambda n: f'{n:,}'.replace(',', '\u202f')
+EN_LETTRES = {5: 'cinq', 6: 'six', 7: 'sept'}
+NB_OUV = EN_LETTRES.get(len(OUV), str(len(OUV)))
+TOUTES = len(OUV) == 7
+# phrase d'état des écoles, reprise dans l'accueil et en tête de « Choisissez votre école »
+ETAT = 'Les sept écoles sont ouvertes.' if TOUTES else (', '.join(e['nom'] for e in EC['ecoles'][:-1]) + ' et ' + EC['ecoles'][-1]['nom'] + ' sont ouvertes.')
 # Sell : chiffres et formations lus dans les contenus du site de Sell (dépôt swipe-sell), recopiés dans source/formations-sell.json
 FS = json.load(open(os.path.join(ICI, 'source', 'formations-sell.json'), encoding='utf-8'))
 SB_F, SB_L, SB_X = FS['nb_formations'], FS['nb_lecons'], FS['nb_examens']
@@ -47,7 +52,7 @@ def prevenir(ecole):
 TITRE = 'Swipe Learn School : formation et CFA à Saint-Étienne'
 IMG_GROUPE = '/images/swipe-learn-school-groupe-sept-ecoles.png'  # outils/image_groupe.py (modèle A, 12/12/2026)
 ALT_GROUPE = 'Swipe Learn School, groupe de formation : les sept écoles Cook, Sell, Care, IA, Manage, Build et Drive'
-DESC = 'Centre de formation et CFA à Saint-Étienne : 5 écoles métiers, CAP, bac pro, BTS et formations courtes, en ligne et en alternance partout en France.'
+DESC = f'Centre de formation et CFA à Saint-Étienne : {len(OUV)} écoles métiers, CAP, bac pro, BTS et formations courtes, en ligne et en alternance partout en France.'
 assert len(TITRE) <= 60 and len(DESC) <= 160
 LD = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': SITE + '/#page', 'url': SITE + '/', 'name': TITRE, 'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#organisation'},
@@ -67,8 +72,15 @@ rep_re(r'<title>.*?</title>\s*<meta name="description" content="[^"]*">',
 # image du groupe en tête de « Choisissez votre école » : celle que Google et les partages doivent montrer
 rep_re(r'(<section id="ecoles">\s*<div class="wrap">\s*<h2 class="sec-titre rv">Choisissez votre école<span class="tiret"></span></h2>\s*<p class="sec-sub rv">.*?</p>)',
        r'\1\n    <figure class="groupe-visuel rv"><img src="' + IMG_GROUPE + '" width="1200" height="630" alt="' + E(ALT_GROUPE) + '" fetchpriority="high" decoding="async"></figure>')
-# styles ajoutés : écoles à venir, offre intensive
-rep('</style>', '''.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{background:var(--beige);color:var(--taupe)}.ecole.bientot ul li span{display:none}
+# couleurs de Build et Drive (22/12/2026), reprises des palettes de leurs sites (outils/modele/palette.json de swipe-build et swipe-drive) :
+# couleur principale, teinte pâle, teinte « lisible » pour du texte sur fond clair ; sur la couleur principale, le texte est noir #141414
+rep('--build:#B8892E; --build-p:#F7EFDD;', '--build:#F5B400; --build-p:#FCF3D9; --build-l:#946D00;')
+rep('--drive:#A8524E; --drive-p:#F6EAE9;', '--drive:#00A6C7; --drive-p:#D9F6FC; --drive-l:#00809A;')
+# styles ajoutés : écoles à venir, offre intensive, contrastes de Build et Drive
+rep('</style>', '''.s-build{--c:var(--build-l)}.s-drive{--c:var(--drive-l)}
+.res-ic[style*="--build)"] svg,.res-ic[style*="--drive)"] svg{color:#141414}
+.mmodal-head[style*="--build)"],.mmodal-head[style*="--drive)"]{color:#141414}
+.ecole.bientot{opacity:.92}.ecole.bientot .tag-etat{background:var(--beige);color:var(--taupe)}.ecole.bientot ul li span{display:none}
 .intensif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
 .intensif-grid .carte{background:var(--blanc);border:1px solid var(--beige-f);border-radius:var(--r);padding:22px}
 .intensif-grid .carte b{display:block;font-family:'Baloo 2';font-size:1.15rem;margin-bottom:6px;color:var(--cook)}
@@ -93,8 +105,8 @@ rep_re(r'<li><a href="#quiz">Test d\'orientation</a></li>\s*<li><a href="#ecoles
 rep_re(r'\s*<span class="sur"><i></i>Le groupe qui forme aux métiers qui recrutent</span>', '')
 rep('<h1>Sept écoles.<br>Un seul geste : <span class="m">apprendre.</span></h1>', '<h1>Un groupe, sept écoles.</h1>\n      <p class="geste">Un seul geste&nbsp;: apprendre.</p>')
 rep_re(r'<p>Cuisine, vente, santé, numérique, bâtiment, transport, gestion : Swipe and Learn réunit sept écoles.*?</p>',
-       '<p>Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion : Swipe Learn School réunit sept écoles. Que vous cherchiez un emploi, que vous changiez de métier ou que vous travailliez déjà, chaque formation part des bases. La théorie se suit en ligne ; la pratique se fait en entreprise, près de chez vous. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>')
-rep_re(r'<a class="btn btn-ghost" href="#ecoles">Voir les écoles</a>', '<a class="btn btn-ghost" href="#ecoles">Voir les cinq écoles ouvertes</a>')
+       f'<p>Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion : Swipe Learn School réunit sept écoles. Que vous cherchiez un emploi, que vous changiez de métier ou que vous travailliez déjà, chaque formation part des bases. La théorie se suit en ligne ; la pratique se fait en entreprise, près de chez vous. {ETAT}</p>')
+rep_re(r'<a class="btn btn-ghost" href="#ecoles">Voir les écoles</a>', f'<a class="btn btn-ghost" href="#ecoles">Voir les {NB_OUV} écoles{"" if TOUTES else " ouvertes"}</a>')
 rep_re(r'(<span>)(<svg[^>]*>(?:(?!</svg>).)*</svg>)Certifications RNCP(</span>)', r'\1\2Cours en ligne avec un formateur\3')
 rep_re(r'(<span>)(<svg[^>]*>(?:(?!</svg>).)*</svg>)Éligible CPF(</span>)', r'\1\2Pratique près de chez vous\3')
 rep_re(r'(<span>)(<svg[^>]*>(?:(?!</svg>).)*</svg>)Promos à taille humaine(</span>)', r'\1\2Inscription toute l’année\3')
@@ -106,7 +118,7 @@ rep('<b>Santé</b><br>', '<b>Aide à la personne</b><br>')
 rep_re(r'<div class="chiffres">.*?</div>\s*</div>\s*(?=<section id="ecoles">)',
        f'''<div class="chiffres">
   <div class="wrap">
-    <div class="rv"><div class="v">7</div><div class="l">écoles, dont {len(OUV)} déjà ouvertes</div></div>
+    <div class="rv"><div class="v">7</div><div class="l">{"écoles ouvertes" if TOUTES else f"écoles, dont {len(OUV)} déjà ouvertes"}</div></div>
     <div class="rv"><div class="v">{TOT_F}</div><div class="l">formations, dont {TOT_D} préparations à un diplôme ou à un titre</div></div>
     <div class="rv"><div class="v">{fr(TOT_L)}</div><div class="l">leçons et {TOT_X} examens blancs en ligne</div></div>
     <div class="rv"><div class="v">15 j</div><div class="l">au plus pour répondre à votre demande d’inscription</div></div>
@@ -134,14 +146,12 @@ rep('<section id="ecoles">', '''<section id="tension">
 <section id="ecoles">''')
 # ------------------------------------------------------------------ écoles
 rep('<p class="sec-sub rv">Chaque école a sa couleur, sa plateforme et ses formateurs métier — toutes partagent la même exigence et la même pédagogie Swipe and Learn.</p>',
-    '<p class="sec-sub rv">Chaque école a sa couleur, sa plateforme et ses formateurs du métier ; toutes partagent la même méthode. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>')
+    f'<p class="sec-sub rv">Chaque école a sa couleur, sa plateforme et ses formateurs du métier ; toutes partagent la même méthode. {ETAT}</p>')
 rep_re(r'<div class="mod-lg presentiel"><span class="mod-pastille">Distance \+ centre</span>.*?</div>',
        '<div class="mod-lg presentiel"><span class="mod-pastille">En ligne + en entreprise</span><b>La théorie en ligne, la pratique sur le terrain.</b> Les gestes du métier se pratiquent chez un professionnel près de chez vous ; l’examen officiel, quand il y en a un, se passe dans un centre d’examen.</div>')
-PREVUES = {
-    'build': ('Bâtiment &amp; rénovation énergétique', ['Lire un plan &amp; préparer le chantier', 'Gestes techniques : électricité &amp; plomberie', 'Rénovation énergétique', 'Diagnostic de performance énergétique'], 19),
-    'drive': ('Transport &amp; logistique', ['Code &amp; réglementation transport', 'Logistique d’entrepôt &amp; CACES', 'Capacité de transport léger', 'Chauffeur VTC (examen théorique)'], 17),
-}
-NOMS = {'cook': 'Cook', 'sell': 'Sell', 'care': 'Care', 'code': 'IA', 'build': 'Build', 'drive': 'Drive', 'manage': 'Manage'}
+# Build et Drive : plus de liste « prévue » (elle annonçait CACES, capacité de transport, VTC, diagnostic de performance énergétique,
+# que ces écoles ne délivrent pas) ; leurs cartes reprennent, comme les autres, les formations publiées par leur site (source/ecoles.json).
+NOMS ={'cook': 'Cook', 'sell': 'Sell', 'care': 'Care', 'code': 'IA', 'build': 'Build', 'drive': 'Drive', 'manage': 'Manage'}
 
 
 def carte(k):
@@ -162,17 +172,8 @@ rep_re(r'(<div class="ecole e-cook rv">\s*<div class="ecole-head">\s*<span class
 # carte de Sell : le vrai catalogue
 rep_re(r'(<div class="ecole e-sell rv">\s*<div class="ecole-head">\s*<span class="ecole-ic">(?:(?!</span>).)*</span>\s*)<h3>SWIPE AND SELL<small>.*?</small></h3></div>.*?<a class="btn" href="swipe-and-sell-plateforme.html">Entrer dans l\'école</a>',
        r'\1' + carte('sell'))
-for k, (dom, liste, n) in PREVUES.items():
-    rep_re(r'<div class="ecole e-' + k + r' rv">(\s*<div class="ecole-head">\s*<span class="ecole-ic">(?:(?!</span>).)*</span>\s*)<h3>SWIPE AND [A-Z]+<small>.*?</small></h3></div>.*?<a class="btn" href="swipe-and-' + k + r'-plateforme.html">Entrer dans l\'école</a>',
-           f'<div class="ecole e-{k} bientot rv">' + r'\1' + f'''<h3>{NOMS[k].upper()}<small>{dom}</small></h3></div>
-      <span class="tag-etat">Ouverture prochaine</span>
-      <ul>
-        {''.join(f'<li><b>{x}</b></li>' for x in liste)}
-        <li><b>{n} formations prévues</b></li>
-      </ul>
-      <div class="ecole-meta"><span>Programme en préparation</span></div>
-      <a class="btn" href="{prevenir(NOMS[k])}">Être prévenu de l’ouverture</a>''')
-for k in ('care', 'code', 'manage'):
+for k in ('care', 'code', 'build', 'drive', 'manage'):
+    assert k in OUV, f'école {k} absente de source/ecoles.json : lancer outils/ecoles.py'
     rep_re(r'<div class="ecole e-' + k + r' rv">(\s*<div class="ecole-head">\s*<span class="ecole-ic">(?:(?!</span>).)*</span>\s*)<h3>SWIPE AND [A-Z]+<small>.*?</small></h3></div>.*?<a class="btn" href="swipe-and-' + k + r'-plateforme.html">Entrer dans l\'école</a>',
            lambda m, k=k: f'<div class="ecole e-{k} rv">' + m.group(1) + carte(k))
 assert 'SWIPE AND' not in h[h.find('<section id="ecoles">'):h.find('<section id="quiz"')], 'nom restant dans les écoles'
@@ -184,7 +185,7 @@ rep_re(r'<div class="etape rv"><div class="pt">1</div>.*?</div>\s*<div class="et
        '''<div class="etape rv"><div class="pt">1</div><h4>Demande</h4><p>Une demande en ligne, puis un entretien pour choisir la bonne formation. Réponse du centre sous 15 jours, aucun diplôme exigé pour suivre la plupart des formations.</p></div>
       <div class="etape rv"><div class="pt">2</div><h4>Financement</h4><p>Aujourd’hui : financement personnel ou par votre employeur. Le CPF, les OPCO et France Travail viendront après la certification Qualiopi de l’école, en cours de préparation.</p></div>
       <div class="etape rv"><div class="pt">3</div><h4>Formation</h4><p>Les cours en ligne sur la plateforme de votre école, avec un formateur joignable ; la pratique en entreprise près de chez vous, que nous cherchons avec vous.</p></div>
-      <div class="etape rv"><div class="pt">4</div><h4>Examen</h4><p>Pour un diplôme, vous vous présentez à l’examen officiel en candidat individuel : nous vous y préparons avec des examens blancs. Les formations courtes délivrent une attestation.</p></div>''')
+      <div class="etape rv"><div class="pt">4</div><h4>Examen</h4><p>Pour un diplôme, vous passez l’examen officiel ; pour un titre professionnel, une session dans un centre agréé. Nous vous y préparons avec des examens blancs. Les formations courtes délivrent une attestation.</p></div>''')
 
 # ------------------------------------------------------------------ témoignages → l'offre qui distingue Cook : le CAP Cuisine intensif
 rep_re(r'<section id="temoignages">.*?</section>', f'''<section id="intensif">
@@ -220,9 +221,9 @@ for a, b in [
 
 # ------------------------------------------------------------------ métiers et comparateur (données réelles de Cook)
 rep('<p class="sec-sub rv">Missions réelles, salaires indicatifs, débouchés et formation associée. Cliquez sur un métier pour voir sa fiche complète.</p>',
-    '<p class="sec-sub rv">Les métiers de nos cinq écoles ouvertes : missions, débouchés et formation associée. Les métiers des autres écoles arriveront avec leur ouverture.</p>')
+    f'<p class="sec-sub rv">Les métiers de nos {NB_OUV} écoles : missions, débouchés et formation associée.' + ('' if TOUTES else ' Les métiers des autres écoles arriveront avec leur ouverture.') + '</p>')
 rep('<p class="sec-sub rv">Durée, niveau, rythme et financement : filtrez pour trouver le parcours qui colle à votre situation.</p>',
-    f'<p class="sec-sub rv">Les {TOT_F} formations de nos cinq écoles : niveau et durée indicative. Tarifs sur demande. Filtrez pour trouver celle qui vous correspond.</p>')
+    f'<p class="sec-sub rv">Les {TOT_F} formations de nos {NB_OUV} écoles : niveau et durée indicative. Tarifs sur demande. Filtrez pour trouver celle qui vous correspond.</p>')
 
 # ------------------------------------------------------------------ financement et reconversion : aujourd'hui, et après Qualiopi
 rep_re(r'<div class="guide-fin">.*?</div>\s*(?=<aside class="reconv rv">)', '''<div class="guide-fin">
@@ -257,7 +258,7 @@ rep_re(r'<div class="faq-list">.*?</div>\s*</div>\s*</section>', '''<div class="
       <details class="faq-item rv"><summary>Comment se déroule concrètement la formation ?</summary><div class="faq-c"><p>Vous suivez les leçons, les quiz et les examens blancs sur la plateforme de votre école, avec un formateur joignable par la messagerie. Quand la formation comporte de la pratique, elle se fait en entreprise, près de chez vous.</p></div></details>
       <details class="faq-item rv"><summary>Où se fait la pratique ?</summary><div class="faq-c"><p>Près de chez vous, chez un professionnel partenaire que nous cherchons avec vous : un restaurant pour Cook, par exemple. Le siège de l’école est à Saint-Étienne.</p></div></details>
       <details class="faq-item rv"><summary>Puis-je me former tout en travaillant ?</summary><div class="faq-c"><p>Oui. Les leçons sont courtes et se suivent quand vous le pouvez, sur téléphone. Pour aller plus vite vers le CAP Cuisine, il existe aussi le CAP Cuisine intensif, en six mois.</p></div></details>
-      <details class="faq-item rv"><summary>Les diplômes sont-ils délivrés par l’école ?</summary><div class="faq-c"><p>Non. Les diplômes préparés (CAP, BP, certificats de spécialisation, titres professionnels) sont délivrés par l’État ou leur certificateur après l’examen ; l’école vous y prépare. Les formations courtes délivrent une attestation de fin de formation et un certificat de réalisation.</p></div></details>
+      <details class="faq-item rv"><summary>Les diplômes sont-ils délivrés par l’école ?</summary><div class="faq-c"><p>Non. Les diplômes préparés (CAP, bac pro, BP, BTS, certificats de spécialisation, titres professionnels) sont délivrés par l’État ou leur certificateur après l’examen ; l’école vous y prépare. Les formations courtes délivrent une attestation de fin de formation et un certificat de réalisation.</p></div></details>
       <details class="faq-item rv"><summary>Les formations sont-elles accessibles en situation de handicap ?</summary><div class="faq-c"><p>Contactez-nous dès votre demande : nous étudions avec vous l’adaptation du parcours (rythme, supports, conditions de pratique).</p></div></details>
     </div>
   </div>
@@ -278,7 +279,8 @@ rep_re(r'<li><i style="background:var\(--cook\)"></i><a href="swipe-and-cook-pla
 rep(f'<li><i style="background:var(--sell)"></i><a href="swipe-and-sell-plateforme.html">Swipe and Sell — Vente &amp; e-commerce</a></li>',
     f'<li><i style="background:var(--sell)"></i><a href="{SELL}/">Sell : vente, commerce et e-commerce</a></li>')
 for k, lib in [('care', 'Santé'), ('code', 'Numérique'), ('build', 'Bâtiment'), ('drive', 'Transport'), ('manage', 'Gestion &amp; secrétariat')]:
-    nouveau = {'care': 'Aide à la personne', 'code': 'intelligence artificielle et numérique', 'manage': 'gestion, secrétariat et paie'}.get(k, lib)
+    nouveau = {'care': 'Aide à la personne', 'code': 'intelligence artificielle et numérique', 'manage': 'gestion, secrétariat et paie',
+               'build': 'bâtiment, chantier et études', 'drive': 'transport et logistique'}.get(k, lib)
     avant = f'<li><i style="background:var(--{k})"></i><a href="swipe-and-{k}-plateforme.html">Swipe and {"Code" if k == "code" else NOMS[k]} — {lib}</a></li>'
     if k in OUV:
         rep(avant, f'<li><i style="background:var(--{k})"></i><a href="{OUV[k]["url"]}">{NOMS[k]} : {nouveau}</a></li>')
@@ -294,7 +296,7 @@ rep_re(r'<div class="legal">.*?</div>',
 ECOLES_JS = "const ECOLES={\n" + ",\n".join(
     f"  {k}:{{nom:'{NOMS[k]}',dom:'{d}',url:'{OUV[k]['url'] if k in OUV else prevenir(NOMS[k])}',ouvert:{'true' if k in OUV else 'false'}}}"
     for k, d in [('cook', 'Cuisine, pâtisserie, bar & hôtellerie'), ('sell', 'Vente, commerce & e-commerce'), ('care', 'Aide à la personne & petite enfance'),
-                 ('code', 'Intelligence artificielle & numérique'), ('build', 'Bâtiment & rénovation énergétique'), ('drive', 'Transport & logistique'),
+                 ('code', 'Intelligence artificielle & numérique'), ('build', 'Bâtiment : chantier, études & chiffrage'), ('drive', 'Transport & logistique'),
                  ('manage', 'Gestion, secrétariat & paie')]) + "\n};"
 rep_re(r'const ECOLES=\{.*?\n\};', ECOLES_JS.replace('\\', '\\\\'))
 METIERS = [
@@ -311,15 +313,18 @@ metiers_js = "const METIERS=[\n" + ",\n".join(
     ["  {ec:'sell',nom:%s,for:%s,url:%s,pitch:%s,miss:%s,deb:%s}" % tuple(json.dumps(x, ensure_ascii=False) for x in (m['nom'], m['formation'], f"{SELL}/metiers/{m['s']}.html", m['pitch'], m['missions'][:4], m['deb']))
      for m in FS['metiers']] +
     ["  {ec:'%s',nom:%s,for:%s,url:%s,pitch:%s,miss:%s,deb:%s}" % ((k,) + tuple(json.dumps(x, ensure_ascii=False) for x in (m['nom'], m['formation'] or 'Formations de l’école', m['url'], re.sub(r'\s*(Formations? )?100 % en ligne\.?', '', m['pitch']).strip(), m['missions'], 'Voir la fiche métier de l’école ' + NOMS[k] + ' : formations et débouchés.')))
-     for k in ('care', 'code', 'manage') for m in OUV[k]['metiers']]) + "\n];"
+     for k in ('care', 'code', 'manage', 'build', 'drive') for m in OUV[k]['metiers']]) + "\n];"
 rep_re(r'const METIERS=\[.*?\n\];', metiers_js.replace('\\', '\\\\'))
-rep("const METIER_PHARE={\n  cook:'Cuisinier',sell:'Conseiller de vente',care:'Assistant de vie aux familles',", "const METIER_PHARE={\n  cook:'Cuisinier',sell:'Conseiller de vente',care:'Assistant de vie aux familles',")
+# métier phare du test d'orientation : Drive ne forme pas à la conduite (ni permis, ni FIMO, ni FCO) ; Build prépare le CAP Électricien
+rep("build:'Électricien',drive:'Conducteur routier',", "build:'Électricien',drive:'Agent logistique et magasinier',")
 # fiches métiers : plus de salaires ni de niveaux de demande (non sourcés) ; lien vers la page métier de Cook
 rep('<div class="mcard-stats"><span><i>●</i> ${m.sal}</span><span><i>●</i> Demande : ${m.dem}</span></div>', '<div class="mcard-stats"><span>${m.for}</span></div>')
+# couleur du texte de la fiche : la teinte lisible de l'école quand elle existe (Build, Drive : leur couleur est trop claire pour du texte)
+rep('<button class="mcard" style="--c:var(--${m.ec});--cp:var(--${m.ec}-p)"', '<button class="mcard" style="--c:var(--${m.ec}-l,var(--${m.ec}));--cp:var(--${m.ec}-p)"')
 rep_re(r'<div class="mmodal-stats">.*?</div>\s*</div>\s*(?=<h5>Le métier</h5>)', '<div class="mmodal-stats"><div><b>${m.for}</b><small>Formation associée</small></div></div>\n      ')
 rep('<a class="btn btn-m mmodal-cta" href="${e.url}">Découvrir la formation', '<a class="btn btn-m mmodal-cta" href="${m.url}">Découvrir le métier et ses formations')
 rep_re(r'<p style="font-size:\.74rem;color:var\(--taupe\);margin-top:14px">Salaires et niveaux de demande.*?</p>', '')
-# comparateur : les formations des cinq écoles ; la colonne « Tarif » dit « Sur demande » (aucun prix sur le site du groupe)
+# comparateur : les formations des sept écoles ; la colonne « Tarif » dit « Sur demande » (aucun prix sur le site du groupe)
 form_js = "const FORMATIONS=" + json.dumps([{'ec': e['cle'], **{c: f[c] for c in ('nom', 'niv', 'duree', 'url')}} for e in EC['ecoles'] for f in e['formations'] if f['niv'] != 'Module'], ensure_ascii=False) + ";"
 rep_re(r'const FORMATIONS=\[.*?\n\];', form_js.replace('\\', '\\\\'))
 rep_re(r'const FILTRES=\[.*?\n\];', '''const FILTRES=[
@@ -381,8 +386,8 @@ h = re.sub(r'(<summary>[^<]*?) \?</summary>', lambda m: m.group(1) + '&nbsp;?</s
 
 # ------------------------------------------------------------------ accueil : le carrousel remonte sous le titre (proposition A, 30/10)
 rep('<header class="hero">\n  <div class="wrap">\n    <div class="rv on">', '<header class="hero va">\n  <div class="wrap">\n    <div class="rv on g">')
-rep('<p>Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion : Swipe Learn School réunit sept écoles. Que vous cherchiez un emploi, que vous changiez de métier ou que vous travailliez déjà, chaque formation part des bases. La théorie se suit en ligne ; la pratique se fait en entreprise, près de chez vous. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>',
-    '<p class="intro">Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion. La théorie en ligne, la pratique en entreprise près de chez vous. Cook, Sell, Care, IA et Manage sont ouvertes ; Build et Drive arrivent.</p>')
+rep(f'<p>Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion : Swipe Learn School réunit sept écoles. Que vous cherchiez un emploi, que vous changiez de métier ou que vous travailliez déjà, chaque formation part des bases. La théorie se suit en ligne ; la pratique se fait en entreprise, près de chez vous. {ETAT}</p>',
+    f'<p class="intro">Cuisine, vente, aide à la personne, numérique, bâtiment, transport, gestion. La théorie en ligne, la pratique en entreprise près de chez vous. {ETAT}</p>')
 rep('</head>', """<style>/* accueil : carrousel remonté */
 .va{padding:40px 0 56px!important}
 .va .wrap{grid-template-columns:1.05fr .95fr!important;align-items:center}
@@ -406,6 +411,12 @@ rep('</head>', """<style>/* accueil : carrousel remonté */
 # ------------------------------------------------------------------ contrôles
 for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00', 'maquette', 'DocuSign', 'plateforme.html', 'Éligible CPF', '100 %', 'témoign', 'sans avance de frais', 'Lyon<br>']:
     assert interdit not in h, 'reste : ' + interdit
+# Build et Drive ouvertes (22/12/2026) : plus d'école « à venir », et aucune promesse que ces écoles ne tiennent pas
+if TOUTES:
+    for interdit in ['Ouverture prochaine', 'arrivent', 'bientôt</span>', 'ouvert:false', 'formations prévues', 'Programme en préparation']:
+        assert interdit not in h, 'reste : ' + interdit
+for interdit in ['CACES', 'VTC', 'Capacité de transport', 'capacité de transport', 'Conducteur routier', 'rénovation énergétique', 'Professions immobilières']:
+    assert interdit not in h, 'promesse non tenue : ' + interdit
 # couche « verre » (outils/style_verre.py) : après tous les autres styles ; les pages Recrutement en héritent
 import style_verre as SV
 h = SV.appliquer(h)
