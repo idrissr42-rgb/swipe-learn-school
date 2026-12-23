@@ -2374,11 +2374,11 @@
    "nom": "Build",
    "url": "https://build.swipelearn.school/",
    "sous": "Bâtiment : chantier, études &amp; chiffrage",
-   "lu_le": "22/12/2026",
-   "nb_f": 10,
-   "nb_dip": 7,
-   "nb_l": 192,
-   "nb_x": 20,
+   "lu_le": "23/12/2026",
+   "nb_f": 39,
+   "nb_dip": 35,
+   "nb_l": 718,
+   "nb_x": 78,
    "vitrine": [
     {
      "id": "cap_macon",
@@ -2423,12 +2423,44 @@
      "url": "https://build.swipelearn.school/formations/bac-teb.html"
     },
     {
+     "id": "tp_dessinateur_projet",
+     "nom": "TP Technicien d’études du bâtiment en dessin de projet",
+     "niv": "Titre pro",
+     "duree": "environ 155 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/tp-dessinateur-projet.html"
+    },
+    {
+     "id": "tp_metreur",
+     "nom": "Titre professionnel Technicien métreur du bâtiment",
+     "niv": "Titre pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/tp-metreur.html"
+    },
+    {
+     "id": "tp_bim_modeleur",
+     "nom": "TP BIM modeleur du bâtiment",
+     "niv": "Titre pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/tp-bim-modeleur.html"
+    },
+    {
      "id": "bts_mec",
      "nom": "BTS Management économique de la construction",
      "niv": "BTS",
      "duree": "environ 153 h",
      "prix": "Sur demande",
      "url": "https://build.swipelearn.school/formations/bts-mec.html"
+    },
+    {
+     "id": "tp_tsb_etude_prix",
+     "nom": "TP Technicien supérieur du bâtiment, option étude de prix",
+     "niv": "Titre pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/tp-tsb-etude-prix.html"
     },
     {
      "id": "cap_macon",
@@ -2439,12 +2471,76 @@
      "url": "https://build.swipelearn.school/formations/cap-macon.html"
     },
     {
+     "id": "bp_macon",
+     "nom": "BP Maçon",
+     "niv": "BP",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bp-macon.html"
+    },
+    {
+     "id": "bts_batiment",
+     "nom": "BTS Bâtiment",
+     "niv": "BTS",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bts-batiment.html"
+    },
+    {
+     "id": "tp_chef_chantier_go",
+     "nom": "Titre professionnel Chef de chantier gros œuvre",
+     "niv": "Titre pro",
+     "duree": "environ 153 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/tp-chef-chantier-go.html"
+    },
+    {
      "id": "cap_peintre",
      "nom": "CAP Peintre applicateur de revêtements",
      "niv": "CAP",
      "duree": "environ 148 h",
      "prix": "Sur demande",
      "url": "https://build.swipelearn.school/formations/cap-peintre.html"
+    },
+    {
+     "id": "cap_platrier",
+     "nom": "CAP Métiers du plâtre et de l’isolation",
+     "niv": "CAP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-platrier.html"
+    },
+    {
+     "id": "cap_carreleur",
+     "nom": "CAP Carreleur mosaïste",
+     "niv": "CAP",
+     "duree": "environ 149 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-carreleur.html"
+    },
+    {
+     "id": "bp_peintre",
+     "nom": "BP Peintre applicateur de revêtements",
+     "niv": "BP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bp-peintre.html"
+    },
+    {
+     "id": "bac_afb",
+     "nom": "Bac pro Aménagement et finition du bâtiment",
+     "niv": "Bac pro",
+     "duree": "environ 149 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-afb.html"
+    },
+    {
+     "id": "bts_finitions",
+     "nom": "BTS Finitions, aménagement des bâtiments",
+     "niv": "BTS",
+     "duree": "environ 153 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bts-finitions.html"
     },
     {
      "id": "cap_electricien",
@@ -2455,20 +2551,148 @@
      "url": "https://build.swipelearn.school/formations/cap-electricien.html"
     },
     {
+     "id": "bp_electricien",
+     "nom": "BP Électricien",
+     "niv": "BP",
+     "duree": "environ 151 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bp-electricien.html"
+    },
+    {
+     "id": "bac_melec",
+     "nom": "Bac pro Métiers de l’électricité et de ses environnements connectés",
+     "niv": "Bac pro",
+     "duree": "environ 157 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-melec.html"
+    },
+    {
      "id": "cap_sanitaire",
      "nom": "CAP Monteur en installations sanitaires",
      "niv": "CAP",
-     "duree": "environ 109 h",
+     "duree": "environ 148 h",
      "prix": "Sur demande",
      "url": "https://build.swipelearn.school/formations/cap-sanitaire.html"
     },
     {
-     "id": "bac_afb",
-     "nom": "Bac pro Aménagement et finition du bâtiment",
+     "id": "cap_thermique",
+     "nom": "CAP Monteur en installations thermiques",
+     "niv": "CAP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-thermique.html"
+    },
+    {
+     "id": "cap_froid_clim",
+     "nom": "CAP Installateur en froid et conditionnement d’air",
+     "niv": "CAP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-froid-clim.html"
+    },
+    {
+     "id": "bac_iccer",
+     "nom": "Bac pro Installateur en chauffage, climatisation et énergies renouvelables",
      "niv": "Bac pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-iccer.html"
+    },
+    {
+     "id": "bts_fed",
+     "nom": "BTS Fluides-énergies-domotique, option A génie climatique et fluidique",
+     "niv": "BTS",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bts-fed.html"
+    },
+    {
+     "id": "cap_charpentier",
+     "nom": "CAP Charpentier bois",
+     "niv": "CAP",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-charpentier.html"
+    },
+    {
+     "id": "cap_couvreur",
+     "nom": "CAP Couvreur",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-couvreur.html"
+    },
+    {
+     "id": "cap_etancheur",
+     "nom": "CAP Étancheur du bâtiment et des travaux publics",
+     "niv": "CAP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-etancheur.html"
+    },
+    {
+     "id": "cap_menuisier_fabricant",
+     "nom": "CAP Menuisier fabricant",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-menuisier-fabricant.html"
+    },
+    {
+     "id": "cap_menuisier_installateur",
+     "nom": "CAP Menuisier installateur",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-menuisier-installateur.html"
+    },
+    {
+     "id": "cap_menuisier_alu",
+     "nom": "CAP Menuisier aluminium-verre",
+     "niv": "CAP",
      "duree": "environ 149 h",
      "prix": "Sur demande",
-     "url": "https://build.swipelearn.school/formations/bac-afb.html"
+     "url": "https://build.swipelearn.school/formations/cap-menuisier-alu.html"
+    },
+    {
+     "id": "cap_serrurier",
+     "nom": "CAP Métallier (ex-CAP Serrurier métallier)",
+     "niv": "CAP",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-serrurier.html"
+    },
+    {
+     "id": "bac_metallerie",
+     "nom": "Bac pro Ouvrages du bâtiment : métallerie",
+     "niv": "Bac pro",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-metallerie.html"
+    },
+    {
+     "id": "cap_routes",
+     "nom": "CAP Constructeur de routes et d’aménagements urbains",
+     "niv": "CAP",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/cap-routes.html"
+    },
+    {
+     "id": "bac_tp",
+     "nom": "Bac pro Travaux publics",
+     "niv": "Bac pro",
+     "duree": "environ 157 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bac-tp.html"
+    },
+    {
+     "id": "bts_tp",
+     "nom": "BTS Travaux publics",
+     "niv": "BTS",
+     "duree": "environ 156 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/bts-tp.html"
     },
     {
      "id": "mod_lire_un_plan",
@@ -2493,6 +2717,14 @@
      "duree": "environ 43 h",
      "prix": "Sur demande",
      "url": "https://build.swipelearn.school/formations/mod-devis-travaux.html"
+    },
+    {
+     "id": "mod_prevention_chantier",
+     "nom": "Prévention des risques sur chantier : organiser, documenter et animer la sécurité",
+     "niv": "Courte",
+     "duree": "environ 43 h",
+     "prix": "Sur demande",
+     "url": "https://build.swipelearn.school/formations/mod-prevention-chantier.html"
     }
    ],
    "metiers": [
@@ -2525,7 +2757,7 @@
     {
      "s": "chef-de-chantier",
      "nom": "Chef d’équipe et chef de chantier",
-     "formation": "Lire un plan de bâtiment : échelles, vues, cotes, niveaux et plans d’exécution",
+     "formation": "Titre professionnel Chef de chantier gros œuvre",
      "pitch": "Le chef d’équipe et le chef de chantier organisent le travail sur le chantier : ils lisent les plans, répartissent les tâches, veillent à la sécurité, suivent l’avancement et rendent compte au conducteur de travaux.",
      "missions": [
       "Lire les plans d’exécution et préparer les tâches",
@@ -2534,6 +2766,58 @@
       "Suivre l’avancement et les quantités réalisées"
      ],
      "url": "https://build.swipelearn.school/metiers/chef-de-chantier.html"
+    },
+    {
+     "s": "peintre-plaquiste-carreleur",
+     "nom": "Peintre, plaquiste et carreleur",
+     "formation": "CAP Peintre applicateur de revêtements",
+     "pitch": "Les métiers des finitions interviennent après le gros œuvre : ils montent cloisons, doublages et plafonds, posent l’isolation, le carrelage et les revêtements, et préparent les supports avant de peindre.",
+     "missions": [
+      "Lire le dossier et préparer son intervention",
+      "Reconnaître et préparer les supports",
+      "Monter cloisons, doublages et plafonds, poser l’isolation",
+      "Poser carrelage, revêtements de sol et revêtements muraux, peindre"
+     ],
+     "url": "https://build.swipelearn.school/metiers/peintre-plaquiste-carreleur.html"
+    },
+    {
+     "s": "electricien-plombier-chauffagiste",
+     "nom": "Électricien, plombier, chauffagiste et frigoriste",
+     "formation": "CAP Électricien",
+     "pitch": "Ces métiers installent et entretiennent les équipements techniques du bâtiment : installations électriques, réseaux d’eau, chauffage, eau chaude, climatisation et froid. Ils mettent en service, contrôlent et dépannent.",
+     "missions": [
+      "Lire un dossier technique, des plans et des schémas",
+      "Préparer l’intervention et le matériel",
+      "Réaliser une installation en sécurité",
+      "Mettre en service, contrôler et régler"
+     ],
+     "url": "https://build.swipelearn.school/metiers/electricien-plombier-chauffagiste.html"
+    },
+    {
+     "s": "charpentier-couvreur-menuisier",
+     "nom": "Charpentier, couvreur, menuisier et métallier",
+     "formation": "CAP Charpentier bois",
+     "pitch": "Ces métiers fabriquent à l’atelier et posent sur le chantier : charpentes, couvertures et étanchéité des toitures, menuiseries, agencements, ouvrages en aluminium, en verre ou en métal.",
+     "missions": [
+      "Lire le dossier technique et relever les cotes",
+      "Préparer la fabrication ou la pose",
+      "Tracer, usiner, assembler à l’atelier",
+      "Poser sur le chantier en sécurité, y compris en hauteur"
+     ],
+     "url": "https://build.swipelearn.school/metiers/charpentier-couvreur-menuisier.html"
+    },
+    {
+     "s": "travaux-publics",
+     "nom": "Ouvrier et chef de chantier des travaux publics",
+     "formation": "CAP Constructeur de routes et d’aménagements urbains",
+     "pitch": "Les travaux publics construisent et entretiennent routes, voiries, réseaux et ouvrages : terrassement, pose de canalisations, chaussées, aménagements urbains. Le travail se fait en équipe, sur chantier.",
+     "missions": [
+      "Lire le dossier d’exécution, les plans et les profils",
+      "Organiser son intervention en sécurité, près des réseaux",
+      "Implanter et tracer les ouvrages",
+      "Réaliser terrassements, réseaux et voiries"
+     ],
+     "url": "https://build.swipelearn.school/metiers/travaux-publics.html"
     },
     {
      "s": "artisan-batiment",
@@ -2555,11 +2839,11 @@
    "nom": "Drive",
    "url": "https://drive.swipelearn.school/",
    "sous": "Transport &amp; logistique",
-   "lu_le": "22/12/2026",
-   "nb_f": 8,
-   "nb_dip": 4,
-   "nb_l": 158,
-   "nb_x": 16,
+   "lu_le": "23/12/2026",
+   "nb_f": 24,
+   "nb_dip": 19,
+   "nb_l": 450,
+   "nb_x": 48,
    "vitrine": [
     {
      "id": "cap_operateur_logistique",
@@ -2570,12 +2854,12 @@
      "url": "https://drive.swipelearn.school/formations/cap-operateur-logistique.html"
     },
     {
-     "id": "bac_logistique",
-     "nom": "Bac pro Métiers de la logistique",
-     "niv": "Bac pro",
-     "duree": "environ 145 h",
+     "id": "cap_conducteur_routier",
+     "nom": "CAP Conducteur routier de marchandises",
+     "niv": "CAP",
+     "duree": "environ 150 h",
      "prix": "Sur demande",
-     "url": "https://drive.swipelearn.school/formations/bac-logistique.html"
+     "url": "https://drive.swipelearn.school/formations/cap-conducteur-routier.html"
     },
     {
      "id": "mod_bases_logistique",
@@ -2620,12 +2904,132 @@
      "url": "https://drive.swipelearn.school/formations/tp-agent-magasinier.html"
     },
     {
+     "id": "tp_preparateur_commandes",
+     "nom": "Titre professionnel Préparateur de commandes en entrepôt",
+     "niv": "Titre pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-preparateur-commandes.html"
+    },
+    {
+     "id": "tp_cariste",
+     "nom": "Titre professionnel Cariste d’entrepôt",
+     "niv": "Titre pro",
+     "duree": "environ 154 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-cariste.html"
+    },
+    {
+     "id": "tp_technicien_logistique",
+     "nom": "Titre professionnel Technicien en logistique d’entreposage",
+     "niv": "Titre pro",
+     "duree": "environ 148 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-technicien-logistique.html"
+    },
+    {
+     "id": "tp_tsmel",
+     "nom": "Titre professionnel Technicien supérieur en méthodes et exploitation logistique",
+     "niv": "Titre pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-tsmel.html"
+    },
+    {
      "id": "bac_otm",
      "nom": "Bac pro Organisation de transport de marchandises",
      "niv": "Bac pro",
      "duree": "environ 154 h",
      "prix": "Sur demande",
      "url": "https://drive.swipelearn.school/formations/bac-otm.html"
+    },
+    {
+     "id": "bts_gtla",
+     "nom": "BTS Gestion des transports et logistique associée",
+     "niv": "BTS",
+     "duree": "environ 155 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/bts-gtla.html"
+    },
+    {
+     "id": "tp_exploitant_transport",
+     "nom": "Titre professionnel Exploitant en transport routier de marchandises",
+     "niv": "Titre pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-exploitant-transport.html"
+    },
+    {
+     "id": "tp_gestionnaire_transport",
+     "nom": "Titre professionnel Gestionnaire des opérations de transport routier de marchandises",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-gestionnaire-transport.html"
+    },
+    {
+     "id": "cap_conducteur_routier",
+     "nom": "CAP Conducteur routier de marchandises",
+     "niv": "CAP",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/cap-conducteur-routier.html"
+    },
+    {
+     "id": "bac_ctrm",
+     "nom": "Bac pro Conducteur routier de marchandises",
+     "niv": "Bac pro",
+     "duree": "environ 145 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/bac-ctrm.html"
+    },
+    {
+     "id": "tp_conducteur_livreur_vul",
+     "nom": "Titre professionnel Conducteur livreur sur véhicule utilitaire léger",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-conducteur-livreur-vul.html"
+    },
+    {
+     "id": "tp_conducteur_porteur",
+     "nom": "Titre professionnel Conducteur du transport routier de marchandises sur porteur",
+     "niv": "Titre pro",
+     "duree": "environ 150 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-conducteur-porteur.html"
+    },
+    {
+     "id": "tp_conducteur_tous_vehicules",
+     "nom": "Titre professionnel Conducteur du transport routier de marchandises sur tous véhicules",
+     "niv": "Titre pro",
+     "duree": "environ 144 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-conducteur-tous-vehicules.html"
+    },
+    {
+     "id": "cap_demenageur",
+     "nom": "CAP Déménageur sur véhicule utilitaire léger",
+     "niv": "CAP",
+     "duree": "environ 152 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/cap-demenageur.html"
+    },
+    {
+     "id": "cap_aacrtv",
+     "nom": "CAP Conducteur agent d’accueil en autobus et autocar",
+     "niv": "CAP",
+     "duree": "environ 147 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/cap-aacrtv.html"
+    },
+    {
+     "id": "tp_conducteur_transport_commun",
+     "nom": "Titre professionnel Conducteur de transport en commun sur route",
+     "niv": "Titre pro",
+     "duree": "environ 146 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/tp-conducteur-transport-commun.html"
     },
     {
      "id": "mod_bases_logistique",
@@ -2658,6 +3062,14 @@
      "duree": "environ 43 h",
      "prix": "Sur demande",
      "url": "https://drive.swipelearn.school/formations/mod-exploitation-transport.html"
+    },
+    {
+     "id": "mod_douane_incoterms",
+     "nom": "Douane et Incoterms® : importer, exporter et choisir la bonne règle",
+     "niv": "Courte",
+     "duree": "environ 44 h",
+     "prix": "Sur demande",
+     "url": "https://drive.swipelearn.school/formations/mod-douane-incoterms.html"
     }
    ],
    "metiers": [
@@ -2712,6 +3124,32 @@
       "Respecter la réglementation des temps de conduite"
      ],
      "url": "https://drive.swipelearn.school/metiers/exploitant-transport.html"
+    },
+    {
+     "s": "conducteur-routier",
+     "nom": "Conducteur routier et livreur",
+     "formation": "CAP Conducteur routier de marchandises",
+     "pitch": "Le conducteur routier transporte et livre des marchandises, en porteur, en semi-remorque ou en véhicule utilitaire léger. Il prépare sa mission, contrôle son véhicule, charge et arrime, conduit en sécurité et livre le client.",
+     "missions": [
+      "Préparer la mission et vérifier les documents",
+      "Contrôler le véhicule avant le départ",
+      "Charger, caler et arrimer la marchandise",
+      "Conduire en sécurité en respectant les temps de conduite et de repos"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/conducteur-routier.html"
+    },
+    {
+     "s": "conducteur-voyageurs",
+     "nom": "Conducteur d’autobus et d’autocar",
+     "formation": "CAP Conducteur agent d’accueil en autobus et autocar",
+     "pitch": "Le conducteur d’autobus ou d’autocar transporte des voyageurs sur des lignes régulières, en transport scolaire ou en service occasionnel. Il conduit en sécurité, accueille et renseigne les clients, vend les titres de transport et sait réagir en cas d’incident.",
+     "missions": [
+      "Prendre son service et contrôler le véhicule",
+      "Conduire en sécurité avec des voyageurs à bord",
+      "Accueillir et renseigner les clients, y compris les personnes à mobilité réduite",
+      "Vendre et contrôler les titres de transport"
+     ],
+     "url": "https://drive.swipelearn.school/metiers/conducteur-voyageurs.html"
     }
    ]
   }

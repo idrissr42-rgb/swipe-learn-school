@@ -411,11 +411,11 @@ rep('</head>', """<style>/* accueil : carrousel remonté */
 # ------------------------------------------------------------------ contrôles
 for interdit in ['Swipe and', 'SWIPE AND', 'swipeandlearn.com', '04 00 00 00 00', 'maquette', 'DocuSign', 'plateforme.html', 'Éligible CPF', '100 %', 'témoign', 'sans avance de frais', 'Lyon<br>']:
     assert interdit not in h, 'reste : ' + interdit
-# Build et Drive ouvertes (22/12/2026) : plus d'école « à venir », et aucune promesse que ces écoles ne tiennent pas
+# Build et Drive ouvertes (22/12/2026) : plus d'école « à venir », et aucune promesse que ces écoles ne tiennent pas (23/12 : CAP Conducteur routier publié par Drive, retiré de la liste)
 if TOUTES:
     for interdit in ['Ouverture prochaine', 'arrivent', 'bientôt</span>', 'ouvert:false', 'formations prévues', 'Programme en préparation']:
         assert interdit not in h, 'reste : ' + interdit
-for interdit in ['CACES', 'VTC', 'Capacité de transport', 'capacité de transport', 'Conducteur routier', 'rénovation énergétique', 'Professions immobilières']:
+for interdit in ['CACES', 'VTC', 'Capacité de transport', 'capacité de transport', 'rénovation énergétique', 'Professions immobilières']:
     assert interdit not in h, 'promesse non tenue : ' + interdit
 # couche « verre » (outils/style_verre.py) : après tous les autres styles ; les pages Recrutement en héritent
 import style_verre as SV
