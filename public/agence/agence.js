@@ -24,7 +24,7 @@
     $('r-1').textContent = eur(an * 0.4); $('r-an').textContent = eur(an); $('r-app').textContent = eur(dip[1] * taux * ans);
     $('l-cl').style.display = cl ? '' : 'none'; $('r-cl').textContent = eur(dip[1] * CLASSE * n * ans);
     [0.4, 0.3, 0.2, 0.1].forEach(function (p, i) { $('e-' + (i + 1)).textContent = eur(an * p); });
-    var a = $('alerte'), m = n >= 6 ? 'À partir de 6 apprentis en contrat, un CDI de responsable d’agence peut vous être proposé : parlez-en à la direction.' : '';
+    var a = $('alerte'), m = ''; // plus d'annonce de CDI (décision de la direction du 30/12/2026)
     a.hidden = !m; a.textContent = m;
     $('mail').href = 'mailto:contact@swipeandlearn.school?subject=' + encodeURIComponent('Responsable d’agence : ma simulation') +
       '&body=' + encodeURIComponent('Bonjour,\n\nMa simulation : ' + n + pl + ' en ' + dip[0] + ', contrats de ' + ans + (ans > 1 ? ' ans' : ' an') + (cl ? ', classe assurée par moi' : '') + '.\nPart estimée : ' + Math.round(total) + ' € sur la durée des contrats.\n\nMon nom :\nMa ville :\nMon téléphone :\n');
